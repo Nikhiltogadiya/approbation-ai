@@ -1,0 +1,75 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "confidence": 0.85,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": "unknown",
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "دکتر امیر حسینی",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "بیمارستان شریعتی - دانشگاه علوم پزشکی تهران",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": "IR",
+    "language": "fa",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "دکتر امیر حسینی",
+    "employer": "بیمارستان شریعتی - دانشگاه علوم پزشکی تهران",
+    "position": "دستیار پزشک (رزیدنت داخلی)",
+    "start_date": "2018-09-22",
+    "end_date": "2020-02-19",
+    "duties": [
+      "معاینه و مدیریت بیماران بستری در بخش داخلی",
+      "شرکت در ویزیت روزانه و آموزش دانشجویان پزشکی",
+      "تهیه خلاصه پرونده و گزارش‌های پزشکی",
+      "کشیک‌های شبانه و تعطیلات رسمی"
+    ],
+    "country": "IR"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Certified copy check skipped for non-German/English document",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "Completeness check skipped for non-German/English document",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "MISSING_TRANSLATION",
+      "severity": "error",
+      "field": "language",
+      "message": "Dokument ist in 'fa' verfasst. Eine beglaubigte deutsche Übersetzung ist erforderlich."
+    }
+  ],
+  "tips": [
+    "Lassen Sie das Arbeitszeugnis von einem vereidigten Übersetzer für Deutsch beglaubigt übersetzen. Reichen Sie die beglaubigte deutsche Übersetzung zusammen mit dem Originaldokument bei der zuständigen Approbationsbehörde ein. Bewahren Sie sowohl das Original als auch die beglaubigte Übersetzung sorgfältig auf, um sie bei weiteren Anfragen vorlegen zu können."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "fa",
+  "ocr_confidence": 0.9498997995991983,
+  "processing_time_seconds": 29.157434225082397
+}

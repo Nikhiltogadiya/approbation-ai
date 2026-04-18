@@ -1,0 +1,62 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Regierungspräsidium Stuttgart – Referat 98 – Ruppmannstr. 21 70565 Stuttgart",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "issuing_authority": "Regierungspräsidium Stuttgart – Referat 98 – Ruppmannstr. 21 70565 Stuttgart",
+    "bundesland": "Baden-Württemberg",
+    "has_signature_text": true
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, address, date_of_birth, nationality",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, address, date_of_birth, nationality"
+    }
+  ],
+  "tips": [
+    "Füllen Sie im Antragsformular die fehlenden Pflichtfelder aus: vollständiger Name, Adresse, Geburtsdatum und Staatsangehörigkeit.",
+    "Senden Sie den vollständig ausgefüllten Antrag per Post an die zuständige Approbationsbehörde Ihres Bundeslandes.",
+    "Bewahren Sie eine Kopie des ausgefüllten Antrags für Ihre Unterlagen auf und notieren Sie sich das Versanddatum."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 6.383117437362671
+}

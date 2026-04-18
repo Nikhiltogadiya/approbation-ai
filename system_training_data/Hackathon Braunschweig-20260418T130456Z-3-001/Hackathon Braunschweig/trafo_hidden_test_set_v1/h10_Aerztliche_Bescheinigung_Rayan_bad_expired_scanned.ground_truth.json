@@ -1,0 +1,39 @@
+{
+  "doc_class": "AERZTLICHE_BESCHEINIGUNG",
+  "expected_issues": [
+    "EXPIRED_MAX_AGE"
+  ],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 191
+  },
+  "expected_metadata": {
+    "full_name": "Rayan Kaddoura",
+    "date_of_birth": "1996-01-22",
+    "issuing_authority": "Dr. med. Karl Rosenberg, Hamburg",
+    "issue_date": "2025-10-08",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "fail",
+      "evidence": "Issued 2025-10-08 vs today 2026-04-17 = 191 days > 90"
+    },
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass"
+    }
+  ],
+  "notes": "Formal fields all present (stamp, signature, issuer info, date) — but issue date is 2025-10-08 which is 191 days ago against today=2026-04-17. Fails 90-day rule.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h10_Aerztliche_Bescheinigung_Rayan_bad_expired_scanned.pdf"
+  ]
+}

@@ -1,0 +1,37 @@
+code: NW
+name: "Nordrhein-Westfalen"
+authority: "Bezirksregierung (Düsseldorf / Köln / Münster / Arnsberg / Detmold)"
+authority_url: "https://www.bezreg-muenster.de/de/gesundheit_und_soziales/approbation/approbation.html"
+estimated_processing_months: [4, 7]
+
+steps:
+  - id: antrag
+  - id: cv_signed
+  - id: diploma_certify
+  - id: diploma_apostille
+    only_if: non_eu
+  - id: diploma_translate
+  - id: curriculum_certify
+  - id: passport_copy
+  - id: meldebescheinigung
+  - id: heimat_fuehrungszeugnis
+    only_if: non_eu
+  - id: eu_fuehrungszeugnis
+  - id: good_standing
+    only_if: non_eu
+  - id: aerztliche_bescheinigung
+  - id: arbeitszeugnis
+  - id: b2_cert
+    skip_if_have: true
+  - id: fsp_booking
+    skip_if_have: true
+
+notes:
+  en:
+    - "NRW routes applications to one of five Bezirksregierungen depending on your residence."
+    - "Münster handles the largest share of applications."
+    - "Processing often runs 4-7 months after full submission."
+  de:
+    - "NRW leitet Anträge je nach Wohnort an eine von fünf Bezirksregierungen weiter."
+    - "Münster bearbeitet den größten Anteil der Anträge."
+    - "Die Bearbeitung dauert häufig 4-7 Monate nach vollständiger Einreichung."

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submission Kit - KI-Check</title>
+    <meta
+      name="description"
+      content="Pre-filled application PDF, cover letter draft, and envelope checklist - ready to print and mail."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="app-head.css" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="stylesheet" href="radar.css" />
+    <link rel="stylesheet" href="submission.css" />
+  </head>
+
+  <body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Top app bar (matches landing / index / roadmap) -->
+    <header
+      class="bg-surface-container-lowest border-b border-outline-variant/20 sticky top-0 z-40 flex items-center justify-between px-6 py-4"
+    >
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2" aria-label="KI-Check home">
+          <span
+            class="material-symbols-outlined text-[24px] text-primary"
+            aria-hidden="true"
+            >verified</span
+          >
+          <span class="font-headline font-extrabold text-primary text-base hidden sm:inline"
+            >KI-Check</span
+          >
+        </a>
+        <div class="hidden md:flex flex-col ml-3 pl-3 border-l border-outline-variant/30">
+          <h1 class="text-lg font-headline font-bold text-primary tracking-tight leading-tight">
+            Submission Kit
+          </h1>
+          <p class="text-xs font-label text-on-surface-variant">
+            Pre-filled application PDF, cover letter draft, and envelope checklist.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="/app"
+          class="px-4 py-2 border border-outline-variant text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm inline-flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          Back to upload
+        </a>
+        <a
+          href="/roadmap.html"
+          class="hidden sm:inline-flex px-4 py-2 text-on-surface-variant hover:text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+          Roadmap
+        </a>
+        <button
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle theme"
+          class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors"
+        >
+          <span class="material-symbols-outlined">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col gap-8 content">
+      <!-- Global warning banner explaining the tool's scope -->
+      <section class="submission-warning-banner" role="alert">
+        <strong>Please read before using:</strong>
+        <p>
+          This tool generates a <em>draft</em> kit from templates and the data
+          you enter below. It is <strong>not legal advice</strong> and
+          <strong>not a ready-to-submit application</strong>. Every sentence of
+          the cover letter is human-written boilerplate - no AI generates text
+          for you. You must review each document, verify the authority
+          address, confirm the legal citations, and sign everything by hand
+          before mailing. Questions about your specific case belong to the
+          Approbationsbehörde or a qualified advisor.
+        </p>
+      </section>
+
+      <!-- Step 1: Applicant data form -->
+      <section
+        id="submissionFormCard"
+        class="card submission-form-card bg-surface-container-lowest rounded-2xl p-8 shadow-ambient border border-outline-variant/20"
+      >
+        <div class="mb-6">
+          <p class="ty-eyebrow mb-2">Step 1</p>
+          <h2 class="ty-headline text-on-surface m-0">Your personal data</h2>
+          <p class="hint text-sm text-on-surface-variant mt-2">
+            Pre-filled from your roadmap intake and uploaded documents where
+            possible. Double-check every field against your passport before
+            generating the kit.
+          </p>
+        </div>
+
+        <form id="submissionForm" class="submission-form" autocomplete="off">
+          <fieldset class="submission-fieldset">
+            <legend>
+              <span class="material-symbols-outlined text-[18px] align-middle mr-1" aria-hidden="true">badge</span>
+              Identity (as shown on passport)
+            </legend>
+            <div class="submission-grid">
+              <label class="field">
+                <span class="field-label">First names *</span>
+                <input type="text" id="firstNames" required />
+              </label>
+              <label class="field">
+                <span class="field-label">Last name (family) *</span>
+                <input type="text" id="lastName" required />
+              </label>
+              <label class="field">
+                <span class="field-label">Birth name (if different)</span>
+                <input type="text" id="birthName" />
+              </label>
+              <label class="field">
+                <span class="field-label">Name suffix / title (optional)</span>
+                <input type="text" id="nameSuffix" placeholder="e.g. Dr." />
+              </label>
+              <label class="field">
+                <span class="field-label">Gender</span>
+                <select id="gender">
+                  <option value="unspecified">Prefer not to say</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="diverse">Diverse</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Date of birth *</span>
+                <input type="date" id="dateOfBirth" required />
+              </label>
+              <label class="field">
+                <span class="field-label">Place of birth *</span>
+                <input
+                  type="text"
+                  id="placeOfBirth"
+                  placeholder="City, country"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">Nationality *</span>
+                <input type="text" id="nationality" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="submission-fieldset">
+            <legend>
+              <span class="material-symbols-outlined text-[18px] align-middle mr-1" aria-hidden="true">home</span>
+              Contact address in Germany
+            </legend>
+            <div class="submission-grid">
+              <label class="field field-span-2">
+                <span class="field-label">Street + number</span>
+                <input type="text" id="street" />
+              </label>
+              <label class="field">
+                <span class="field-label">Postal code (PLZ)</span>
+                <input type="text" id="postalCode" />
+              </label>
+              <label class="field">
+                <span class="field-label">City</span>
+                <input type="text" id="city" />
+              </label>
+              <label class="field">
+                <span class="field-label">Phone</span>
+                <input type="tel" id="phone" />
+              </label>
+              <label class="field">
+                <span class="field-label">Email</span>
+                <input type="email" id="email" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="submission-fieldset">
+            <legend>
+              <span class="material-symbols-outlined text-[18px] align-middle mr-1" aria-hidden="true">description</span>
+              Application details
+            </legend>
+            <div class="submission-grid">
+              <label class="field">
+                <span class="field-label">Country of training *</span>
+                <input
+                  type="text"
+                  id="countryOfTraining"
+                  maxlength="2"
+                  placeholder="IR, EG, IN..."
+                  required
+                />
+                <span class="field-hint">Two-letter ISO code.</span>
+              </label>
+              <label class="field">
+                <span class="field-label">Target Bundesland *</span>
+                <select id="bundesland" required>
+                  <option value="" disabled selected>Select…</option>
+                  <option value="BE">Berlin (LAGeSo) - form + letter</option>
+                  <option value="BW">Baden-Württemberg - form + letter</option>
+                  <option value="NW">Nordrhein-Westfalen - letter only</option>
+                  <option value="BY">Bayern - letter only</option>
+                  <option value="BB">Brandenburg</option>
+                  <option value="HB">Bremen</option>
+                  <option value="HH">Hamburg</option>
+                  <option value="HE">Hessen</option>
+                  <option value="MV">Mecklenburg-Vorpommern</option>
+                  <option value="NI">Niedersachsen</option>
+                  <option value="RP">Rheinland-Pfalz</option>
+                  <option value="SL">Saarland</option>
+                  <option value="SN">Sachsen</option>
+                  <option value="ST">Sachsen-Anhalt</option>
+                  <option value="SH">Schleswig-Holstein</option>
+                  <option value="TH">Thüringen</option>
+                </select>
+              </label>
+              <label class="field field-inline">
+                <input type="checkbox" id="isEuCitizen" />
+                <span>I am an EU / EEA / Swiss citizen</span>
+              </label>
+              <label class="field">
+                <span class="field-label">Aktenzeichen (if assigned)</span>
+                <input
+                  type="text"
+                  id="aktenzeichen"
+                  placeholder="Leave blank if not yet assigned"
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">Application date</span>
+                <input type="date" id="applicationDate" />
+                <span class="field-hint">Defaults to today.</span>
+              </label>
+              <label class="field">
+                <span class="field-label">Response language</span>
+                <select id="language">
+                  <option value="en" selected>English</option>
+                  <option value="de">German</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="submission-fieldset">
+            <legend>
+              <span class="material-symbols-outlined text-[18px] align-middle mr-1" aria-hidden="true">inventory_2</span>
+              Enclosures (what you're mailing)
+            </legend>
+            <p class="hint text-sm text-on-surface-variant mb-2">
+              List everything going into the envelope. Lines appear verbatim
+              on the cover sheet. We pre-populate based on what you've
+              uploaded - edit freely.
+            </p>
+            <textarea
+              id="enclosures"
+              rows="8"
+              class="enclosures-textarea"
+              placeholder="One enclosure per line"
+            ></textarea>
+          </fieldset>
+
+          <div class="form-actions flex justify-end gap-3">
+            <button
+              type="submit"
+              id="generateKitButton"
+              class="action-button primary bg-gradient-to-br from-primary to-primary-container text-on-primary font-label font-bold px-6 py-3 rounded-full inline-flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                >auto_awesome</span
+              >
+              Generate kit
+            </button>
+          </div>
+
+          <p
+            id="submissionError"
+            class="form-error text-xs text-tertiary bg-error-container/40 rounded-md p-2 mt-3"
+            hidden
+          ></p>
+        </form>
+      </section>
+
+      <!-- Step 2: Results (three sections, shown after generation) -->
+      <section id="submissionResult" class="submission-result" hidden>
+        <div class="submission-result-header flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+          <div>
+            <p class="ty-eyebrow mb-2">Step 2</p>
+            <h2 class="ty-headline text-on-surface m-0">Review and download</h2>
+          </div>
+          <button
+            type="button"
+            id="editFormButton"
+            class="action-button tertiary inline-flex items-center gap-1.5 px-3 py-1.5 text-sm text-primary border border-outline-variant/60 rounded-full hover:bg-surface-container-low transition-colors leading-none"
+          >
+            <span class="material-symbols-outlined leading-none" style="font-size:16px;line-height:1;vertical-align:middle" aria-hidden="true">edit</span>
+            Edit inputs
+          </button>
+        </div>
+
+        <!-- Pre-filled application PDF block (Part A) -->
+        <section id="antragBlock" class="card submission-block">
+          <div class="submission-block-header" data-step="01">
+            <div>
+              <h3>
+                <span class="material-symbols-outlined text-[20px] align-middle mr-1" aria-hidden="true">description</span>
+                Pre-filled application PDF (Part A)
+              </h3>
+              <p class="submission-block-note" id="antragNote"></p>
+            </div>
+          </div>
+          <div id="antragAvailability" class="antrag-availability"></div>
+          <div id="antragPreview" class="antrag-preview"></div>
+          <div class="submission-block-actions">
+            <button
+              type="button"
+              id="downloadAntragButton"
+              class="action-button inline-flex items-center gap-2"
+              disabled
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              Download filled application PDF
+            </button>
+          </div>
+        </section>
+
+        <!-- Cover letter block with the big Part B warning banner -->
+        <section id="anschreibenBlock" class="card submission-block">
+          <div class="submission-block-header" data-step="02">
+            <h3>
+              <span class="material-symbols-outlined text-[20px] align-middle mr-1" aria-hidden="true">mail</span>
+              Cover letter draft (Part B)
+            </h3>
+          </div>
+
+          <!-- Warning banner specifically for Part B -->
+          <div class="part-b-warning" role="note">
+            <strong>
+              <span class="material-symbols-outlined text-[18px] align-middle mr-1" aria-hidden="true">campaign</span>
+              About this draft:
+            </strong>
+            <ul>
+              <li>Every sentence comes from a human-written template - no AI generation.</li>
+              <li>
+                Legal citations (§3 BÄO, §3 ÄApprO) are defaults;
+                <strong>verify they apply to your specific case</strong>.
+              </li>
+              <li>
+                The authority address is pulled from our database -
+                <strong
+                  >confirm it against the authority's current website</strong
+                >
+                before mailing.
+              </li>
+              <li>You will sign this in your own name - you are responsible for its contents.</li>
+            </ul>
+          </div>
+
+          <div id="anschreibenWarnings" class="anschreiben-warnings"></div>
+
+          <div class="anschreiben-layout">
+            <!-- Editable plaintext draft (source of truth) -->
+            <div class="anschreiben-editor-col">
+              <label class="field-label" for="anschreibenEditor">
+                Editable draft
+              </label>
+              <textarea
+                id="anschreibenEditor"
+                class="anschreiben-editor"
+                rows="22"
+              ></textarea>
+              <p class="field-hint">
+                Edit freely. The preview updates when you click "Refresh
+                preview".
+              </p>
+              <div class="anschreiben-editor-actions flex gap-2 flex-wrap">
+                <button
+                  type="button"
+                  id="refreshPreviewButton"
+                  class="action-button tertiary inline-flex items-center gap-2 text-sm"
+                >
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                  Refresh preview
+                </button>
+                <button
+                  type="button"
+                  id="copyPlaintextButton"
+                  class="action-button tertiary inline-flex items-center gap-2 text-sm"
+                >
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  Copy plain text
+                </button>
+              </div>
+            </div>
+
+            <!-- Live preview (rendered HTML) -->
+            <div class="anschreiben-preview-col">
+              <label class="field-label">Preview</label>
+              <div id="anschreibenPreview" class="anschreiben-preview-frame"></div>
+            </div>
+          </div>
+
+          <section
+            class="anschreiben-checklist-block"
+            aria-labelledby="anschreibenChecklistTitle"
+          >
+            <h4 id="anschreibenChecklistTitle">
+              Before downloading, verify each of these:
+            </h4>
+            <ul id="reviewChecklist" class="review-checklist"></ul>
+          </section>
+
+          <div id="anschreibenDisclaimer" class="anschreiben-disclaimer"></div>
+
+          <div class="submission-block-actions">
+            <button
+              type="button"
+              id="downloadAnschreibenButton"
+              class="action-button inline-flex items-center gap-2"
+              disabled
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              Download cover letter as PDF
+            </button>
+          </div>
+        </section>
+
+        <!-- Checklist block -->
+        <section id="checklistBlock" class="card submission-block">
+          <div class="submission-block-header" data-step="03">
+            <h3>
+              <span class="material-symbols-outlined text-[20px] align-middle mr-1" aria-hidden="true">list_alt</span>
+              Envelope checklist
+            </h3>
+          </div>
+          <div id="checklistWarnings" class="checklist-warnings"></div>
+          <div id="checklistPreview" class="checklist-preview"></div>
+          <div class="submission-block-actions">
+            <button
+              type="button"
+              id="downloadChecklistButton"
+              class="action-button inline-flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              Download checklist as PDF
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer
+      class="border-t border-outline-variant/20 bg-surface-container-low px-6 py-6 text-xs font-label text-on-surface-variant flex flex-col sm:flex-row justify-between items-center gap-4"
+    >
+      <span>© 2026 KI-Check · AI-assisted review, not a legal opinion.</span>
+      <nav aria-label="Footer" class="flex gap-5">
+        <a href="/" class="hover:text-primary transition-colors">Home</a>
+        <a href="/app" class="hover:text-primary transition-colors">Document review</a>
+        <a href="/roadmap.html" class="hover:text-primary transition-colors">Roadmap</a>
+      </nav>
+    </footer>
+
+    <script src="floating-panels.js"></script>
+    <script src="radar.js"></script>
+    <script src="submission.js"></script>
+    <script type="module" src="motion.js"></script>
+  </body>
+</html>

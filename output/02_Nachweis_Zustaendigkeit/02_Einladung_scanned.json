@@ -1,0 +1,57 @@
+{
+  "doc_class": "NACHWEIS_ZUSTAENDIGKEIT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 43,
+  "metadata": {
+    "full_name": "Frau Dr. med. Fatima El-Sayed",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Städtisches Krankenhaus Beispielstadt, Personalabteilung",
+    "issue_date": "2026-03-04",
+    "expiry_date": null,
+    "country_of_issue": "DE",
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Frau Dr. med. Fatima El-Sayed",
+    "issuing_authority": "Städtisches Krankenhaus Beispielstadt, Personalabteilung",
+    "issue_date": "2026-03-04",
+    "document_type": "NACHWEIS_ZUSTAENDIGKEIT",
+    "country": "DE",
+    "key_content": "Einladung zum Vorstellungsgespräch am 2026-03-26 um 14:00 Uhr im Städtischen Krankenhaus Beispielstadt, Verwaltungsgebäude, 3. OG, Raum 3.14, Kliniker Allee 7, 70174 Stuttgart. Gesprächspartner: Dr. med. Hans-Peter Neumann (Chefarzt Anästhesiologie), Frau Ingrid Vogt (Leiterin Personalabteilung). Bitte Originalunterlagen mitbringen: Personalausweis/Reisepass, Approbation oder Nachweis über den Stand des Anerkennungsverfahrens, Abschlusszeugnisse/Promotionsurkunde (falls vorhanden). Teilnahmebestätigung bis 2026-03-20 erbeten."
+  },
+  "rule_compliance": [
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: employer, position, start_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: employer, position, start_date"
+    }
+  ],
+  "tips": [
+    "Fügen Sie im Nachweis der Zuständigkeit die vollständigen Angaben zum Arbeitgeber ein, inklusive Name und Adresse, und senden Sie das Dokument erneut an die zuständige Approbationsbehörde. Ergänzen Sie die genaue Positionsbezeichnung, die Sie während der Tätigkeit innehatten, und reichen Sie das aktualisierte Dokument zusammen mit den anderen Unterlagen ein. Tragen Sie das genaue Anfangsdatum Ihrer Beschäftigung ein und schicken Sie den vervollständigten Nachweis per E-Mail oder Post an die Behörde, die Ihren Antrag bearbeitet."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.939247311827957,
+  "processing_time_seconds": 32.364925384521484
+}

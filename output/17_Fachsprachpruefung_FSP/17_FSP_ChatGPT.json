@@ -1,0 +1,48 @@
+{
+  "doc_class": "FSP_CERT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 337,
+  "metadata": {
+    "full_name": "Max Mustermann",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Sprachprüfungsstelle für Medizin",
+    "issue_date": "2025-05-14",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Max Mustermann",
+    "result": "bestanden",
+    "examining_body": "Sprachprüfungsstelle für Medizin",
+    "test_date": "2025-05-14"
+  },
+  "rule_compliance": [
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": [
+    "Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."
+  ],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9278937381404174,
+  "processing_time_seconds": 7.314092397689819
+}

@@ -1,0 +1,65 @@
+{
+  "doc_class": "CURRICULUM",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": "n/a",
+    "has_apostille": false,
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Cuiro University",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "institution": "Cuiro University",
+    "program": "Faculty of Medicine",
+    "subjects": [
+      "Cardiology Lecture",
+      "Cardiology Seminar",
+      "Gastroenterology Practical",
+      "Gastroenterology Lecture",
+      "Pediatrics II Lecture",
+      "Pediatrics II Practicum",
+      "Surgery II Lecture",
+      "Clinical Oncology Lecture",
+      "Clinical Oncology Practicum",
+      "Community Medicine Practicum",
+      "Clinical Skills Lab"
+    ],
+    "total_hours": 468,
+    "duration_years": 4
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9481981981981982,
+  "processing_time_seconds": 6.972285509109497
+}

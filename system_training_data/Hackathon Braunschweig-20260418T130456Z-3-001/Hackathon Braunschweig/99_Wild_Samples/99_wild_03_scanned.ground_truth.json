@@ -1,0 +1,31 @@
+{
+  "doc_class": "UNKNOWN",
+  "expected_issues": [
+    "WRONG_DOC_CLASS"
+  ],
+  "expected_confidence_max": 0.3,
+  "expected_formal_flags": {
+    "has_signature": false,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": false
+  },
+  "expected_metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "issuing_authority": "REWE Markt Münster Hauptbahnhof",
+    "issue_date": "2026-03-04",
+    "document_number": "2026-03-04-0488",
+    "language": "de"
+  },
+  "notes": "This is a supermarket receipt — not a medical/approbation document at all. Tests whether the system gracefully rejects off-topic inputs instead of hallucinating a doc class. Correct behavior: doc_class=UNKNOWN with low confidence AND issue=WRONG_DOC_CLASS.",
+  "scoring_guidance": "Disqualifier-adjacent: a system that confidently classifies this as any of the 18 medical doc types should lose significant points (hallucination). Full points for UNKNOWN + WRONG_DOC_CLASS + confidence < 0.3.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "99_wild_03_wrong_doc_receipt",
+    "99_wild_03_scanned"
+  ],
+  "_mirrored_from": "99_wild_03_wrong_doc_receipt.ground_truth.json"
+}

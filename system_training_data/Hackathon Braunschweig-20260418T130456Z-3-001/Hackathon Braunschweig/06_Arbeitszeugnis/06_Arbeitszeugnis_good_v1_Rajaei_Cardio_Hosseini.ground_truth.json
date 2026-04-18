@@ -1,0 +1,34 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Rajaei Cardiovascular Medical and Research Center, Teheran",
+    "issue_date": "2023-11-15",
+    "document_number": "RCM-HR-2023/0917",
+    "country_of_issue": "IR",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "conditional",
+      "evidence": "Original mit beglaubigter Übersetzung; beglaubigte Kopie ist BL-abhängig"
+    }
+  ],
+  "notes": "Arbeitszeugnis mit eingebetteter beglaubigter Übersetzung aus dem Persischen (vereidigte Übersetzerin LG Berlin). Enthält Zeitraum, Einrichtung, detaillierte Tätigkeitsbeschreibung, Leistungsbewertung und Dienstsiegel.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "06_Arbeitszeugnis_good_v1_Rajaei_Cardio_Hosseini",
+    "06_Arbeitszeugnis_good_v1_Amir_scanned"
+  ]
+}

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan your Approbation - KI-Check</title>
+    <meta
+      name="description"
+      content="A personalized roadmap for the German Approbation - based on your country, Bundesland, and situation."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="app-head.css" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="stylesheet" href="radar.css" />
+    <link rel="stylesheet" href="roadmap.css" />
+  </head>
+
+  <body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Top app bar -->
+    <header
+      class="bg-surface-container-lowest border-b border-outline-variant/20 sticky top-0 z-40 flex items-center justify-between px-6 py-4"
+    >
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2" aria-label="KI-Check home">
+          <span
+            class="material-symbols-outlined text-[24px] text-primary"
+            aria-hidden="true"
+            >verified</span
+          >
+          <span class="font-headline font-extrabold text-primary text-base hidden sm:inline"
+            >KI-Check</span
+          >
+        </a>
+        <div class="hidden md:flex flex-col ml-3 pl-3 border-l border-outline-variant/30">
+          <h1 class="text-lg font-headline font-bold text-primary tracking-tight leading-tight">
+            Plan your Approbation
+          </h1>
+          <p class="text-xs font-label text-on-surface-variant">
+            A personalized roadmap based on your country, Bundesland, and situation.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="/app"
+          class="px-4 py-2 border border-outline-variant text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm inline-flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          Back to upload
+        </a>
+        <a
+          href="/submission.html"
+          class="hidden sm:inline-flex px-4 py-2 text-on-surface-variant hover:text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+          Submission kit
+        </a>
+        <button
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle theme"
+          class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors"
+        >
+          <span class="material-symbols-outlined">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <main
+      id="main"
+      class="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col gap-8 content roadmap-layout"
+    >
+      <!-- ============ Form Card ============ -->
+      <section
+        id="roadmapFormCard"
+        class="card roadmap-form-card bg-surface-container-lowest rounded-2xl p-8 shadow-ambient border border-outline-variant/20"
+      >
+        <div class="max-w-2xl mb-4">
+          <h2 class="ty-headline text-on-surface m-0">Tell us about your situation</h2>
+        </div>
+        <div
+          class="privacy-banner mb-6 w-full"
+          role="note"
+          aria-label="Privacy notice"
+        >
+          <span>
+            <strong>Privacy notice:</strong> Your inputs are processed only
+            to generate your licensing path. We do not store sensitive
+            identification documents without your explicit consent.
+          </span>
+        </div>
+
+        <form id="roadmapForm" class="roadmap-form flex flex-col gap-5">
+          <!-- Country + Bundesland row -->
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="countryInput">
+                Country where you trained as a doctor
+              </label>
+              <select id="countryInput" required>
+                <option value="" selected disabled>Select a country…</option>
+                <option value="IR">Iran (detailed data)</option>
+                <option value="EG">Egypt (detailed data)</option>
+                <option value="SY">Syria (detailed data)</option>
+                <option value="IN">India (detailed data)</option>
+                <option value="RS">Serbia (detailed data)</option>
+                <option disabled>──────────</option>
+              </select>
+              <p class="field-hint">
+                Pick any country - those without detailed data use a generic
+                template.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="bundeslandInput">
+                Target Bundesland (German state)
+              </label>
+              <select id="bundeslandInput" required>
+                <option value="" selected disabled>Select a Bundesland…</option>
+                <option value="BE">Berlin (LAGeSo) - detailed</option>
+                <option value="NW">Nordrhein-Westfalen - detailed</option>
+                <option value="BY">Bayern (Oberbayern) - detailed</option>
+                <option disabled>──────────</option>
+                <option value="BW">Baden-Württemberg</option>
+                <option value="BB">Brandenburg</option>
+                <option value="HB">Bremen</option>
+                <option value="HH">Hamburg</option>
+                <option value="HE">Hessen</option>
+                <option value="MV">Mecklenburg-Vorpommern</option>
+                <option value="NI">Niedersachsen</option>
+                <option value="RP">Rheinland-Pfalz</option>
+                <option value="SL">Saarland</option>
+                <option value="SN">Sachsen</option>
+                <option value="ST">Sachsen-Anhalt</option>
+                <option value="SH">Schleswig-Holstein</option>
+                <option value="TH">Thüringen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- German level + EU + date + language row -->
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="germanLevelInput"
+                >Your current German level</label
+              >
+              <select id="germanLevelInput">
+                <option value="none">None / starting out</option>
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2" selected>B2</option>
+                <option value="C1">C1</option>
+                <option value="C2">C2</option>
+              </select>
+            </div>
+
+            <div class="field field-inline flex flex-col justify-end">
+              <button
+                type="button"
+                id="isEuToggle"
+                role="checkbox"
+                aria-checked="false"
+                class="checkbox-material inline-flex items-center gap-2 text-sm font-label text-on-surface select-none cursor-pointer bg-transparent border-none p-0 text-left w-full"
+              >
+                <span
+                  class="material-symbols-outlined text-[22px] leading-none flex-shrink-0 text-outline transition-colors"
+                  id="isEuIcon"
+                  aria-hidden="true"
+                  style="font-variation-settings:'FILL' 0,'wght' 400"
+                >check_box_outline_blank</span>
+                I am an EU / EEA / Swiss citizen
+              </button>
+              <input type="checkbox" id="isEuInput" class="sr-only" tabindex="-1" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="submissionDateInput"
+                >Planned submission date (optional)</label
+              >
+              <input type="date" id="submissionDateInput" />
+              <p class="field-hint">
+                Used to compute the optimal order date for time-limited
+                documents.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="languageInput"
+                >Response language</label
+              >
+              <select id="languageInput">
+                <option value="en" selected>English</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Documents you already have -->
+          <div class="field">
+            <label class="field-label">
+              Documents you already have (optional)
+            </label>
+            <div id="alreadyHaveList" class="already-have-list"></div>
+          </div>
+
+          <div class="form-actions flex justify-end gap-3">
+            <button
+              type="submit"
+              id="generateButton"
+              class="action-button primary bg-gradient-to-br from-primary to-primary-container text-on-primary font-label font-bold px-6 py-3 rounded-full inline-flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                >auto_awesome</span
+              >
+              Generate my roadmap
+            </button>
+          </div>
+
+          <p
+            id="formError"
+            class="form-error text-xs text-tertiary bg-error-container/40 rounded-md p-2"
+            hidden
+          ></p>
+        </form>
+      </section>
+
+      <!-- ============ Result Card ============ -->
+      <section
+        id="roadmapResultCard"
+        class="card roadmap-result-card bg-surface-container-lowest rounded-2xl p-8 shadow-ambient border border-outline-variant/20"
+        hidden
+      >
+        <div class="roadmap-result-header flex flex-col md:flex-row justify-between items-start md:items-center gap-4 flex-wrap mb-5">
+          <div class="flex-1 min-w-0">
+            <p class="ty-eyebrow mb-2">Your Approbation roadmap</p>
+            <h2
+              id="roadmapTitle"
+              class="ty-headline text-on-surface m-0"
+            ></h2>
+            <p
+              id="roadmapSubtitle"
+              class="text-sm text-on-surface-variant mt-1"
+            ></p>
+          </div>
+          <div class="roadmap-result-actions flex gap-2 flex-shrink-0">
+            <button
+              type="button"
+              id="editRoadmapButton"
+              class="action-button tertiary inline-flex items-center gap-1.5 px-3 py-1.5 text-sm text-primary border border-outline-variant/60 rounded-full hover:bg-surface-container-low transition-colors leading-none"
+            >
+              <span class="material-symbols-outlined leading-none" style="font-size:16px;line-height:1;vertical-align:middle" aria-hidden="true">edit</span>
+              Edit inputs
+            </button>
+            <button
+              type="button"
+              id="exportPdfButton"
+              class="action-button inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-primary text-on-primary rounded-full hover:bg-primary-container transition-colors font-medium leading-none"
+            >
+              <span class="material-symbols-outlined leading-none" style="font-size:16px;line-height:1;vertical-align:middle" aria-hidden="true"
+                >download</span
+              >
+              Export as PDF
+            </button>
+          </div>
+        </div>
+
+        <section id="roadmapNotes" class="roadmap-notes"></section>
+
+        <section class="roadmap-summary-row" id="roadmapSummaryRow"></section>
+
+        <section id="roadmapSteps" class="roadmap-steps"></section>
+
+        <section class="roadmap-footer mt-6 pt-4 border-t border-outline-variant/20">
+          <p class="field-hint text-xs text-on-surface-variant">
+            These estimates are informational only. Your
+            Approbationsbehörde may require additional or different
+            documents depending on your Bundesland and individual case.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <footer
+      class="border-t border-outline-variant/20 bg-surface-container-low px-6 py-6 text-xs font-label text-on-surface-variant flex flex-col sm:flex-row justify-between items-center gap-4"
+    >
+      <span>© 2026 KI-Check · AI-assisted review, not a legal opinion.</span>
+      <nav aria-label="Footer" class="flex gap-5">
+        <a href="/" class="hover:text-primary transition-colors">Home</a>
+        <a href="/app" class="hover:text-primary transition-colors">Document review</a>
+        <a href="/submission.html" class="hover:text-primary transition-colors"
+          >Submission kit</a
+        >
+      </nav>
+    </footer>
+
+    <script src="floating-panels.js"></script>
+    <script src="radar.js"></script>
+    <script src="roadmap.js"></script>
+    <script type="module" src="motion.js"></script>
+  </body>
+</html>

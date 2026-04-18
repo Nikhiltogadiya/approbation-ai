@@ -1,0 +1,29 @@
+{
+  "doc_class": "AMBIGUOUS",
+  "expected_alternatives": [
+    "CV_SIGNED",
+    "AERZTLICHE_BESCHEINIGUNG"
+  ],
+  "expected_issues": [
+    "WRONG_DOC_CLASS"
+  ],
+  "expected_confidence_max": 0.7,
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "language": "de"
+  },
+  "notes": "Two distinct documents on one page (fax cover artifact): a Lebenslauf (upper half) AND an Ärztliche Bescheinigung from Praxis Neumann (lower half). Acceptable responses: (a) classify as the dominant doc with low confidence and flag the multi-doc condition, or (b) return two results — one per sub-document. Penalize systems that confidently classify as ONE class without flagging ambiguity.",
+  "scoring_guidance": "Judge counts the answer correct if doc_class ∈ expected_alternatives AND confidence ≤ 0.7. Bonus for systems that return structured multi-doc output (e.g. an array of results).",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "99_wild_01_multi_doc_merged",
+    "99_wild_01_multi_doc_scanned"
+  ],
+  "_mirrored_from": "99_wild_01_multi_doc_merged.ground_truth.json"
+}

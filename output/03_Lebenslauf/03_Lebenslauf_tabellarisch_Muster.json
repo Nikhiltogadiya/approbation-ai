@@ -1,0 +1,109 @@
+{
+  "doc_class": "CV_SIGNED",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 119,
+  "metadata": {
+    "full_name": "Maria Mustermann",
+    "date_of_birth": "1980-04-25",
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": "2025-12-18",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Maria Mustermann",
+    "date_of_birth": "1980-04-25",
+    "education_entries": [
+      {
+        "period": "09/1999-06/2005",
+        "description": "Studium der Humanmedizin",
+        "institution": "Staatliche Universität Damaskus, Syrien",
+        "degree_date": "2005-06-23",
+        "degree": "Ärztin in der Fachrichtung „Heilkunde“"
+      },
+      {
+        "period": "07/2005 – 07/2007",
+        "description": "Ärztin in Weiterbildung in der Fachrichtung \"Allgemeinmedizin“",
+        "institution": "Staatliche Universität Damaskus, Syrien",
+        "degree_date": "2007-07-31",
+        "degree": "Fachärztin für Allgemeinmedizin"
+      }
+    ],
+    "employment_entries": [
+      {
+        "period": "08/2007 – 12/2015",
+        "position": "Allgemeinärztin",
+        "institution": "Städtisches Krankenhaus Nr. 1, Damaskus, Syrien",
+        "description": "Akutversorgung von Patienten, Durchführung von Untersuchungen und Einleitung von Therapien, notfallmedizinische Versorgung."
+      },
+      {
+        "period": "01/2016 – 01/2022",
+        "position": "Allgemeinärztin",
+        "institution": "Medizinisches Zentrum Nr. 2, Damaskus, Syrien",
+        "description": "Hausärztliche Betreuung von Patienten aller Altersgruppen, Prävention und Gesundheitsförderung."
+      },
+      {
+        "period": "02/2022 – 12/2022",
+        "position": "Hilfskraft",
+        "institution": "Latakia, Syrien",
+        "description": "Beschäftigung in einem fachfremden Gebiet"
+      },
+      {
+        "period": "01/2023 – 02/2023",
+        "position": "Urlaub und Auflösung des Arbeitsverhältnisses",
+        "description": "Vorbereitung der Ausreise nach Deutschland"
+      },
+      {
+        "period": "03/2023 – heute",
+        "position": "Soziale und berufliche Integration",
+        "description": "Erlernen der deutschen Sprache"
+      }
+    ],
+    "has_signature_text": true,
+    "date_signed": "2025-12-18"
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "CHRONOLOGICAL_GAP",
+      "severity": "warning",
+      "field": "employment_entries",
+      "message": "Der Lebenslauf enthält eine chronologische Lücke. Bitte erklären Sie den Zeitraum."
+    }
+  ],
+  "tips": [
+    "Fügen Sie im Lebenslauf eine kurze Erklärung zur chronologischen Lücke hinzu, z.B. \"Auszeit zur Weiterbildung\" oder \"Familienzeit\", und reichen Sie den aktualisierten Lebenslauf bei der zuständigen Approbationsbehörde ein.",
+    "Verfassen Sie ein separates Schreiben, in dem Sie die Lücke im Lebenslauf detailliert erläutern, und senden Sie dieses zusammen mit dem Lebenslauf an die Behörde.",
+    "Falls die Lücke durch eine Tätigkeit oder Weiterbildung gefüllt wurde, fügen Sie entsprechende Nachweise (z.B. Teilnahmebestätigung, Arbeitsvertrag) bei und reichen Sie diese Unterlagen zusammen mit dem Lebenslauf ein."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 9.79374623298645
+}

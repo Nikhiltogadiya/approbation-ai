@@ -1,0 +1,35 @@
+code: BY
+name: Bayern
+authority: "Regierung von Oberbayern"
+authority_url: "https://www.regierung.oberbayern.bayern.de/aufgaben/gesundheit_verbraucherschutz/heilberufe/"
+estimated_processing_months: [4, 8]
+
+steps:
+  - id: antrag
+  - id: cv_signed
+  - id: diploma_certify
+  - id: diploma_apostille
+    only_if: non_eu
+  - id: diploma_translate
+  - id: curriculum_certify
+  - id: passport_copy
+  - id: meldebescheinigung
+  - id: heimat_fuehrungszeugnis
+    only_if: non_eu
+  - id: eu_fuehrungszeugnis
+  - id: good_standing
+    only_if: non_eu
+  - id: aerztliche_bescheinigung
+  - id: arbeitszeugnis
+  - id: b2_cert
+    skip_if_have: true
+  - id: fsp_booking
+    skip_if_have: true
+
+notes:
+  en:
+    - "Bavaria centralizes Approbation applications at the Regierung von Oberbayern (Munich), regardless of the applicant's Bundesland residence."
+    - "The FSP is run by the Landesärztekammer Bayern with waiting lists of 3-5 months."
+  de:
+    - "Bayern zentralisiert die Approbationsanträge bei der Regierung von Oberbayern (München), unabhängig vom Wohnort im Bundesland."
+    - "Die FSP wird von der Landesärztekammer Bayern durchgeführt, mit Wartezeiten von 3-5 Monaten."

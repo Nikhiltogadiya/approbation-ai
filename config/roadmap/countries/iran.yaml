@@ -1,0 +1,28 @@
+country_code: IR
+country_name:
+  en: "Iran"
+  de: "Iran"
+eu_status: non_eu
+is_hague_member: false
+legalization_path: consular   # instead of apostille, requires consular legalization
+step_overrides:
+  diploma_apostille:
+    title:
+      en: "Consular legalization of your diploma"
+      de: "Konsularische Legalisation Ihres Diploms"
+    description_hint:
+      en: "Iran is not a Hague Convention member. Instead of an apostille, have your diploma legalized by the German Embassy in Tehran."
+      de: "Iran ist kein Mitglied des Haager Übereinkommens. Statt einer Apostille muss Ihr Diplom durch die Deutsche Botschaft in Teheran legalisiert werden."
+    authority: "German Embassy in Tehran / Iranian Ministry of Foreign Affairs"
+    authority_url: "https://teheran.diplo.de/"
+    estimated_days: [21, 60]
+    estimated_cost_eur: [80, 200]
+  heimat_fuehrungszeugnis:
+    authority: "Iranian Ministry of Justice / Police HQ"
+    estimated_days: [21, 45]
+    estimated_cost_eur: [20, 60]
+  good_standing:
+    authority: "Iranian Medical Council (IRIMC)"
+    authority_url: "https://irimc.org/"
+    estimated_days: [14, 30]
+    estimated_cost_eur: [30, 80]

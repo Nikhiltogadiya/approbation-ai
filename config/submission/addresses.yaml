@@ -1,0 +1,63 @@
+# Postal addresses and contact details for each Bundesland's Approbationsbehörde.
+# Used by the submission kit to populate cover pages and Anschreiben.
+#
+# Source: the official authority websites linked in config/roadmap/bundeslaender/*.yaml.
+# Updated: 2026-04-16.
+#
+# NOTE: Addresses may change. The cover page always shows these verbatim so the user
+# can cross-check against the authority's current website before mailing.
+
+BE:
+  authority_name: "Landesamt für Gesundheit und Soziales Berlin"
+  department: "Referat Gesundheitsberufe (Approbation)"
+  address_lines:
+    - "Turmstraße 21, Haus A"
+    - "10559 Berlin"
+  website: "https://www.berlin.de/lageso/gesundheit/berufe-im-gesundheitswesen/arzt/"
+  aktenzeichen_field: "Aktenzeichen"
+  aktenzeichen_hint_en: "If you have received an Aktenzeichen (case reference) from LAGeSo, enter it below. Otherwise leave blank - LAGeSo will assign one upon receipt."
+  aktenzeichen_hint_de: "Falls Sie bereits ein Aktenzeichen vom LAGeSo erhalten haben, geben Sie es hier an. Andernfalls wird es nach Eingang vergeben."
+
+NW:
+  authority_name: "Bezirksregierung"
+  department: "Approbationsbehörde"
+  address_lines:
+    - "(Ihre zuständige Bezirksregierung: Arnsberg, Detmold, Düsseldorf, Köln oder Münster)"
+    - "Route via the NRW citizen portal to your responsible district"
+  website: "https://www.bezreg-muenster.de/de/gesundheit_und_soziales/approbation/approbation.html"
+  aktenzeichen_field: "Aktenzeichen"
+  aktenzeichen_hint_en: "NRW routes applications to one of five Bezirksregierungen based on your place of residence. Check the NRW citizen portal before mailing."
+  aktenzeichen_hint_de: "NRW leitet Anträge abhängig vom Wohnort an eine von fünf Bezirksregierungen weiter. Den zuständigen Bezirk vor dem Versand im NRW-Bürgerportal prüfen."
+
+BY:
+  authority_name: "Regierung von Oberbayern"
+  department: "Sachgebiet 55.2 Gesundheit"
+  address_lines:
+    - "Maximilianstraße 39"
+    - "80538 München"
+  website: "https://www.regierung.oberbayern.bayern.de/aufgaben/gesundheit_verbraucherschutz/heilberufe/"
+  aktenzeichen_field: "Aktenzeichen"
+  aktenzeichen_hint_en: "Bavaria centralizes all Approbation applications at the Regierung von Oberbayern, regardless of the applicant's residence."
+  aktenzeichen_hint_de: "Bayern zentralisiert alle Approbationsanträge bei der Regierung von Oberbayern, unabhängig vom Wohnort."
+
+BW:
+  authority_name: "Regierungspräsidium Stuttgart"
+  department: "Referat 95 – Landesprüfungsamt für Medizin und Pharmazie"
+  address_lines:
+    - "Nordbahnhofstraße 135"
+    - "70191 Stuttgart"
+  website: "https://rp.baden-wuerttemberg.de/rps/abt9/ref95/"
+  aktenzeichen_field: "Aktenzeichen"
+  aktenzeichen_hint_en: "Baden-Württemberg centralizes Approbation applications at Regierungspräsidium Stuttgart."
+  aktenzeichen_hint_de: "Baden-Württemberg bündelt die Approbationsanträge beim Regierungspräsidium Stuttgart."
+
+# Fallback for Bundesländer without a dedicated entry.
+_fallback:
+  authority_name: "[Ihre zuständige Approbationsbehörde]"
+  department: "Approbationsbehörde"
+  address_lines:
+    - "[Bitte auf der Website Ihrer Landesbehörde die aktuelle Postadresse prüfen]"
+  website: null
+  aktenzeichen_field: "Aktenzeichen"
+  aktenzeichen_hint_en: "We don't have detailed data for this Bundesland. Please look up the postal address on your state's Approbation website before mailing."
+  aktenzeichen_hint_de: "Für dieses Bundesland liegen uns keine detaillierten Daten vor. Bitte die aktuelle Postadresse auf der Website der Landesbehörde prüfen."

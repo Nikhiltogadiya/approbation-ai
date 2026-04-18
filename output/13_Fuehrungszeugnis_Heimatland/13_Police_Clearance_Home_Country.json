@@ -1,0 +1,80 @@
+{
+  "doc_class": "HEIMAT_FUEHRUNGSZEUGNIS",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": true,
+    "has_date": false,
+    "has_apostille": false,
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": true,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 3018,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "THE NIGERIA POLICE",
+    "issue_date": "2018-01-10",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "belegart": "POLICE CHARACTER CERTIFICATE",
+    "issuing_authority": "THE NIGERIA POLICE",
+    "issue_date": "2018-01-10"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must be original -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "fail",
+      "evidence": "Document is 3018 days old, exceeds 90-day limit",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "EXPIRED_MAX_AGE",
+      "severity": "error",
+      "field": null,
+      "message": "Document is 3018 days old, exceeds 90-day limit"
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Beantragen Sie ein neues Führungszeugnis, da das aktuelle älter als 90 Tage ist, bei der zuständigen Meldebehörde oder online über das Bundesamt für Justiz.",
+    "Tragen Sie das Ausstellungsdatum des neuen Führungszeugnisses deutlich auf dem Dokument ein, bevor Sie es einreichen.",
+    "Reichen Sie das aktuelle, gültige Führungszeugnis zusammen mit Ihrem Antrag auf Approbation bei der zuständigen Landesprüfungsbehörde ein."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9927007299270073,
+  "processing_time_seconds": 34.81276297569275
+}

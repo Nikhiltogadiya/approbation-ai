@@ -1,0 +1,26 @@
+country_code: SY
+country_name:
+  en: "Syria"
+  de: "Syrien"
+eu_status: non_eu
+is_hague_member: false
+legalization_path: consular
+step_overrides:
+  diploma_apostille:
+    title:
+      en: "Consular legalization of your diploma"
+      de: "Konsularische Legalisation Ihres Diploms"
+    description_hint:
+      en: "Syria is not a Hague Convention member. Diplomas typically need legalization via the Syrian Ministry of Foreign Affairs and the German representation (currently limited -check with your Bundesland for alternative paths such as the Anerkennungs-Finder for displaced professionals)."
+      de: "Syrien ist kein Haager-Konvention-Mitglied. Diplome benötigen in der Regel eine Legalisation durch das syrische Außenministerium und die deutsche Vertretung (aktuell eingeschränkt -alternative Wege wie der Anerkennungs-Finder für geflüchtete Fachkräfte prüfen)."
+    authority: "Syrian Ministry of Foreign Affairs / Anerkennungsfinder"
+    estimated_days: [30, 120]
+    estimated_cost_eur: [80, 250]
+  heimat_fuehrungszeugnis:
+    authority: "Syrian Ministry of Interior (limited access -alternative affidavit paths exist for refugees)"
+    estimated_days: [30, 180]
+    estimated_cost_eur: [20, 80]
+  good_standing:
+    authority: "Syrian Medical Syndicate (if accessible)"
+    estimated_days: [30, 90]
+    estimated_cost_eur: [20, 80]

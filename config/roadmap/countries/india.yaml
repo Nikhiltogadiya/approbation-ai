@@ -1,0 +1,22 @@
+country_code: IN
+country_name:
+  en: "India"
+  de: "Indien"
+eu_status: non_eu
+is_hague_member: true
+legalization_path: apostille
+step_overrides:
+  diploma_apostille:
+    authority: "Indian Ministry of External Affairs (MEA)"
+    authority_url: "https://www.mea.gov.in/apostille.htm"
+    estimated_days: [10, 21]
+    estimated_cost_eur: [15, 40]
+  heimat_fuehrungszeugnis:
+    authority: "Indian Police Clearance Certificate (via Passport Seva or local police)"
+    estimated_days: [14, 28]
+    estimated_cost_eur: [5, 25]
+  good_standing:
+    authority: "Medical Council of India / National Medical Commission (NMC)"
+    authority_url: "https://www.nmc.org.in/"
+    estimated_days: [21, 60]
+    estimated_cost_eur: [20, 80]

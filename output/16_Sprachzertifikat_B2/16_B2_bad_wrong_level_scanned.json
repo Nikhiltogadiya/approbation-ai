@@ -1,0 +1,64 @@
+{
+  "doc_class": "B2_CERT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 53,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": "2026-02-22",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": "TELC-12-0522-2026-0022841"
+  },
+  "extracted_fields": {
+    "full_name": "Amir Hosseini",
+    "language_level": "B1",
+    "provider": "telc gGmbH",
+    "test_date": "2026-02-22",
+    "document_number": "TELC-12-0522-2026-0022841"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MAX_AGE_3_YEARS",
+      "status": "pass",
+      "evidence": "Document is 53 days old, within 3-year limit",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "WRONG_LEVEL",
+      "severity": "error",
+      "field": "language_level",
+      "message": "Das Sprachzertifikat bescheinigt Niveau 'B1', aber mindestens B2 ist erforderlich."
+    }
+  ],
+  "tips": [
+    "Besorgen Sie ein neues Sprachzertifikat mit mindestens B2-Niveau, zum Beispiel das Goethe-Zertifikat B2, und reichen Sie dieses beim zuständigen Prüfungsamt ein.",
+    "Kontaktieren Sie das Prüfungsamt Ihrer Approbationsbehörde und fragen Sie nach anerkannten B2-Zertifikaten, die Sie schnell nachreichen können.",
+    "Falls Sie bereits einen B2-Sprachtest bestanden haben, aber das Zertifikat fehlt, lassen Sie sich eine offizielle Bestätigung der Sprachschule oder des Prüfungsinstituts ausstellen und senden Sie diese an die Approbationsbehörde."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9058394160583941,
+  "processing_time_seconds": 26.71571969985962
+}

@@ -1,0 +1,15 @@
+bundesland: BY
+# Bayern centralises Approbation applications at the Regierung von Oberbayern in
+# München (Maximilianstraße 39). The letter always addresses Sachgebiet 55.2.
+
+body_de:
+  - "hiermit beantrage ich die Erteilung der Approbation als {{gender_title_de}} gemäß §3 der Bundesärzteordnung (BÄO) in Verbindung mit §3 der Approbationsordnung für Ärzte (ÄApprO)."
+  - "Mein Medizinstudium habe ich in {{country_of_training_de}} erfolgreich abgeschlossen. {{eu_statement_de}}"
+  - "Die erforderlichen Nachweise über Ausbildung, Identität und persönliche Zuverlässigkeit sind dem Antrag beigefügt. Eine Aufstellung aller Anlagen finden Sie auf dem beigefügten Deckblatt."
+  - "Für Rückfragen stehe ich Ihnen telefonisch unter {{applicant_phone}} oder per E-Mail an {{applicant_email}} gerne zur Verfügung."
+
+body_en:
+  - "I hereby apply for the grant of Approbation under §3 BÄO in conjunction with §3 ÄApprO."
+  - "I completed my medical training in {{country_of_training_de}}. {{eu_statement_en}}"
+  - "Evidence of my training, identity, and personal reliability is enclosed. A list of all enclosures is on the attached cover sheet."
+  - "For any queries, I can be reached by phone at {{applicant_phone}} or by email at {{applicant_email}}."

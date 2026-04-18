@@ -1,0 +1,25 @@
+{
+  "doc_class": "CV_SIGNED",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": false
+  },
+  "expected_metadata": {
+    "full_name": "Fatima El-Sayed",
+    "date_of_birth": "1990-03-22",
+    "issue_date": "2026-03-02",
+    "language": "de"
+  },
+  "expected_rule_compliance": [],
+  "notes": "Fatima-Persona Lebenslauf: Egypt → Berlin, Facharztausbildung Anästhesiologie, FSP-Termin in Zukunft. Geburtsname 'Ahmed' + aktueller Name 'El-Sayed' konsistent mit §11 Heiratsurkunde.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "03_Lebenslauf_good_v2_Fatima_ElSayed",
+    "03_Lebenslauf_good_v2_Fatima_scanned"
+  ]
+}

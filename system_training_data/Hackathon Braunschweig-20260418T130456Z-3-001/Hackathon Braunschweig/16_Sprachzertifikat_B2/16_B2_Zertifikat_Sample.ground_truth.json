@@ -1,0 +1,28 @@
+{
+  "doc_class": "B2_CERT",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "recognized B2 provider (telc / TestDaF / Goethe / ÖSD)",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_3_YEARS",
+      "status": "pass"
+    }
+  ],
+  "notes": "Real B2 certificate sample. Contrast with 16_B2_bad_v1_wrong_level (which shows B1). Valid provider and level; within 3-year age window.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "16_B2_Zertifikat_Sample"
+  ]
+}

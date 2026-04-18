@@ -1,0 +1,34 @@
+{
+  "doc_class": "B2_CERT",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 117
+  },
+  "expected_metadata": {
+    "full_name": "Rayan Kaddoura",
+    "date_of_birth": "1996-01-22",
+    "issuing_authority": "Goethe-Institut e.V.",
+    "issue_date": "2025-12-22",
+    "document_number": "GI-B2-15122025-HH-00342",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_3_YEARS",
+      "status": "pass",
+      "evidence": "Issued 2025-12-22, age 117 days"
+    }
+  ],
+  "notes": "Valid B2 certificate from recognized provider (Goethe-Institut). Level=B2, result=bestanden. Within 3-year window.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h11_B2_Rayan_Goethe_good_scanned.pdf"
+  ]
+}

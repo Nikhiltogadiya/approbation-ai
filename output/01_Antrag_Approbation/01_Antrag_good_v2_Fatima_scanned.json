@@ -1,0 +1,56 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 45,
+  "metadata": {
+    "full_name": "Fatima El-Sayed",
+    "date_of_birth": "1990-03-22",
+    "nationality": "EG",
+    "issuing_authority": "Landesamt für Gesundheit und Soziales Berlin (LAGeSo)",
+    "issue_date": "2026-03-02",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Fatima El-Sayed",
+    "date_of_birth": "1990-03-22",
+    "nationality": "EG",
+    "address": "Hauptstraße 118, 10827 Berlin, Deutschland",
+    "issuing_authority": "Landesamt für Gesundheit und Soziales Berlin (LAGeSo)",
+    "bundesland": "Berlin",
+    "has_signature_text": true,
+    "date_signed": "2026-03-02"
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 5 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9244173840016796,
+  "processing_time_seconds": 48.45397210121155
+}

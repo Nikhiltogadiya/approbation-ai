@@ -1,0 +1,21 @@
+country_code: RS
+country_name:
+  en: "Serbia"
+  de: "Serbien"
+eu_status: non_eu
+is_hague_member: true
+legalization_path: apostille
+step_overrides:
+  diploma_apostille:
+    authority: "Serbian Ministry of Justice / First Basic Court in Belgrade"
+    estimated_days: [7, 21]
+    estimated_cost_eur: [20, 60]
+  heimat_fuehrungszeugnis:
+    authority: "Serbian Ministry of Interior"
+    estimated_days: [7, 21]
+    estimated_cost_eur: [5, 25]
+  good_standing:
+    authority: "Serbian Medical Chamber (Lekarska komora Srbije)"
+    authority_url: "https://www.lks.org.rs/"
+    estimated_days: [14, 30]
+    estimated_cost_eur: [15, 50]

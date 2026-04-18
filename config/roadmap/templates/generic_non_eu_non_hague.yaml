@@ -1,0 +1,23 @@
+# Fallback for non-EU countries that are NOT Hague Convention members.
+# No apostille available -documents need consular legalization via the
+# German embassy.
+country_code: null
+country_name:
+  en: "non-EU country (non-Hague)"
+  de: "Nicht-EU-Land (Nicht-Haager)"
+eu_status: non_eu
+is_hague_member: false
+legalization_path: consular
+step_overrides:
+  diploma_apostille:
+    title:
+      en: "Consular legalization of your diploma"
+      de: "Konsularische Legalisation Ihres Diploms"
+    description_hint:
+      en: "Your country is not a Hague Convention member. Documents need consular legalization, typically through your country's Foreign Ministry followed by the German embassy or consulate."
+      de: "Ihr Land ist nicht Mitglied des Haager Übereinkommens. Dokumente müssen konsularisch legalisiert werden, in der Regel durch das Außenministerium Ihres Landes und anschließend die deutsche Botschaft oder das Konsulat."
+    estimated_days: [30, 90]
+    estimated_cost_eur: [100, 300]
+note:
+  en: "Your country is not a Hague Convention member. The apostille path is unavailable; use consular legalization instead. Timelines can vary significantly -allow extra time."
+  de: "Ihr Land ist kein Mitglied des Haager Übereinkommens. Stattdessen muss die konsularische Legalisation genutzt werden. Zeitpläne können stark variieren -zusätzliche Zeit einplanen."

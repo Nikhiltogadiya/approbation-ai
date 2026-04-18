@@ -1,0 +1,23 @@
+{
+  "doc_class": "FSP_CERT",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "Ärztekammer (Landesärztekammer)",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [],
+  "notes": "AI-generated Fachsprachprüfung certificate. Issued by an Ärztekammer with 'bestanden' result. No formal max-age rule but the exam must be passed before Approbation is granted.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "17_FSP_ChatGPT"
+  ]
+}

@@ -1,0 +1,721 @@
+/* ============================================================
+   Submission kit page - intake form + three result blocks.
+   Digital Archivist: Manrope headings, tonal layering,
+   teal accent, 8px grid. Warnings are deliberately prominent.
+   ============================================================ */
+
+.submission-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
+
+/* --- Top-of-page warning banner --- */
+.submission-warning-banner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  background: var(--g2g-yellow-50);
+  border: none;
+  border-left: 4px solid var(--g2g-yellow);
+  color: #5d3d00;
+  border-radius: 16px;
+  margin-top: 12px;
+  box-shadow: 0 4px 12px rgba(232, 149, 46, 0.08);
+}
+
+.submission-warning-banner strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.submission-warning-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .submission-warning-banner {
+  background: var(--g2g-yellow-50, #261f14);
+  color: #f4d98b;
+  border-left-color: var(--g2g-yellow, #f0a840);
+}
+
+/* --- Form card --- */
+.submission-form-card {
+  padding: 24px;
+}
+
+.submission-form-card h2 {
+  margin: 0 0 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.submission-form-card .hint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted, #6b7280);
+}
+
+.submission-fieldset {
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-radius: 10px;
+  padding: 14px 16px 18px;
+  margin: 0 0 16px;
+}
+
+.submission-fieldset legend {
+  padding: 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--g2g-blue, #084C61);
+}
+
+.submission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+}
+
+.submission-grid .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.submission-grid .field-span-2 {
+  grid-column: span 2;
+}
+
+.submission-grid .field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--muted, #6b7280);
+  margin: 2px 0 0;
+}
+
+.submission-form input[type="text"],
+.submission-form input[type="tel"],
+.submission-form input[type="email"],
+.submission-form input[type="date"],
+.submission-form select,
+.submission-form textarea {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  transition: all 0.18s ease;
+}
+
+.submission-form textarea {
+  border-radius: 16px;
+}
+
+.submission-form input:focus,
+.submission-form select:focus,
+.submission-form textarea:focus {
+  outline: none;
+  border-color: var(--g2g-blue, #084C61);
+  box-shadow: 0 0 0 3px rgba(8, 76, 97, 0.10);
+}
+
+.enclosures-textarea {
+  width: 100%;
+  min-height: 140px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.form-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--danger-bg, #fde9e9);
+  border: 1px solid color-mix(in srgb, var(--danger-text) 30%, transparent);
+  color: var(--danger-text, #ba1a1a);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* --- Result section --- */
+.submission-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.submission-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.submission-result-header h2 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.submission-block {
+  padding: 24px 28px;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 24px;
+}
+
+.submission-block-header {
+  margin-bottom: 16px;
+  border-bottom: none;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.submission-block-header h3 {
+  margin: 0 0 4px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--g2g-blue, #084C61);
+  letter-spacing: -0.01em;
+}
+
+.submission-block-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+}
+
+.submission-block-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* --- Part B warning (Anschreiben) --- */
+.part-b-warning {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.part-b-warning strong {
+  display: block;
+  font-size: 14px;
+  color: #92400e;
+  margin-bottom: 8px;
+}
+
+.part-b-warning ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #7c2d12;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.part-b-warning li {
+  margin: 2px 0;
+}
+
+[data-theme="dark"] .part-b-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  border-color: #d97706;
+}
+
+[data-theme="dark"] .part-b-warning strong,
+[data-theme="dark"] .part-b-warning ul {
+  color: #fcd34d;
+}
+
+/* --- Warnings list (per-block) --- */
+.anschreiben-warnings,
+.checklist-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.warning-item {
+  padding: 8px 12px;
+  background: #fff5d6;
+  color: #5d3d00;
+  border-left: 3px solid #c98a00;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+[data-theme="dark"] .warning-item {
+  background: rgba(201, 138, 0, 0.1);
+  color: #f4d98b;
+}
+
+/* --- Anschreiben two-column layout --- */
+.anschreiben-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .anschreiben-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anschreiben-editor-col,
+.anschreiben-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.anschreiben-editor {
+  width: 100%;
+  min-height: 380px;
+  font-family: "Consolas", "Menlo", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0b2a35);
+  resize: vertical;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.anschreiben-editor:focus {
+  outline: none;
+  border-color: var(--g2g-blue, #084C61);
+  box-shadow: 0 0 0 3px rgba(8, 76, 97, 0.10);
+}
+
+.anschreiben-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.anschreiben-preview-frame {
+  border: none;
+  border-radius: 16px;
+  padding: 24px 28px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 380px;
+  max-height: 520px;
+  overflow-y: auto;
+  box-shadow: 0 2px 12px rgba(8, 76, 97, 0.08);
+}
+
+[data-theme="dark"] .anschreiben-preview-frame {
+  background: #fffef7;
+}
+
+.anschreiben {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+  font-size: 13px;
+}
+
+.anschreiben-sender {
+  text-align: right;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+.anschreiben-authority {
+  margin: 10px 0 24px;
+  line-height: 1.3;
+}
+
+.anschreiben-date {
+  text-align: right;
+  margin: 10px 0;
+}
+
+.anschreiben-extra-header {
+  margin: 6px 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.anschreiben-subject {
+  margin: 18px 0 14px;
+}
+
+.anschreiben-greeting,
+.anschreiben-para,
+.anschreiben-closing {
+  margin: 0 0 10px;
+}
+
+.anschreiben-signature-line {
+  margin-top: 32px;
+}
+
+.anschreiben-signature-name {
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.anschreiben-footer {
+  margin-top: 28px;
+  font-size: 10px;
+  color: #666;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+}
+
+/* --- Review checklist (must tick all before download) --- */
+.anschreiben-checklist-block {
+  margin-top: 18px;
+  border-top: 1px solid var(--border, #d9dde2);
+  padding-top: 14px;
+}
+
+.anschreiben-checklist-block h4 {
+  margin: 0 0 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--g2g-blue, #084C61);
+}
+
+.review-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-soft, #f7fafb);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  transition: background-color 0.15s ease;
+}
+
+.review-item:hover {
+  background: color-mix(in srgb, var(--surface-soft) 50%, var(--surface));
+}
+
+.review-item input[type="checkbox"] {
+  margin-top: 3px;
+}
+
+.review-item label {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* --- Disclaimer block below checklist --- */
+.anschreiben-disclaimer {
+  margin-top: 14px;
+}
+
+.disclaimer-block {
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--danger-bg) 60%, transparent);
+  border-left: 3px solid var(--danger-text, #ba1a1a);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--danger-text, #ba1a1a);
+}
+
+.disclaimer-block strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.disclaimer-block p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text, #1a1a1a);
+}
+
+[data-theme="dark"] .disclaimer-block {
+  background: rgba(255, 120, 120, 0.08);
+}
+
+[data-theme="dark"] .disclaimer-block p {
+  color: #e5e7eb;
+}
+
+/* --- Antrag availability + preview --- */
+.antrag-availability {
+  margin-bottom: 12px;
+}
+
+.availability-ok {
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--success-bg) 70%, transparent);
+  color: var(--success-text, #1a6b3c);
+  border-left: 3px solid var(--success-text, #1a6b3c);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.availability-missing {
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--danger-bg) 60%, transparent);
+  color: var(--danger-text, #ba1a1a);
+  border-left: 3px solid var(--danger-text, #ba1a1a);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.availability-missing a {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .availability-ok {
+  background: rgba(22, 163, 74, 0.14);
+  color: #86efac;
+}
+
+[data-theme="dark"] .availability-missing {
+  background: rgba(255, 120, 120, 0.08);
+  color: #fca5a5;
+}
+
+.antrag-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.antrag-preview-table th,
+.antrag-preview-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.antrag-preview-table th {
+  background: var(--surface-soft, #f7fafb);
+  font-weight: 600;
+  color: var(--muted, #4a6670);
+}
+
+.antrag-preview-table td:first-child {
+  font-family: "Consolas", "Menlo", monospace;
+  color: var(--muted, #6b7280);
+  width: 40%;
+}
+
+/* --- Checklist preview --- */
+.checklist-preview .checklist-doc {
+  padding: 16px;
+  background: var(--surface-soft, #f7fafb);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 10px;
+}
+
+.checklist-preview h1 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.checklist-sub,
+.checklist-legend {
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+  margin: 4px 0;
+}
+
+.checklist-items {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.checklist-items li {
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.checklist-box {
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+.checklist-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 10px;
+  border-radius: 10px;
+  margin-left: 6px;
+  letter-spacing: 0.02em;
+}
+
+.checklist-tag.uploaded {
+  background: rgba(22, 163, 74, 0.14);
+  color: #166534;
+}
+
+.checklist-tag.nachreichbar {
+  background: rgba(243, 156, 36, 0.18);
+  color: #92400e;
+}
+
+.checklist-remind {
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.checklist-final {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --- Print styles - invoked from the popup window, so this file is still needed
+   for on-screen consistency. The actual print CSS lives in the popup HTML. --- */
+@media print {
+  .submission-warning-banner,
+  .part-b-warning,
+  .submission-result-header,
+  .submission-block-actions,
+  .anschreiben-editor-col,
+  .review-checklist,
+  .chat-bubble,
+  .radar-bubble,
+  .chat-panel,
+  .radar-panel {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Stitch "Submission Kit - Review & Download" refinements
+   ============================================================ */
+
+/* Numbered block headers: 01 · 02 · 03 circular badges for each Part */
+.submission-block-header[data-step] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.submission-block-header[data-step]::before {
+  content: attr(data-step);
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--g2g-blue);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(8, 76, 97, 0.24);
+}
+
+.submission-block-header[data-step] > div,
+.submission-block-header[data-step] > h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Stronger warning banner - amber with icon prefix */
+.submission-warning-banner {
+  position: relative;
+  padding-left: 56px;
+}
+
+.submission-warning-banner::before {
+  content: "⚠";
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(180, 90, 20, 0.14);
+  color: #92400e;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Review checklist upgrade - each item reads as a tickable row */
+.review-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  margin-bottom: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.review-checklist li:has(input:checked) {
+  background: var(--g2g-blue-50);
+  border-color: color-mix(in srgb, var(--g2g-blue) 30%, transparent);
+}
+
+.review-checklist input[type="checkbox"] {
+  accent-color: var(--g2g-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}

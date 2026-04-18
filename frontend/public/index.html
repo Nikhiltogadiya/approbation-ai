@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KI-Check - Document Review</title>
+    <meta
+      name="description"
+      content="AI-powered document verification for the German Approbation. Upload, assess, review, and continue."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="app-head.css" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="stylesheet" href="radar.css" />
+  </head>
+
+  <body
+    class="bg-surface text-on-surface antialiased min-h-screen flex flex-col"
+  >
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Top app bar -->
+    <header
+      class="bg-surface-container-lowest border-b border-outline-variant/20 sticky top-0 z-40 flex items-center justify-between px-6 py-4"
+    >
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2" aria-label="KI-Check home">
+          <span
+            class="material-symbols-outlined text-[24px] text-primary"
+            aria-hidden="true"
+            >verified</span
+          >
+          <span
+            class="font-headline font-extrabold text-primary text-base hidden sm:inline"
+            >KI-Check</span
+          >
+        </a>
+        <div
+          class="hidden md:flex flex-col ml-3 pl-3 border-l border-outline-variant/30"
+        >
+          <h1
+            class="text-lg font-headline font-bold text-primary tracking-tight leading-tight"
+          >
+            Document Review
+          </h1>
+          <p class="text-xs font-label text-on-surface-variant">
+            Upload, assess, review, and continue with the next document.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="/roadmap.html"
+          class="px-4 py-2 border border-outline-variant text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm inline-flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+            >route</span
+          >
+          Plan your journey
+        </a>
+        <a
+          href="/submission.html"
+          class="hidden sm:inline-flex px-4 py-2 text-on-surface-variant hover:text-primary font-label font-medium rounded-md hover:bg-surface-container-low transition-colors text-sm items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+            >mail</span
+          >
+          Submission kit
+        </a>
+        <button
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle theme"
+          class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors"
+        >
+          <span class="material-symbols-outlined">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main: sidebar + content -->
+    <main
+      id="main"
+      class="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col lg:flex-row gap-8 content split-layout"
+    >
+      <!-- ============ Left Sidebar (Workflow) ============ -->
+      <aside
+        class="w-full lg:w-80 flex-shrink-0 flex flex-col gap-6 left-sidebar"
+      >
+        <section
+          class="card workflow-card bg-surface-container-lowest rounded-xl p-6 shadow-ambient border border-outline-variant/20"
+        >
+          <!-- Upload form -->
+          <form id="uploadForm" class="upload-form flex flex-col gap-5">
+            <!-- Custom category dropdown -->
+            <div class="flex flex-col gap-1.5 w-full">
+              <label
+                class="field-label text-[10px] font-label font-bold text-on-surface-variant tracking-wider uppercase"
+              >
+                Document category
+              </label>
+              <div class="cs-wrap" id="categoryDropdown">
+                <button
+                  type="button"
+                  class="cs-trigger w-full"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  id="categoryTrigger"
+                >
+                  <span class="cs-placeholder" id="categoryTriggerLabel"
+                    >Select category</span
+                  >
+                  <svg class="cs-chevron" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M5 7.5l5 5 5-5"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <ul
+                  class="cs-listbox"
+                  id="categoryListbox"
+                  role="listbox"
+                  hidden
+                ></ul>
+              </div>
+              <!-- Hidden native select kept for form submit compatibility -->
+              <select
+                id="categorySelect"
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+              ></select>
+            </div>
+
+            <!-- Drop zone -->
+            <div class="flex flex-col gap-1.5 w-full">
+              <label
+                class="field-label text-[10px] font-label font-bold text-on-surface-variant tracking-wider uppercase"
+              >
+                Document file
+              </label>
+              <div
+                id="documentInputDropzone"
+                class="drop-zone w-full"
+                role="button"
+                tabindex="0"
+                aria-label="Upload document"
+              >
+                <span
+                  class="material-symbols-outlined drop-icon text-[36px] mb-1"
+                  id="dropzoneIcon"
+                  aria-hidden="true"
+                  >upload_file</span
+                >
+                <span
+                  class="drop-label text-sm font-label font-semibold"
+                  id="documentInputDropzoneLabel"
+                  >Click to browse or drag a file here</span
+                >
+                <span class="drop-hint text-[11px] font-label" id="dropzoneHint"
+                  >PDF, PNG, JPG · up to 15MB</span
+                >
+                <input
+                  id="documentInput"
+                  type="file"
+                  class="sr-only"
+                  accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg"
+                />
+              </div>
+            </div>
+
+            <div class="upload-button-wrap w-full">
+              <button
+                id="uploadButton"
+                type="submit"
+                class="action-button primary w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-label font-bold py-3 rounded-lg hover:shadow-md transition-all inline-flex items-center justify-center gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >cloud_upload</span
+                >
+                Upload &amp; Assess
+              </button>
+            </div>
+          </form>
+
+          <p
+            id="fileTypeWarning"
+            class="file-type-warning mt-3 text-xs text-tertiary bg-error-container/40 rounded-md p-2 hidden"
+            hidden
+            aria-live="polite"
+          ></p>
+
+          <!-- Active document summary -->
+          <section
+            id="activeDocumentSummary"
+            class="active-document-summary mt-5 p-3 bg-surface-container-high/40 rounded-md border border-outline-variant/20"
+            style="display: none"
+            aria-live="polite"
+          >
+            <p
+              class="field-label text-[10px] font-label font-bold text-on-surface-variant tracking-wider uppercase"
+            >
+              Current document
+            </p>
+            <p
+              id="activeDocumentName"
+              class="active-document-name text-sm font-body text-on-surface mt-1"
+            >
+              No document selected
+            </p>
+            <p
+              id="activeDocumentMeta"
+              class="active-document-meta text-xs font-label text-on-surface-variant mt-0.5"
+            ></p>
+          </section>
+
+          <!-- Status strip -->
+          <div
+            id="uploadStatusBox"
+            class="upload-status-box neutral mt-5 p-3 rounded-md flex items-center gap-3 border border-outline-variant/20"
+            style="display: none"
+            aria-hidden="true"
+          >
+            <span
+              id="uploadStatusDot"
+              class="upload-status-dot w-2 h-2 rounded-full bg-secondary-container animate-pulse flex-shrink-0"
+              aria-hidden="true"
+            ></span>
+            <div class="upload-status-text flex-1 min-w-0">
+              <p
+                id="uploadStatusLabel"
+                class="upload-status-label text-[10px] font-label font-bold text-on-surface-variant tracking-wider uppercase"
+              >
+                Status
+              </p>
+              <p
+                id="uploadStatus"
+                class="upload-status text-xs font-body text-on-surface"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Thinking loader -->
+          <div
+            id="uploadLoadingRow"
+            class="upload-loading-row mt-4 flex items-center gap-3"
+            style="display: none"
+            aria-live="polite"
+          >
+            <div class="thinking-line-wrap flex-1 min-w-0">
+              <div class="thinking-line flex items-center gap-2">
+                <div class="pulse-dot" aria-hidden="true"></div>
+                <div class="shimmer-text-wrap relative flex-1 min-w-0">
+                  <span
+                    class="thinking-text text-xs font-label text-on-surface-variant"
+                    id="thinking-text"
+                  ></span>
+                  <div class="shimmer-overlay"></div>
+                </div>
+              </div>
+            </div>
+            <span
+              id="uploadElapsedSeconds"
+              class="upload-elapsed-seconds text-[10px] font-mono text-on-surface-variant flex-shrink-0"
+              >0s</span
+            >
+          </div>
+
+          <!-- Assessment attempts -->
+          <div
+            id="attemptsWrap"
+            class="attempts-wrap mt-5 flex flex-col gap-1.5"
+            style="display: none"
+          >
+            <label
+              for="assessmentSelect"
+              class="field-label text-[10px] font-label font-bold text-on-surface-variant tracking-wider uppercase"
+              >Assessment attempts</label
+            >
+            <select
+              id="assessmentSelect"
+              class="w-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-body text-on-surface py-2 px-2 rounded-md focus:outline-none focus:border-primary"
+            ></select>
+          </div>
+
+          <!-- Post-assessment actions -->
+          <div
+            id="reviewActions"
+            class="review-actions mt-6 pt-5 border-t border-outline-variant/20 flex flex-col gap-2"
+            style="display: none"
+          >
+            <button
+              id="reuploadButton"
+              type="button"
+              class="action-button w-full text-xs font-label font-medium text-primary bg-surface-container-low hover:bg-surface-container-high py-2.5 rounded-md transition-colors border border-transparent hover:border-outline-variant/30 inline-flex items-center justify-center gap-2"
+            >
+              <span
+                class="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+                >refresh</span
+              >
+              Re-upload document
+            </button>
+            <button
+              id="continueButton"
+              type="button"
+              class="action-button w-full text-xs font-label font-medium text-primary bg-surface-container-low hover:bg-surface-container-high py-2.5 rounded-md transition-colors border border-transparent hover:border-outline-variant/30 inline-flex items-center justify-center gap-2"
+            >
+              <span
+                class="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+                >arrow_forward</span
+              >
+              Continue with another document
+            </button>
+            <button
+              id="saveDatabaseButton"
+              type="button"
+              class="action-button tertiary w-full text-xs font-label font-medium text-on-primary bg-primary hover:bg-primary-container py-2.5 rounded-md transition-colors inline-flex items-center justify-center gap-2 mt-1"
+            >
+              <span
+                class="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+                >save</span
+              >
+              Save to database
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ============ Right Main Column ============ -->
+      <section class="flex-1 flex flex-col gap-6 viewer-column">
+        <!-- Hero card: filename + score ring, with left accent line -->
+        <div
+          class="hero card bg-surface-container-lowest rounded-xl p-8 shadow-ambient border border-outline-variant/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden"
+        >
+          <div
+            class="absolute left-0 top-0 bottom-0 w-1 bg-primary"
+            aria-hidden="true"
+          ></div>
+          <div class="flex flex-col gap-2 flex-1 pl-3 min-w-0">
+            <span
+              class="text-xs font-label font-bold text-on-surface-variant tracking-widest uppercase inline-flex items-center gap-1.5"
+            >
+              <span
+                class="material-symbols-outlined text-[14px]"
+                aria-hidden="true"
+                >description</span
+              >
+              Selected file
+            </span>
+            <h2
+              id="filePath"
+              class="ty-headline text-on-surface break-words"
+              style="font-size: clamp(1.5rem, 2vw + 0.8rem, 1.9rem)"
+            >
+              Upload a document to review
+            </h2>
+            <p
+              id="summaryText"
+              class="summary-text text-sm font-body text-on-surface-variant max-w-xl mt-1"
+            >
+              After assessment, review findings and choose to re-upload or
+              continue with another document.
+            </p>
+          </div>
+          <!-- Score ring -->
+          <div class="hero-score flex flex-col items-center flex-shrink-0">
+            <div
+              id="scoreValue"
+              class="score-ring score-empty"
+              aria-live="polite"
+              aria-label="General score"
+            >
+              <span class="score-ring-value">-</span>
+            </div>
+            <span
+              class="score-label text-xs font-label font-medium text-on-surface-variant mt-2 tracking-wider uppercase"
+            >
+              General score
+            </span>
+          </div>
+        </div>
+
+        <!-- Summary chips (Review Required, Class, Lang, Bundesland) -->
+        <section id="overview" class="summary-grid"></section>
+
+        <!-- Bento: 5 panels in 3-column grid -->
+        <section id="panelsGrid" class="panels-grid template-default">
+          <section
+            id="cardIssues"
+            class="card panel bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 shadow-sm flex flex-col"
+            aria-labelledby="issuesTitle"
+          >
+            <div
+              class="panel-head border-b border-outline-variant/20 pb-3 mb-4 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="issuesTitle"
+                class="text-sm font-headline font-bold text-primary flex items-center gap-2 m-0"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >report</span
+                >
+                Issues
+              </h3>
+              <span
+                id="issuesStatus"
+                class="status-chip status-chip--info"
+                hidden
+              ></span>
+            </div>
+            <div id="issues" class="list compact-list flex-1"></div>
+          </section>
+
+          <section
+            id="cardRules"
+            class="card panel bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 shadow-sm flex flex-col"
+            aria-labelledby="rulesTitle"
+          >
+            <div
+              class="panel-head border-b border-outline-variant/20 pb-3 mb-4 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="rulesTitle"
+                class="text-sm font-headline font-bold text-primary flex items-center gap-2 m-0"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >rule</span
+                >
+                Rule compliance
+              </h3>
+              <span
+                id="rulesStatus"
+                class="status-chip status-chip--info"
+                hidden
+              ></span>
+            </div>
+            <div id="ruleCompliance" class="list compact-list flex-1"></div>
+          </section>
+
+          <section
+            id="cardMetadata"
+            class="card panel bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 shadow-sm flex flex-col"
+            aria-labelledby="metadataTitle"
+          >
+            <div
+              class="panel-head border-b border-outline-variant/20 pb-3 mb-4 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="metadataTitle"
+                class="text-sm font-headline font-bold text-primary flex items-center gap-2 m-0"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >info</span
+                >
+                Metadata
+              </h3>
+            </div>
+            <div id="metadata" class="grid dense-grid flex-1"></div>
+          </section>
+
+          <section
+            id="cardFormal"
+            class="card panel bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 shadow-sm flex flex-col"
+            aria-labelledby="formalTitle"
+          >
+            <div
+              class="panel-head border-b border-outline-variant/20 pb-3 mb-4 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="formalTitle"
+                class="text-sm font-headline font-bold text-primary flex items-center gap-2 m-0"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >flag</span
+                >
+                Formal flags
+              </h3>
+              <span
+                id="formalStatus"
+                class="status-chip status-chip--info"
+                hidden
+              ></span>
+            </div>
+            <div id="formalFlags" class="grid dense-grid flex-1"></div>
+          </section>
+
+          <section
+            id="cardTips"
+            class="card panel panel-tips bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 shadow-sm flex flex-col"
+            aria-labelledby="tipsTitle"
+          >
+            <div
+              class="panel-head border-b border-outline-variant/20 pb-3 mb-4 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="tipsTitle"
+                class="text-sm font-headline font-bold text-primary flex items-center gap-2 m-0"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >lightbulb</span
+                >
+                Tips
+              </h3>
+            </div>
+            <div id="tips" class="list compact-list flex-1"></div>
+          </section>
+        </section>
+
+        <!-- Expert recommendation banner -->
+        <section id="expertRecommendation" class="expert-banner" hidden>
+          <div class="expert-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">tips_and_updates</span>
+          </div>
+          <div class="expert-body">
+            <p class="expert-title">Expert recommendation</p>
+            <p id="expertRecommendationText" class="expert-text"></p>
+          </div>
+          <a
+            id="expertRecommendationLink"
+            class="expert-action"
+            href="/roadmap.html"
+            >Plan next steps</a
+          >
+        </section>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="border-t border-outline-variant/20 bg-surface-container-low px-6 py-6 text-xs font-label text-on-surface-variant flex flex-col sm:flex-row justify-between items-center gap-4"
+    >
+      <span>© 2026 KI-Check · AI-assisted review, not a legal opinion.</span>
+      <nav aria-label="Footer" class="flex gap-5">
+        <a href="/" class="hover:text-primary transition-colors">Home</a>
+        <a href="/roadmap.html" class="hover:text-primary transition-colors"
+          >Roadmap</a
+        >
+        <a href="/submission.html" class="hover:text-primary transition-colors"
+          >Submission kit</a
+        >
+      </nav>
+    </footer>
+
+    <script src="floating-panels.js"></script>
+    <script src="app.js"></script>
+    <script src="chat.js"></script>
+    <script src="radar.js"></script>
+    <script type="module" src="motion.js"></script>
+  </body>
+</html>

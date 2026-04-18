@@ -1,0 +1,33 @@
+{
+  "doc_class": "HEIMAT_FUEHRUNGSZEUGNIS",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "unverified foreign police/justice authority",
+    "country_of_issue": null,
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "pass",
+      "evidence": "assumed recent for representative sample"
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional"
+    }
+  ],
+  "notes": "Real sample police clearance from Notion. Tests 'Criminal Record' / 'Certificate of No Criminal Record' detection. Must be original + within 90 days.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "13_Police_Clearance_Home_Country"
+  ]
+}

@@ -1,0 +1,38 @@
+code: BE
+name: Berlin
+authority: "Landesamt für Gesundheit und Soziales (LAGeSo)"
+authority_url: "https://www.berlin.de/lageso/gesundheit/berufe-im-gesundheitswesen/arzt/"
+estimated_processing_months: [3, 6]
+
+# Steps are listed in roughly the order we recommend working on them.
+# Conditional steps list a trigger -they only appear when that condition matches.
+steps:
+  - id: antrag
+  - id: cv_signed
+  - id: diploma_certify
+  - id: diploma_apostille
+    only_if: non_eu
+  - id: diploma_translate
+  - id: curriculum_certify
+  - id: passport_copy
+  - id: meldebescheinigung
+  - id: heimat_fuehrungszeugnis
+    only_if: non_eu
+  - id: eu_fuehrungszeugnis
+  - id: good_standing
+    only_if: non_eu
+  - id: aerztliche_bescheinigung
+  - id: b2_cert
+    skip_if_have: true
+  - id: fsp_booking
+    skip_if_have: true
+
+notes:
+  en:
+    - "Berlin's Approbationsbehörde is the LAGeSo."
+    - "After full submission, LAGeSo typically takes 3-6 months to decide."
+    - "B2 and FSP can be submitted later (nachreichbar) -apply first, perfect your German in parallel."
+  de:
+    - "Die Berliner Approbationsbehörde ist das LAGeSo."
+    - "Nach vollständiger Einreichung dauert die Bearbeitung in der Regel 3-6 Monate."
+    - "B2 und FSP sind nachreichbar -Sie können den Antrag einreichen und die Sprache parallel perfektionieren."

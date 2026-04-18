@@ -1,0 +1,56 @@
+{
+  "doc_class": "MELDEBESCHEINIGUNG",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {},
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "fail",
+      "evidence": "Document must be a certified copy -not detected",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "NOT_CERTIFIED",
+      "severity": "warning",
+      "field": null,
+      "message": "Eine beglaubigte Kopie ist erforderlich."
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Lassen Sie die Meldebescheinigung von der zuständigen Meldebehörde beglaubigen, damit eine beglaubigte Kopie vorliegt. Tragen Sie das aktuelle Ausstellungsdatum handschriftlich oder digital auf der Meldebescheinigung ein, bevor Sie das Dokument einreichen. Reichen Sie die beglaubigte und datierte Meldebescheinigung zusammen mit Ihren weiteren Unterlagen bei der zuständigen Approbationsbehörde ein."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 5.125513792037964
+}

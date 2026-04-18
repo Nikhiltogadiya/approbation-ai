@@ -1,0 +1,35 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": false
+  },
+  "expected_metadata": {
+    "full_name": "Rayan Kaddoura",
+    "date_of_birth": "1996-01-22",
+    "issuing_authority": "BASFI Hamburg, Prüfstelle Heilberufe",
+    "issue_date": "2026-03-28",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass"
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass"
+    }
+  ],
+  "notes": "Fully filled Antrag, new persona Rayan (Lebanon → Hamburg). Addressed to correct Hamburg authority. All Anlagen listed.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h01_Antrag_Rayan_Hamburg_good_scanned.pdf"
+  ]
+}

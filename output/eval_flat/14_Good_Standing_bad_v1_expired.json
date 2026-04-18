@@ -1,0 +1,70 @@
+{
+  "doc_class": "GOOD_STANDING",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 213,
+  "metadata": {
+    "full_name": "Dr. Amir Hosseini",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Iranian Medical Council (IRIMC)",
+    "issue_date": "2025-09-15",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": "IRIMC-GS-2025/09-14782"
+  },
+  "extracted_fields": {
+    "full_name": "Dr. Amir Hosseini",
+    "issuing_authority": "Iranian Medical Council (IRIMC)",
+    "issue_date": "2025-09-15",
+    "status": "good standing",
+    "document_number": "IRIMC-GS-2025/09-14782"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must be original -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "fail",
+      "evidence": "Document is 213 days old, exceeds 90-day limit",
+      "bundesland_note": null
+    },
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "EXPIRED_MAX_AGE",
+      "severity": "error",
+      "field": null,
+      "message": "Document is 213 days old, exceeds 90-day limit"
+    }
+  ],
+  "tips": [
+    "Lassen Sie sich von der zuständigen Behörde oder Kammer ein neues Good-Standing-Zertifikat ausstellen, das nicht älter als 90 Tage ist.",
+    "Reichen Sie das aktuelle, gültige Good-Standing-Zertifikat zusammen mit Ihrem Antrag bei der zuständigen Approbationsbehörde ein.",
+    "Falls das Zertifikat elektronisch eingereicht wird, überprüfen Sie vor dem Upload das Ausstellungsdatum und laden Sie nur ein aktuelles Dokument hoch."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9480840543881335,
+  "processing_time_seconds": 25.631892442703247
+}

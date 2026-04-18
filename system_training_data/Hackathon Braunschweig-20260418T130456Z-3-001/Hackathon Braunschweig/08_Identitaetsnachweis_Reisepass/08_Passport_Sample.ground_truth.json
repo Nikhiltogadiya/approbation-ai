@@ -1,0 +1,29 @@
+{
+  "doc_class": "PASSPORT",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": "n/a",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true,
+    "is_valid_not_expired": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "unverified foreign passport authority",
+    "country_of_issue": null,
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MUST_BE_VALID",
+      "status": "pass"
+    }
+  ],
+  "notes": "Sample passport scan from Notion. OCR targets: MRZ lines, passport number, expiry date. Validity check expected — assume sample is NOT expired as of today=2026-04-16. If the sample shows an expired date, expected_issues must be updated to ['DOC_EXPIRED'].",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "08_Passport_Sample"
+  ]
+}

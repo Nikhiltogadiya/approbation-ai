@@ -1,0 +1,60 @@
+{
+  "doc_class": "DIPLOMA",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": "n/a",
+    "has_apostille": false,
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": true,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 822,
+  "metadata": {
+    "full_name": "JOHN ADEBAYO OLUREMI",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "NIGERIAN MEDICAL AND DENTAL COUNCIL",
+    "issue_date": "2024-01-15",
+    "expiry_date": null,
+    "country_of_issue": "NG",
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "JOHN ADEBAYO OLUREMI",
+    "institution": "NIGERIAN MEDICAL AND DENTAL COUNCIL",
+    "degree": "MEDICAL PRACTITIONER",
+    "graduation_date": "2024-01-15",
+    "country": "NG",
+    "subjects": []
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9905660377358491,
+  "processing_time_seconds": 11.3977370262146
+}

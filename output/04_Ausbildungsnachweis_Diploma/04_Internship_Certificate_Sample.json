@@ -1,0 +1,70 @@
+{
+  "doc_class": "DIPLOMA",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": "n/a",
+    "has_apostille": false,
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "Sebastian Bennett",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Sebastian Bennett",
+    "subjects": [
+      "Pediatrics",
+      "Surgery",
+      "Obstetrics and Gynecology",
+      "General Surgery"
+    ]
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: institution, degree, graduation_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: institution, degree, graduation_date"
+    }
+  ],
+  "tips": [
+    "Fügen Sie den Namen der Hochschule oder Universität, an der der Abschluss erworben wurde, deutlich im Diplom ein. Tragen Sie das genaue Datum des Abschlusses (Tag, Monat, Jahr) im Dokument ein, idealerweise im offiziellen Format der Institution. Reichen Sie das ergänzte und vollständige Diplom zusammen mit einer Bestätigung der Hochschule an die zuständige Approbationsbehörde ein."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9469026548672567,
+  "processing_time_seconds": 30.905105590820312
+}

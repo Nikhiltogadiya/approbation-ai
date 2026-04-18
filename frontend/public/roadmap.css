@@ -1,0 +1,546 @@
+/* ============================================================
+   Roadmap page - intake form + generated roadmap view.
+   Digital Archivist: Manrope headings, tonal layering,
+   teal accent, 8px grid spacing.
+   Print stylesheet included for PDF export.
+   ============================================================ */
+
+.roadmap-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- Intake form ---------- */
+
+.roadmap-form-card {
+  padding: 24px;
+}
+
+.roadmap-form-card h2 {
+  margin: 0 0 8px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.roadmap-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.roadmap-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roadmap-form .field-inline {
+  flex-direction: row;
+  align-items: center;
+}
+
+.roadmap-form .field-hint {
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+  margin: 2px 0 0 0;
+}
+
+.roadmap-form select,
+.roadmap-form input[type="date"] {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.roadmap-form select:focus,
+.roadmap-form input[type="date"]:focus {
+  outline: none;
+  border-color: var(--g2g-blue, #084C61);
+  box-shadow: 0 0 0 3px rgba(8, 76, 97, 0.10);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.already-have-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: 10px;
+  background: var(--surface-soft, #f7fafb);
+}
+
+.already-have-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .already-have-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.form-error {
+  color: var(--danger-text, #ba1a1a);
+  background: var(--danger-bg, #fde9e9);
+  border: 1px solid color-mix(in srgb, var(--danger-text) 30%, transparent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- Result view ---------- */
+
+.roadmap-result-card {
+  padding: 24px;
+}
+
+.roadmap-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: none;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  background: var(--surface-soft, #f7fafb);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.roadmap-result-header h2 {
+  margin: 4px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.roadmap-result-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.roadmap-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.roadmap-note {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--surface-soft, #f7fafb);
+  border-left: 3px solid var(--g2g-blue, #084C61);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text, #0b2a35);
+}
+
+.roadmap-summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  padding: 14px 18px;
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(8, 76, 97, 0.05);
+}
+
+.summary-card .field-label {
+  margin: 0 0 4px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary-card .summary-value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--g2g-blue, #094f64);
+}
+
+/* ---------- Steps ---------- */
+
+.roadmap-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card {
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  break-inside: avoid;
+  page-break-inside: avoid;
+  transition: all 0.22s ease;
+}
+
+.step-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.step-card.step-done {
+  opacity: 0.55;
+  background: var(--surface-soft, #f7fafb);
+}
+
+.step-card.step-done .step-title {
+  text-decoration: line-through;
+}
+
+.step-card.step-time-limited {
+  border-left: 4px solid var(--g2g-yellow, #E8952E);
+}
+
+.step-card.step-urgent {
+  border-left: 4px solid var(--danger-text, #ba1a1a);
+  background: var(--danger-bg, #fde9e9);
+}
+
+[data-theme="dark"] .step-card.step-urgent {
+  background: rgba(255, 0, 0, 0.08);
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--g2g-blue, #084C61);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  font-family: 'Manrope', sans-serif;
+}
+
+.step-card.step-done .step-number {
+  background: #94a3b8;
+}
+
+.step-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.step-status-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.step-status-badge.status-todo {
+  background: var(--g2g-blue-10, rgba(9, 79, 100, 0.08));
+  color: var(--g2g-blue, #094f64);
+}
+
+.step-status-badge.status-done {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.step-time-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(243, 156, 36, 0.18);
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.step-description {
+  margin: 4px 0 10px 40px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted, #374151);
+}
+
+.step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-left: 40px;
+  margin-bottom: 8px;
+}
+
+.step-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.step-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted, #6b7280);
+}
+
+.step-meta-value {
+  font-size: 13px;
+  color: var(--text, #1a1a1a);
+}
+
+.step-meta-value a {
+  color: var(--g2g-blue, #094f64);
+  text-decoration: none;
+}
+
+.step-meta-value a:hover {
+  text-decoration: underline;
+}
+
+.step-order-hint {
+  margin: 8px 0 0 40px;
+  padding: 8px 10px;
+  background: rgba(243, 156, 36, 0.12);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #92400e;
+}
+
+.step-card.step-urgent .step-order-hint {
+  background: rgba(154, 27, 27, 0.1);
+  color: var(--danger, #9a1b1b);
+}
+
+.step-track-button {
+  margin: 10px 0 0 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--g2g-blue);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--g2g-blue);
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.step-track-button:hover {
+  background: var(--g2g-blue);
+  color: #ffffff;
+}
+
+.step-track-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.roadmap-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+/* ---------- Print styles for PDF export ---------- */
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  .topbar-actions,
+  .roadmap-form-card,
+  .chat-bubble,
+  .radar-bubble,
+  .radar-panel,
+  .chat-panel,
+  .roadmap-result-actions,
+  .step-track-button {
+    display: none !important;
+  }
+
+  .roadmap-layout {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .roadmap-result-card {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .step-card {
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+
+  .step-card.step-urgent {
+    background: #fff !important;
+  }
+
+  .topbar {
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+  }
+
+  .topbar h1 {
+    font-size: 18px !important;
+  }
+}
+
+/* ============================================================
+   Stitch "Plan your Approbation" refinements
+   ============================================================ */
+
+/* Privacy banner - sits above the form, replaces plain hint */
+.privacy-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 0 0 18px;
+  border-radius: 12px;
+  background: var(--g2g-blue-50);
+  border: 1px solid color-mix(in srgb, var(--g2g-blue) 18%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.privacy-banner::before {
+  content: "🔒";
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.privacy-banner strong {
+  color: var(--g2g-blue);
+}
+
+/* Two-column form row for paired inputs (country + bundesland, level + language) */
+.roadmap-form .field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .roadmap-form .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Polished pill checklist - each "already have" item reads as a selectable card */
+.already-have-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  background: transparent;
+  border: none;
+}
+
+.already-have-item {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.already-have-item:hover {
+  border-color: color-mix(in srgb, var(--g2g-blue) 45%, transparent);
+  background: var(--g2g-blue-50);
+}
+
+.already-have-item:has(input:checked) {
+  border-color: var(--g2g-blue);
+  background: var(--g2g-blue-50);
+  box-shadow: 0 0 0 1px var(--g2g-blue) inset;
+}
+
+.already-have-item input[type="checkbox"] {
+  accent-color: var(--g2g-blue);
+}
+
+/* Toolbar above form - Back / Submission kit quick-access */
+.roadmap-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* Step status chip variants - map Stitch's URGENT / IN PROGRESS / PENDING tones */
+.step-status-badge.status-urgent {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.step-status-badge.status-in-progress {
+  background: var(--g2g-blue-50);
+  color: var(--g2g-blue);
+}
+
+.step-status-badge.status-pending {
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+  color: var(--muted);
+}

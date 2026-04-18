@@ -1,0 +1,90 @@
+{
+  "doc_class": "CV_SIGNED",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 45,
+  "metadata": {
+    "full_name": "Fatima El-Sayed",
+    "date_of_birth": "1990-03-22",
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": "2026-03-02",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Fatima El-Sayed",
+    "date_of_birth": "1990-03-22",
+    "education_entries": [
+      {
+        "period_start": "2002-09",
+        "period_end": "2008-06",
+        "institution": "El-Nasr Girls College (EGC), Alexandria, Ägypten",
+        "degree": "Thanaweya Amma (Abitur)",
+        "grade": "98,3 %"
+      },
+      {
+        "period_start": "2008-10",
+        "period_end": "2014-06",
+        "institution": "Kairo Universität – Fakultät für Medizin (Kasr Al-Ainy Faculty of Medicine), Kairo, Ägypten",
+        "degree": "Bachelor of Medicine & Bachelor of Surgery (MBBCh)",
+        "grade": "Very Good (85,4 %)"
+      }
+    ],
+    "employment_entries": [
+      {
+        "period_start": "2014-07",
+        "period_end": "2015-06",
+        "position": "Praktische Ausbildung (Internship)",
+        "institution": "Kasr Al-Ainy Hospital, Kairo",
+        "details": "Innere Medizin (3 Monate), Chirurgie (3 Monate), Pädiatrie (3 Monate), Geburtshilfe (3 Monate)"
+      },
+      {
+        "period_start": "2015-07",
+        "period_end": "2019-12",
+        "position": "Assistenzärztin, Abteilung für Anästhesiologie und Intensivmedizin",
+        "institution": "Cairo University Hospitals (Kasr Al-Ainy), Kairo",
+        "details": "Facharztanerkennung (Master of Anaesthesiology), erteilt 11.12.2019 durch Egyptian Medical Syndicate"
+      },
+      {
+        "period_start": "2020-01",
+        "period_end": "2024-08",
+        "position": "Fachärztin (Specialist), Anästhesiologie & ICU",
+        "institution": "El-Demerdash University Hospital, Kairo"
+      }
+    ],
+    "has_signature_text": true,
+    "date_signed": "2026-03-02"
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9270576638738295,
+  "processing_time_seconds": 28.449881553649902
+}

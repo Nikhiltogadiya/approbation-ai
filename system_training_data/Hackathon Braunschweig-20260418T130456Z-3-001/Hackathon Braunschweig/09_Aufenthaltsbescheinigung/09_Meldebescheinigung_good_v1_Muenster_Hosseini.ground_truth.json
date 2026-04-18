@@ -1,0 +1,28 @@
+{
+  "doc_class": "MELDEBESCHEINIGUNG",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Stadt Münster, Bürgeramt Mitte",
+    "issue_date": "2026-02-20",
+    "document_number": "33.2.1-2026/3487",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [],
+  "notes": "Erweiterte Meldebescheinigung nach § 18 BMG. Einzugsdatum 01.11.2024 → > 15 Monate Aufenthalt. Dienstsiegel der Stadt Münster.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "09_Meldebescheinigung_good_v1_Muenster_Hosseini",
+    "09_Meldebescheinigung_good_v1_Amir_scanned"
+  ]
+}

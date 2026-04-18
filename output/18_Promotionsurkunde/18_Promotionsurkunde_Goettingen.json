@@ -1,0 +1,60 @@
+{
+  "doc_class": "PROMOTIONSURKUNDE",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": "n/a",
+    "has_apostille": false,
+    "is_certified_copy": false,
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Die Georg-August-Universität Göttingen",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "institution": "Die Georg-August-Universität Göttingen"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "fail",
+      "evidence": "Document must be a certified copy -not detected",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    }
+  ],
+  "issues": [
+    {
+      "code": "NOT_CERTIFIED",
+      "severity": "warning",
+      "field": null,
+      "message": "Eine beglaubigte Kopie ist erforderlich."
+    }
+  ],
+  "tips": [
+    "Lassen Sie Ihre Promotionsurkunde bei einem Notar oder der zuständigen Behörde beglaubigen.",
+    "Senden Sie die beglaubigte Kopie der Promotionsurkunde zusammen mit Ihren weiteren Unterlagen an die zuständige Approbationsbehörde.",
+    "Bewahren Sie die Originalurkunde sicher auf und verwenden Sie für zukünftige Anträge nur die beglaubigten Kopien."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 3.7647926807403564
+}

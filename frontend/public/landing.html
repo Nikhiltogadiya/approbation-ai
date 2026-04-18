@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KI-Check - Your Accompaniment to the German Approbation</title>
+    <meta
+      name="description"
+      content="You've already become a doctor. Let's help you become one here too. KI-Check is the AI companion that guides international medical graduates through the German Approbation - personalized roadmap, letter decoder, expiry radar, bilingual assistant."
+    />
+    <meta property="og:title" content="KI-Check - Your Accompaniment to the German Approbation" />
+    <meta
+      property="og:description"
+      content="AI-guided document review, personalized roadmap, and bilingual assistant for international doctors applying for the German Approbation."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="app-head.css" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+
+  <body class="landing-body antialiased">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ================================================================
+         SECTION 1 - Sticky Nav
+         ================================================================ -->
+    <header class="landing-nav sticky top-0 z-50">
+      <div class="landing-container flex items-center justify-between py-4">
+        <a href="/" class="flex items-center gap-2" aria-label="KI-Check home">
+          <span
+            class="material-symbols-outlined text-[28px] text-primary"
+            aria-hidden="true"
+            >verified</span
+          >
+          <span
+            class="font-headline font-extrabold text-primary text-lg tracking-tight"
+            >KI-Check</span
+          >
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+          <a class="nav-link" href="#how">How it works</a>
+          <a class="nav-link" href="#capabilities">Features</a>
+          <a class="nav-link" href="#for-whom">For whom</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="themeToggle"
+            class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors"
+            aria-label="Toggle theme"
+          >
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+          <a href="/app" class="btn-primary">
+            Open app
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+              >arrow_forward</span
+            >
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================================================================
+           SECTION 2 - Emotional Hero
+           ================================================================ -->
+      <section class="landing-section" id="hero">
+        <div class="landing-container grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
+          <div class="flex flex-col gap-6">
+            <span class="ty-eyebrow"
+              >For international doctors applying in Germany</span
+            >
+            <h1 class="ty-display text-on-surface">
+              You've already become a doctor.
+              <span class="text-primary">Let's help you become one here too.</span>
+            </h1>
+            <p class="ty-body text-on-surface-variant max-w-xl">
+              KI-Check is your accompaniment through the German Approbation -
+              not another form to fill out. Personalized roadmap, letter
+              decoder, expiry radar, and a bilingual assistant that speaks your
+              language.
+            </p>
+            <div class="flex flex-wrap gap-3 mt-2">
+              <a href="/roadmap.html" class="btn-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                  >map</span
+                >
+                Start my roadmap
+              </a>
+              <a href="/app" class="btn-secondary">
+                <span
+                  class="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                  >description</span
+                >
+                Review a document
+              </a>
+            </div>
+            <p class="text-xs text-on-surface-variant mt-1">
+              <span class="material-symbols-outlined text-[14px] align-middle mr-1" aria-hidden="true">lock</span>
+              No account needed. Takes 3 minutes.
+            </p>
+          </div>
+
+          <!-- Hero visual: overlapping passport + diploma + teal stamp -->
+          <div class="hero-visual" aria-hidden="true">
+            <svg
+              viewBox="0 0 500 500"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-full h-full"
+            >
+              <defs>
+                <linearGradient id="stampGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#003747" />
+                  <stop offset="100%" stop-color="#084C61" />
+                </linearGradient>
+                <linearGradient id="docShine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#f4f6fb" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+                  <feOffset dx="0" dy="6" result="offsetblur" />
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope="0.14" />
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Diploma (back layer, tilted -4deg) -->
+              <g transform="rotate(-4 250 250)" filter="url(#softShadow)">
+                <rect
+                  x="90"
+                  y="130"
+                  width="260"
+                  height="340"
+                  rx="6"
+                  fill="url(#docShine)"
+                  stroke="#c0c8cc"
+                  stroke-width="1"
+                />
+                <rect x="90" y="130" width="260" height="14" fill="#084C61" rx="6" />
+                <rect x="90" y="138" width="260" height="6" fill="#003747" />
+                <!-- Diploma content lines -->
+                <rect x="118" y="178" width="200" height="8" fill="#d8dde5" rx="2" />
+                <rect x="118" y="196" width="160" height="5" fill="#e4e8f1" rx="2" />
+                <rect x="118" y="232" width="204" height="4" fill="#e4e8f1" rx="2" />
+                <rect x="118" y="244" width="180" height="4" fill="#e4e8f1" rx="2" />
+                <rect x="118" y="256" width="196" height="4" fill="#e4e8f1" rx="2" />
+                <rect x="118" y="268" width="150" height="4" fill="#e4e8f1" rx="2" />
+                <!-- Signature line -->
+                <line
+                  x1="120"
+                  y1="400"
+                  x2="220"
+                  y2="400"
+                  stroke="#c0c8cc"
+                  stroke-width="1"
+                />
+                <path
+                  d="M130 395 q8 -10 18 -2 q8 -8 18 0 q8 -6 18 4"
+                  stroke="#084C61"
+                  stroke-width="1.6"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <!-- Arabic script motif (subtle) -->
+                <text
+                  x="118"
+                  y="445"
+                  font-family="Noto Naskh Arabic, serif"
+                  font-size="10"
+                  fill="#98a5ae"
+                  letter-spacing="0.5"
+                >
+                  شهادة جامعة القاهرة
+                </text>
+              </g>
+
+              <!-- Passport (middle layer, tilted 8deg) -->
+              <g transform="rotate(8 250 250) translate(40 20)" filter="url(#softShadow)">
+                <rect
+                  x="120"
+                  y="150"
+                  width="210"
+                  height="280"
+                  rx="10"
+                  fill="#084C61"
+                />
+                <rect
+                  x="132"
+                  y="166"
+                  width="186"
+                  height="248"
+                  rx="4"
+                  fill="#073a4b"
+                />
+                <!-- Passport inner "photo" placeholder -->
+                <rect
+                  x="148"
+                  y="184"
+                  width="74"
+                  height="92"
+                  rx="3"
+                  fill="#0b5b74"
+                  stroke="#0d6a86"
+                  stroke-width="1"
+                />
+                <circle cx="185" cy="220" r="17" fill="#144e62" />
+                <path
+                  d="M168 256 q17 -16 34 0"
+                  stroke="#144e62"
+                  stroke-width="12"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <!-- Passport text lines -->
+                <rect x="235" y="188" width="74" height="5" rx="2" fill="#97cee7" opacity="0.7" />
+                <rect x="235" y="200" width="58" height="4" rx="2" fill="#97cee7" opacity="0.5" />
+                <rect x="235" y="214" width="74" height="4" rx="2" fill="#97cee7" opacity="0.5" />
+                <rect x="235" y="226" width="50" height="4" rx="2" fill="#97cee7" opacity="0.5" />
+                <rect x="235" y="242" width="64" height="4" rx="2" fill="#97cee7" opacity="0.5" />
+                <rect x="235" y="254" width="74" height="4" rx="2" fill="#97cee7" opacity="0.5" />
+                <!-- MRZ lines at bottom -->
+                <rect x="148" y="370" width="162" height="4" rx="1" fill="#97cee7" opacity="0.4" />
+                <rect x="148" y="380" width="162" height="4" rx="1" fill="#97cee7" opacity="0.4" />
+                <!-- Corner logo motif -->
+                <circle cx="300" cy="175" r="6" fill="none" stroke="#97cee7" stroke-width="1" opacity="0.6"/>
+                <circle cx="300" cy="175" r="2" fill="#97cee7" opacity="0.8"/>
+              </g>
+
+              <!-- Verification stamp (front, tilted -15deg) -->
+              <g transform="rotate(-15 330 210)" filter="url(#softShadow)">
+                <circle cx="330" cy="210" r="60" fill="url(#stampGrad)" opacity="0.96" />
+                <circle
+                  cx="330"
+                  cy="210"
+                  r="60"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="2"
+                  opacity="0.6"
+                />
+                <circle
+                  cx="330"
+                  cy="210"
+                  r="50"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="0.8"
+                  opacity="0.45"
+                />
+                <!-- Checkmark -->
+                <path
+                  d="M306 212 l14 14 l24 -28"
+                  stroke="#ffffff"
+                  stroke-width="5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Stamp text arcs -->
+                <path id="stampTopArc" d="M 285 210 A 45 45 0 0 1 375 210" fill="none" />
+                <text font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#ffffff" letter-spacing="2">
+                  <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">
+                    KI-CHECK · VERIFIED
+                  </textPath>
+                </text>
+                <path id="stampBotArc" d="M 285 210 A 45 45 0 0 0 375 210" fill="none" />
+                <text font-family="Manrope, sans-serif" font-size="7" font-weight="600" fill="#ffffff" opacity="0.8" letter-spacing="1.8">
+                  <textPath href="#stampBotArc" startOffset="50%" text-anchor="middle">
+                    APPROBATION · 2026
+                  </textPath>
+                </text>
+              </g>
+
+              <!-- Floating language glyphs (very subtle decoration) -->
+              <text x="60" y="90" font-family="Noto Naskh Arabic, serif" font-size="18" fill="#084C61" opacity="0.12">طبيب</text>
+              <text x="420" y="470" font-family="Manrope, sans-serif" font-size="14" fill="#084C61" opacity="0.14">Arzt</text>
+              <text x="50" y="440" font-family="Manrope, sans-serif" font-size="13" fill="#E8952E" opacity="0.18">پزشک</text>
+              <text x="400" y="90" font-family="Manrope, sans-serif" font-size="14" fill="#E8952E" opacity="0.18">Лікар</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 4 - The Three Mindset Shifts
+           ================================================================ -->
+      <section class="landing-section" id="how">
+        <div class="landing-container">
+          <div class="max-w-2xl mb-12">
+            <p class="ty-eyebrow mb-3">What makes KI-Check different</p>
+            <h2 class="ty-headline text-on-surface">
+              Three shifts that turn a tool into a companion.
+            </h2>
+            <p class="ty-body text-on-surface-variant mt-3">
+              Approbation takes months. We keep your next steps clear from start
+              to finish.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="shift-card">
+              <div class="shift-icon">
+                <span class="material-symbols-outlined">lightbulb</span>
+              </div>
+              <p class="shift-arrow mb-2">REACTIVE → PROACTIVE</p>
+              <h3 class="ty-headline text-on-surface" style="font-size: 1.125rem">
+                Clear next steps before you ask.
+              </h3>
+              <p class="ty-body text-on-surface-variant mt-3" style="font-size: 0.95rem">
+                We don't just check files. We guide order and timing so your
+                documents stay valid.
+              </p>
+            </article>
+
+            <article class="shift-card">
+              <div class="shift-icon">
+                <span class="material-symbols-outlined">all_inclusive</span>
+              </div>
+              <p class="shift-arrow mb-2">TRANSACTIONAL → COMPANION</p>
+              <h3 class="ty-headline text-on-surface" style="font-size: 1.125rem">
+                Your progress stays saved.
+              </h3>
+              <p class="ty-body text-on-surface-variant mt-3" style="font-size: 0.95rem">
+                Come back anytime and continue right where you left off.
+              </p>
+            </article>
+
+            <article class="shift-card">
+              <div class="shift-icon">
+                <span class="material-symbols-outlined">language</span>
+              </div>
+              <p class="shift-arrow mb-2">GERMAN-ONLY → BILINGUAL</p>
+              <h3 class="ty-headline text-on-surface" style="font-size: 1.125rem">
+                Ask in your language. Learn the German terms as you go.
+              </h3>
+              <p class="ty-body text-on-surface-variant mt-3" style="font-size: 0.95rem">
+                Arabic, Farsi, Russian, Ukrainian, English, or German - we keep
+                it clear and practical.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 5 - The Journey Timeline
+           ================================================================ -->
+      <section
+        class="landing-section"
+        id="ten-phases"
+        aria-label="The Approbation journey"
+      >
+        <div class="landing-container">
+          <div class="max-w-2xl mb-4">
+            <p class="ty-eyebrow mb-3">Where AI shows up</p>
+            <h2 class="ty-headline text-on-surface">
+              Nine phases. We help with eight of them.
+            </h2>
+            <p class="ty-body text-on-surface-variant mt-3">
+              Document verification is only one stage. We cover the
+              orientation, the ordering, the translation, the assembly, the
+              waiting - the parts you usually Google at 11pm.
+            </p>
+          </div>
+
+          <div class="journey-track" role="list">
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">1</div>
+              <span class="journey-label">Orientation</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">2</div>
+              <span class="journey-label">Acquisition</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">3</div>
+              <span class="journey-label">Translation</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">4</div>
+              <span class="journey-label">Verification</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">5</div>
+              <span class="journey-label">Assembly</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">6</div>
+              <span class="journey-label">Submission</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">7</div>
+              <span class="journey-label">Waiting</span>
+            </div>
+            <div class="journey-step" role="listitem">
+              <div class="journey-dot">8</div>
+              <span class="journey-label">Exam prep</span>
+            </div>
+            <div class="journey-step is-covered" role="listitem">
+              <div class="journey-dot">9</div>
+              <span class="journey-label">Approval</span>
+            </div>
+          </div>
+
+          <div class="journey-legend">
+            <span>
+              <span class="legend-dot" style="background: var(--primary)"></span>KI-Check helps here
+            </span>
+            <span>
+              <span
+                class="legend-dot"
+                style="background: var(--surface-container-lowest); border: 2px solid var(--outline-variant)"
+              ></span
+              >On our roadmap
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 6 - Five Killer Capabilities
+           ================================================================ -->
+      <section class="landing-section" id="capabilities">
+        <div class="landing-container">
+          <div class="max-w-2xl mb-10">
+            <p class="ty-eyebrow mb-3">Capabilities</p>
+            <h2 class="ty-headline text-on-surface">
+              Five things KI-Check does that nothing else does together.
+            </h2>
+            <p class="ty-body text-on-surface-variant mt-3">
+              Each one replaces hours of Reddit threads, WhatsApp groups, and
+              Google Translate. Together, they replace the whole advisor.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">map</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Personalized Roadmap
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                Your country, your Bundesland, your German level. We generate a
+                step-by-step plan with real dates and real costs -
+                <strong>€1,850 - €2,400 · 6-9 months</strong> for a typical
+                applicant from Egypt to Berlin.
+              </p>
+              <p class="capability-pain">
+                Replaces 40 hours of Reddit research.
+              </p>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">mark_email_read</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Bureaucratic Letter Decoder
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                Photograph any letter from the Behörde. Get a plain-language
+                summary, translation into your language, a list of concrete
+                action items, urgency score, and a draft reply.
+              </p>
+              <p class="capability-pain">
+                Turns Beamtendeutsch into "Was muss ich tun?"
+              </p>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">radar</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Expiry Radar
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                Time-limited documents - Führungszeugnis, Gesundheitszeugnis -
+                are the #1 cause of rejection. We tell you the
+                <strong>optimal order date</strong> so they arrive fresh at
+                submission.
+              </p>
+              <p class="capability-pain">
+                Saves €35 per re-ordered document and four weeks of delay.
+              </p>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">forum</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Bilingual AI Concierge
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                Ask in your language. Get an answer grounded in your uploaded
+                documents, your specific Bundesland's rules, and your timeline.
+                With inline German terms you'll need at the Behörde.
+              </p>
+              <p class="capability-pain">
+                Replaces Reddit threads, WhatsApp groups, and Google Translate.
+              </p>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">stylus_note</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Auto-generated Submission Kit
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                When your documents pass every check, we assemble the envelope:
+                pre-filled Antrag PDF, professional Anschreiben, cover page,
+                printable checklist, and the correct postal address.
+              </p>
+              <p class="capability-pain">
+                From "I have good documents" to "I have submitted."
+              </p>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-icon">
+                <span class="material-symbols-outlined">verified_user</span>
+              </div>
+              <h3 class="font-headline font-bold text-lg text-on-surface">
+                Explainable Decisions
+              </h3>
+              <p class="text-sm text-on-surface-variant">
+                Every issue we flag shows the rule, the regulation
+                (§3 Abs. 2 ÄApprO), the exact passage in your document, and
+                our confidence. No black boxes. No "the AI said so."
+              </p>
+              <p class="capability-pain">
+                Trust, not certainty - we tell you when we're unsure.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 7 - A Real Exchange (German + English)
+           ================================================================ -->
+      <section class="landing-section" id="for-whom">
+        <div class="landing-container">
+          <div class="max-w-2xl mb-10">
+            <p class="ty-eyebrow mb-3">A real exchange</p>
+            <h2 class="ty-headline text-on-surface">
+              Daniel asks in English. We answer in German and English.
+            </h2>
+            <p class="ty-body text-on-surface-variant mt-3">
+              This is a practical bilingual example with the exact legal terms
+              you need for the Behörde.
+            </p>
+          </div>
+
+          <div class="exchange-card max-w-3xl mx-auto">
+            <!-- User turn (English) -->
+            <div class="flex flex-col items-start">
+              <span class="exchange-lang-chip">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">person</span>
+                Daniel · English
+              </span>
+              <div class="exchange-bubble exchange-bubble-user" lang="en">
+                Do I still need an apostille if I already have a certified copy
+                of my diploma?
+              </div>
+            </div>
+
+            <!-- Assistant turn (German + English) -->
+            <div class="flex flex-col items-end">
+              <span class="exchange-lang-chip self-end">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">auto_awesome</span>
+                KI-Check · German + English
+              </span>
+              <div
+                id="exchangeTyping"
+                class="exchange-bubble exchange-bubble-assistant"
+                lang="de"
+                data-typed-text="Ja, die Apostille ist getrennt von der beglaubigten Kopie erforderlich. Die Apostille bestaetigt die Echtheit des Originals; die beglaubigte Kopie bestaetigt, dass deine Papierkopie dem Original entspricht. Kurz auf Englisch: you need both documents for your diploma."
+              >
+                Ja, die Apostille ist getrennt von der
+                <strong lang="de">beglaubigten Kopie</strong> erforderlich. Die
+                Apostille bestaetigt die Echtheit des Originals; die
+                beglaubigte Kopie bestaetigt, dass deine Papierkopie dem
+                Original entspricht. Kurz auf Englisch: you need both documents
+                for your diploma.
+              </div>
+            </div>
+
+            <!-- English summary -->
+            <p class="exchange-gloss" lang="en">
+              <strong>English summary:</strong> You need both: Apostille and
+              certified copy (<em>beglaubigte Kopie</em>). They confirm
+              different things.
+            </p>
+
+            <div class="flex items-center gap-3 pt-2 border-t border-outline-variant/30" style="padding-top: 16px;">
+              <span class="material-symbols-outlined text-primary" aria-hidden="true"
+                >tips_and_updates</span
+              >
+              <p class="text-sm text-on-surface-variant">
+                <strong>Why it matters:</strong> The answer is grounded in
+                Daniel's actual uploaded diploma and Berlin's specific
+                rules - not a generic web search. Specificity is trust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 8 - The 18 Document Classes (coverage proof)
+           ================================================================ -->
+      <section class="landing-section" id="coverage">
+        <div class="landing-container">
+          <div class="max-w-2xl mb-10">
+            <p class="ty-eyebrow mb-3">Coverage</p>
+            <h2 class="ty-headline text-on-surface">
+              Eighteen document classes. Grouped by phase.
+            </h2>
+            <p class="ty-body text-on-surface-variant mt-3">
+              Every document the German Approbationsbehörde expects is mapped
+              to one of these classes. Each has its own rules for originals,
+              certified copies, apostilles, and validity windows.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+                Identity
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">Passport</span>
+                <span class="doc-class-chip">Aufenthaltstitel</span>
+                <span class="doc-class-chip">Meldebescheinigung</span>
+                <span class="doc-class-chip">Geburtsurkunde</span>
+                <span class="doc-class-chip">Namensänderung</span>
+              </div>
+            </div>
+
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                Education
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">Diploma</span>
+                <span class="doc-class-chip">Studienplan</span>
+                <span class="doc-class-chip">Ausbildungsnachweis</span>
+              </div>
+            </div>
+
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+                Work
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">CV (signed)</span>
+                <span class="doc-class-chip">Arbeitszeugnis</span>
+                <span class="doc-class-chip">Berufslizenz</span>
+              </div>
+            </div>
+
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+                Clearance
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">EU Führungszeugnis</span>
+                <span class="doc-class-chip">Heimat Führungszeugnis</span>
+                <span class="doc-class-chip">Good Standing</span>
+              </div>
+            </div>
+
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+                Language
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">B2 Sprachzertifikat</span>
+                <span class="doc-class-chip">FSP (Fachsprache)</span>
+              </div>
+            </div>
+
+            <div class="doc-class-group">
+              <h3>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">health_and_safety</span>
+                Health & Application
+              </h3>
+              <div class="flex flex-wrap">
+                <span class="doc-class-chip">Ärztliche Bescheinigung</span>
+                <span class="doc-class-chip">Antrag Approbation</span>
+                <span class="doc-class-chip">Nachweis Zuständigkeit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 9 - Privacy Promise + Trust Row
+           ================================================================ -->
+      <section class="landing-section-narrow" id="privacy">
+        <div class="landing-container">
+          <div class="privacy-row">
+            <div class="privacy-shield">
+              <span class="material-symbols-outlined">shield_lock</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-headline font-bold text-lg text-on-surface mb-2">
+                Ihre Dokumente. Ihre Kontrolle.
+              </h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                Your documents stay on our server in Frankfurt. They are
+                automatically deleted after 90 days. We do not train our AI
+                on your data. No account is required, and nothing is shared
+                with authorities unless you explicitly export it.
+              </p>
+              <p class="text-xs text-on-surface-variant mt-3" style="opacity: 0.75">
+                DSGVO-compliant · No third-party trackers · Open source
+                pipeline
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 10 - CTA Banner + Footer
+           ================================================================ -->
+      <section class="landing-section-narrow">
+        <div class="landing-container">
+          <div class="cta-banner">
+            <p class="ty-eyebrow mb-2" style="color: rgba(255,255,255,0.7)">
+              Ready when you are
+            </p>
+            <h2 class="ty-headline">
+              Start your roadmap.
+              <br class="hidden sm:inline" />
+              It takes three minutes.
+            </h2>
+            <p class="ty-body">
+              No account. No email. Nothing leaves your browser until you
+              press send.
+            </p>
+            <a href="/roadmap.html" class="cta-primary-large">
+              <span class="material-symbols-outlined" aria-hidden="true">route</span>
+              Plan my Approbation
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer" role="contentinfo">
+      <div class="landing-container">
+        <div class="footer-grid">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span
+                class="material-symbols-outlined text-[24px] text-primary"
+                aria-hidden="true"
+                >verified</span
+              >
+              <span
+                class="font-headline font-extrabold text-primary text-base"
+                >KI-Check</span
+              >
+            </div>
+            <p class="text-sm text-on-surface-variant max-w-xs">
+              AI-assisted companion for international doctors applying for the
+              German Approbation. Built at HealthHack 2026.
+            </p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/app">Document review</a></li>
+              <li><a href="/roadmap.html">Roadmap generator</a></li>
+              <li><a href="/submission.html">Submission kit</a></li>
+              <li><a href="#capabilities">Features</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>For whom</h4>
+            <ul>
+              <li><a href="#for-whom">International doctors</a></li>
+              <li><a href="#for-whom">AWO counselors</a></li>
+              <li><a href="#for-whom">Ärztekammer helpdesks</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#privacy">Privacy (DSGVO)</a></li>
+              <li><a href="#privacy">Data handling</a></li>
+              <li><a href="#privacy">Imprint</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="landing-footer-bottom">
+          <span>© 2026 KI-Check · AI-assisted review, not a legal opinion.</span>
+          <nav aria-label="Footer languages">
+            <span class="text-on-surface-variant">Available in:</span>
+            <span class="font-medium">EN · DE · AR · FA · RU · UK</span>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Motion One (Stage 8): spring hovers, staggered reveals, scroll-linked nav -->
+    <script src="floating-panels.js"></script>
+    <script src="landing-nav.js"></script>
+    <script src="chat.js"></script>
+    <script type="module" src="motion.js"></script>
+
+    <!-- Theme toggle (minimal; shared across pages in Stage 8) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = localStorage.getItem("ki-check-theme");
+        } catch (e) {
+          /* storage blocked - fall back to default light */
+        }
+        if (saved === "dark") {
+          root.setAttribute("data-theme", "dark");
+          root.classList.remove("light");
+          root.classList.add("dark");
+        }
+        var toggle = document.getElementById("themeToggle");
+        if (!toggle) return;
+        toggle.addEventListener("click", function () {
+          var isDark = root.getAttribute("data-theme") === "dark";
+          if (isDark) {
+            root.removeAttribute("data-theme");
+            root.classList.remove("dark");
+            root.classList.add("light");
+            try {
+              localStorage.setItem("ki-check-theme", "light");
+            } catch (e) {
+              /* ignore */
+            }
+          } else {
+            root.setAttribute("data-theme", "dark");
+            root.classList.remove("light");
+            root.classList.add("dark");
+            try {
+              localStorage.setItem("ki-check-theme", "dark");
+            } catch (e) {
+              /* ignore */
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

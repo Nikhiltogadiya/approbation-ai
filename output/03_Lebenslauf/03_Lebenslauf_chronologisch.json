@@ -1,0 +1,74 @@
+{
+  "doc_class": "CV_SIGNED",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "education_entries": [],
+    "employment_entries": [],
+    "has_signature_text": false
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, date_of_birth",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, date_of_birth"
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    },
+    {
+      "code": "CHRONOLOGICAL_GAP",
+      "severity": "warning",
+      "field": "employment_entries",
+      "message": "Der Lebenslauf enthält eine chronologische Lücke. Bitte erklären Sie den Zeitraum."
+    }
+  ],
+  "tips": [
+    "Tragen Sie Ihren vollständigen Namen und Ihr Geburtsdatum deutlich im Lebenslauf ein und senden Sie das aktualisierte Dokument an die zuständige Approbationsbehörde.",
+    "Fügen Sie das aktuelle Datum auf dem unterschriebenen Lebenslauf hinzu, idealerweise direkt unter Ihrer Unterschrift, bevor Sie das Dokument erneut einreichen.",
+    "Erklären Sie die chronologische Lücke im Lebenslauf schriftlich, zum Beispiel in einem kurzen Zusatzblatt, und legen Sie dieses zusammen mit dem Lebenslauf bei der Approbationsstelle vor."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 4.82942795753479
+}

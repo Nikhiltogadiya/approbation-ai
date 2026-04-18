@@ -1,0 +1,221 @@
+# Document class registry: formal requirements per class
+# R = required, R* = original signature required
+# "conditional" = Bundesland-dependent
+
+ANTRAG_APPROBATION:
+  id: 1
+  name_de: "Antrag auf Erteilung der Approbation"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, address, date_of_birth, nationality, issuing_authority]
+  ocr_signals: ["Antrag", "Erteilung der Approbation", "Bundesärzteordnung", "Bezirksregierung", "LAGeSo"]
+  applicable_flags: [has_signature, has_date, is_original]
+
+NACHWEIS_ZUSTAENDIGKEIT:
+  id: 2
+  name_de: "Nachweis der Zuständigkeit"
+  requires_original_signature: false
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [employer, position, start_date]
+  ocr_signals: ["Stellenzusage", "Vorstellungsgespräch", "Einstellungszusage", "Hospitation"]
+  applicable_flags: [has_date]
+
+CV_SIGNED:
+  id: 3
+  name_de: "Tabellarischer Lebenslauf"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, date_of_birth, education_entries, employment_entries]
+  ocr_signals: ["Lebenslauf", "Curriculum Vitae", "Persönliche Daten"]
+  applicable_flags: [has_signature, has_date, is_original]
+
+DIPLOMA:
+  id: 4
+  name_de: "Ausbildungsnachweis / Medical Degree"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, institution, degree, graduation_date]
+  ocr_signals: ["Diplom", "Medical Degree", "Doctor of Medicine"]
+  applicable_flags: [has_apostille, is_certified_copy, has_official_stamp]
+
+CURRICULUM:
+  id: 5
+  name_de: "Studienplan / Curriculum"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [institution, subjects, total_hours]
+  ocr_signals: ["Curriculum", "Study Plan", "Syllabus"]
+  applicable_flags: [has_apostille, is_certified_copy]
+
+ARBEITSZEUGNIS:
+  id: 6
+  name_de: "Arbeitszeugnis"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, employer, position, start_date, end_date, duties]
+  ocr_signals: ["Arbeitszeugnis", "Employment Certificate", "Tätigkeiten"]
+  applicable_flags: [has_date, is_certified_copy, has_official_stamp]
+
+LICENSE:
+  id: 7
+  name_de: "Berufslizenz Heimatland"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, license_number, issuing_authority, country]
+  ocr_signals: ["License", "Registration", "Medical Council"]
+  applicable_flags: [has_apostille, is_certified_copy, has_official_stamp]
+
+PASSPORT:
+  id: 8
+  name_de: "Reisepass"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: false
+  max_age_days: null  # uses validity check instead
+  nachreichbar: false
+  required_fields: [full_name, nationality, date_of_birth, expiry_date, passport_number]
+  ocr_signals: ["PASSPORT", "REISEPASS", "P<"]
+  applicable_flags: [is_certified_copy, is_valid_not_expired]
+
+MELDEBESCHEINIGUNG:
+  id: 9
+  name_de: "Meldebescheinigung / Aufenthaltsbescheinigung"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: false
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, address, registration_date]
+  ocr_signals: ["Meldebescheinigung", "Bundesmeldegesetz", "Bürgeramt", "§ 18 BMG"]
+  applicable_flags: [has_date, is_certified_copy, has_official_stamp]
+
+BIRTH_CERT:
+  id: 10
+  name_de: "Geburtsurkunde"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, date_of_birth, place_of_birth]
+  ocr_signals: ["Geburtsurkunde", "Birth Certificate", "Standesamt"]
+  applicable_flags: [has_apostille, is_certified_copy]
+
+NAME_CHANGE:
+  id: 11
+  name_de: "Heiratsurkunde / Namensänderung"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [previous_name, new_name, change_date]
+  ocr_signals: ["Heiratsurkunde", "Marriage Certificate", "Namensänderung"]
+  applicable_flags: [has_apostille, is_certified_copy]
+
+EU_FUEHRUNGSZEUGNIS:
+  id: 12
+  name_de: "Europäisches Führungszeugnis"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: 90
+  nachreichbar: conditional
+  required_fields: [full_name, belegart, issuing_authority, issue_date]
+  ocr_signals: ["Führungszeugnis", "Belegart 0", "Bundesamt für Justiz", "53094 Bonn"]
+  applicable_flags: [has_signature, has_date, is_original]
+  special_checks:
+    - belegart_o: "Must be Belegart O (behördlich), not N (privat)"
+
+HEIMAT_FUEHRUNGSZEUGNIS:
+  id: 13
+  name_de: "Führungszeugnis Heimatland"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: conditional
+  max_age_days: 90
+  nachreichbar: conditional
+  required_fields: [full_name, issuing_authority, issue_date, country]
+  ocr_signals: ["Police Clearance", "Criminal Record", "Certificate of No Criminal Record"]
+  applicable_flags: [has_signature, has_date, has_apostille, has_official_stamp, is_original]
+
+GOOD_STANDING:
+  id: 14
+  name_de: "Certificate of Good Standing"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: conditional
+  max_age_days: 90
+  nachreichbar: false
+  required_fields: [full_name, issuing_authority, issue_date, status]
+  ocr_signals: ["Certificate of Good Standing", "Unbedenklichkeitsbescheinigung"]
+  applicable_flags: [has_signature, has_date, has_official_stamp, is_original]
+
+AERZTLICHE_BESCHEINIGUNG:
+  id: 15
+  name_de: "Ärztliche Bescheinigung"
+  requires_original_signature: true
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: 90
+  nachreichbar: conditional
+  required_fields: [full_name, physician_name, issue_date, fitness_status]
+  ocr_signals: ["Ärztliche Bescheinigung", "Praxisstempel", "in Deutschland zugelassener Arzt"]
+  applicable_flags: [has_signature, has_date, has_official_stamp, is_original]
+
+B2_CERT:
+  id: 16
+  name_de: "Sprachzertifikat B2"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: false
+  max_age_days: 1095  # 3 years
+  nachreichbar: true
+  required_fields: [full_name, language_level, provider, test_date]
+  ocr_signals: ["telc", "TestDaF", "ÖSD", "Goethe-Institut", "B2"]
+  applicable_flags: [has_date, is_certified_copy, has_official_stamp]
+
+FSP_CERT:
+  id: 17
+  name_de: "Fachsprachprüfung (FSP)"
+  requires_original_signature: false
+  requires_certified_copy: false
+  requires_apostille: false
+  max_age_days: null
+  nachreichbar: true
+  required_fields: [full_name, result, examining_body, test_date]
+  ocr_signals: ["Fachsprachprüfung", "FSP", "Ärztekammer", "bestanden"]
+  applicable_flags: [has_date]
+
+PROMOTIONSURKUNDE:
+  id: 18
+  name_de: "Promotionsurkunde"
+  requires_original_signature: false
+  requires_certified_copy: true
+  requires_apostille: conditional
+  max_age_days: null
+  nachreichbar: false
+  required_fields: [full_name, title, institution, date]
+  ocr_signals: ["Promotionsurkunde", "Dr. med.", "Dissertation", "Universitätssiegel"]
+  applicable_flags: [has_apostille, is_certified_copy]

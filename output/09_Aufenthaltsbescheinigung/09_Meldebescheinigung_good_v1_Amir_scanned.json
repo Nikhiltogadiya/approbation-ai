@@ -1,0 +1,46 @@
+{
+  "doc_class": "MELDEBESCHEINIGUNG",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 531,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Amt für Bürger- und Ratsservice, Bürgeramt Mitte, Stadt Münster",
+    "issue_date": "2024-11-01",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Amir Hosseini",
+    "address": "Bergstraße 45, 48151 Münster, Nordrhein-Westfalen",
+    "registration_date": "2024-11-01",
+    "issuing_authority": "Amt für Bürger- und Ratsservice, Bürgeramt Mitte, Stadt Münster"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9231238560097621,
+  "processing_time_seconds": 25.00191879272461
+}

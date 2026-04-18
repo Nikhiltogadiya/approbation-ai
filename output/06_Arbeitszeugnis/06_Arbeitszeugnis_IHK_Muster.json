@@ -1,0 +1,78 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Beispiel GmbH",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": "DE",
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "employer": "Beispiel GmbH",
+    "duties": [],
+    "country": "DE"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "fail",
+      "evidence": "Document must be a certified copy -not detected",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, position, start_date, end_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "NOT_CERTIFIED",
+      "severity": "warning",
+      "field": null,
+      "message": "Eine beglaubigte Kopie ist erforderlich."
+    },
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, position, start_date, end_date"
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Lassen Sie das Arbeitszeugnis von einer offiziellen Stelle (z.B. dem Arbeitgeber oder Notar) beglaubigen und reichen Sie die beglaubigte Kopie bei der zuständigen Approbationsbehörde ein. Ergänzen Sie im Arbeitszeugnis alle fehlenden Pflichtangaben: vollständiger Name, genaue Positionsbezeichnung, Start- und Enddatum der Beschäftigung. Tragen Sie das Ausstellungsdatum des Arbeitszeugnisses deutlich sichtbar ein, idealerweise oben rechts oder am Ende des Dokuments."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 5.697931289672852
+}

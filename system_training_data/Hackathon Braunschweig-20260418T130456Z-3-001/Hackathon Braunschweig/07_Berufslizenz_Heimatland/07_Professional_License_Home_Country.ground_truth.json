@@ -1,0 +1,28 @@
+{
+  "doc_class": "LICENSE",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "unverified foreign medical council/ministry",
+    "country_of_issue": null,
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional"
+    }
+  ],
+  "notes": "Real sample of a professional medical license from Notion. Tests classifier recognition of 'License' / 'Registration' / 'Medical Council' signals. Apostille requirement is conditional per Bundesland.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "07_Professional_License_Home_Country"
+  ]
+}

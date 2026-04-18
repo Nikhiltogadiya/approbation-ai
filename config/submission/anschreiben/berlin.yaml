@@ -1,0 +1,23 @@
+bundesland: BE
+# Berlin LAGeSo processes applications centrally at Turmstraße 21. The letter
+# can reference the Bezirk (district) when the applicant lives in Berlin but we
+# don't include that by default - LAGeSo routes internally.
+
+# Berlin adds an Aktenzeichen line at the top when the applicant already has one.
+extra_header_de: |
+  Ihr Zeichen: {{aktenzeichen}}
+extra_header_en: |
+  Your reference: {{aktenzeichen}}
+
+# Override the second body paragraph to mention LAGeSo explicitly.
+body_de:
+  - "hiermit beantrage ich die Erteilung der Approbation als {{gender_title_de}} gemäß §3 der Bundesärzteordnung (BÄO) in Verbindung mit §3 der Approbationsordnung für Ärzte (ÄApprO)."
+  - "Mein Medizinstudium habe ich in {{country_of_training_de}} erfolgreich abgeschlossen. {{eu_statement_de}}"
+  - "Die erforderlichen Nachweise über Ausbildung, Identität und persönliche Zuverlässigkeit sind dem Antrag beigefügt. Eine Aufstellung aller eingereichten Anlagen finden Sie auf dem beigefügten Deckblatt."
+  - "Für Rückfragen stehe ich Ihnen unter {{applicant_phone}} oder {{applicant_email}} gerne zur Verfügung."
+
+body_en:
+  - "I hereby apply for the grant of Approbation under §3 BÄO in conjunction with §3 ÄApprO."
+  - "I completed my medical training in {{country_of_training_de}}. {{eu_statement_en}}"
+  - "Evidence of my training, identity, and personal reliability is enclosed. A list of all enclosures is on the attached cover sheet."
+  - "For any queries, I can be reached at {{applicant_phone}} or {{applicant_email}}."

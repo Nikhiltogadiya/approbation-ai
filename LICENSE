@@ -1,0 +1,56 @@
+Commons Clause + MIT License
+
+COMMONS CLAUSE
+--------------
+"The Software" (defined below) is provided to You under the Commons Clause 
+License Condition in addition to the MIT License. The Commons Clause License 
+Condition applies to the Software and is as follows:
+
+License Grant: The licensor grants you a non-exclusive, royalty-free, 
+worldwide, non-sublicensable, non-transferable license to use, copy, 
+distribute, and make modifications to this Software solely for Non-Commercial 
+purposes, subject to the restrictions in this Commons Clause and the MIT 
+License.
+
+"Non-Commercial Use" means any use of the Software that is not directly 
+intended for or directed towards commercial advantage or monetary compensation. 
+For clarity, non-commercial use includes:
+- Internal business use
+- Educational use
+- Research use
+- Personal use
+- Non-profit use
+
+Non-Commercial Use does NOT include:
+- Offering the Software as a service to others
+- Selling the Software or modifications
+- Using the Software in a commercial product or service
+- Charging users for access to the Software
+- Licensing the Software to third parties for commercial purposes
+
+COMMERCIAL USE: Any person or entity wishing to use this Software for 
+commercial purposes must obtain a separate commercial license from the 
+copyright holders. Please contact the maintainers to discuss commercial 
+licensing options.
+
+MIT LICENSE
+-----------
+Copyright (c) 2026 KI-Check Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

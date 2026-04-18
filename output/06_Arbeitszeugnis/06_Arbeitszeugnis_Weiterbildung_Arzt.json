@@ -1,0 +1,112 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "XY",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": "DE",
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "XY",
+    "position": "Arzt in Weiterbildung",
+    "start_date": "2009-01-01",
+    "end_date": "2010-12-31",
+    "duties": [
+      "Weiterbildung zum Arzt für Allgemeinmedizin in Gemeinschaftspraxis",
+      "Versorgung von täglich bis über zweihundert Patienten",
+      "Arbeit im Schichtsystem mit Ärzten und Medizinischen Fachangestellten",
+      "Teilnahme am Medizinstudentenunterricht und Forschungsprojekten",
+      "Erste Anlaufstelle für Patienten vom Säugling bis zum Greis",
+      "Primäre und ggf. endversorgende Behandlung chirurgischer Notfälle",
+      "Notfallbehandlungen bis zu Reanimationsmaßnahmen",
+      "Berücksichtigung somatischer, psycho-sozialer, soziokultureller und ökologischer Aspekte",
+      "Vermittlung der Besonderheiten der Allgemeinmedizin",
+      "Selbständige Patientenversorgung nach kurzer Einarbeitung",
+      "Diskussion und Betreuung klassischer hausärztlicher Problemfälle",
+      "Kontinuierliche Supervision mittels elektronischer Karteikarte",
+      "Wirtschaftliche und medizinisch hochqualitative evidenzbasierte Patientenversorgung",
+      "Kooperation mit Hausärzten, Spezialisten und Krankenhäusern",
+      "Primärärztliche Filter- und Steuerfunktion",
+      "Motivation und Untersuchung im Bereich Präventivmedizin und Chronikerversorgung",
+      "Betreuung der Koronarsportgruppe",
+      "Führung von Patienten mit chronischen Erkrankungen und Ausbau kommunikativer Kompetenzen",
+      "Hauptverantwortlich für Seniorenwohnheim",
+      "Teilnahme am Zentralen Notdienst der KV Bremen",
+      "Indikationsstellung und Durchführung von Untersuchungen (Ruhe EKG, Ergometrien, Lungenfunktionsmessungen, Allergietestungen, Gefäßdoppleruntersuchungen, Ultraschalluntersuchungen, Langzeit Blutdruckmessungen, Prokto-/Rektoskopien)",
+      "Interpretation von Langzeit EKG und Schilddrüsensonographien",
+      "Überwachung und Interpretation von Laboruntersuchungen",
+      "Anlage und Kontrolle von Verbänden",
+      "Bearbeitung von Versicherungsanfragen und Erstellung fachärztlicher Atteste",
+      "Engagement in kollegialer Diskussion und Weiterbildung",
+      "Organisation eigener Fort- und Weiterbildungen",
+      "Menschlich angenehme Kollegin mit fundiertem Fachwissen",
+      "Erledigung aller Aufgaben eines engagierten Hausarztes mit großer Zuverlässigkeit",
+      "Gewinnung von Vertrauen bei Patienten und Mitarbeitern",
+      "Geeignet zur Führung einer Praxis für Allgemeinmedizin",
+      "Erstellung von Rehabilitationsgutachten unter Supervision",
+      "Weiterbildung in Disease Management Programmen (DMP)",
+      "Weiterbildung in Behandlung des diabetischen Fußsyndroms",
+      "Schulung in verbalen Interventionstechniken",
+      "Regelmäßige Durchführung von Kinder- und Jugendvorsorgen"
+    ],
+    "country": "DE"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "fail",
+      "evidence": "Document must be a certified copy -not detected",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: employer",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "NOT_CERTIFIED",
+      "severity": "warning",
+      "field": null,
+      "message": "Eine beglaubigte Kopie ist erforderlich."
+    },
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: employer"
+    }
+  ],
+  "tips": [
+    "Lassen Sie das Arbeitszeugnis von Ihrem Arbeitgeber oder der ausstellenden Stelle beglaubigen und fügen Sie die beglaubigte Kopie dem Antrag bei. Ergänzen Sie im Arbeitszeugnis den vollständigen Namen und die Adresse des Arbeitgebers an der vorgesehenen Stelle. Senden Sie das korrigierte und beglaubigte Arbeitszeugnis zusammen mit den anderen Unterlagen an die zuständige Approbationsbehörde."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 17.287081718444824
+}

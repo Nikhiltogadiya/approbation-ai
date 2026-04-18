@@ -1,0 +1,70 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": false,
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "nationality": "IR",
+    "issuing_authority": "Bezirksregierung Münster, Dezernat 24 – Approbationen und Berufserlaubnisse, Domplatz 1–3, 48143 Münster",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "nationality": "IR",
+    "address": "Bergstraße 45, 48151 Münster, Deutschland",
+    "issuing_authority": "Bezirksregierung Münster, Dezernat 24 – Approbationen und Berufserlaubnisse, Domplatz 1–3, 48143 Münster",
+    "bundesland": "Nordrhein-Westfalen",
+    "has_signature_text": true
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "fail",
+      "evidence": "Document must have an original signature -not detected",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 5 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "MISSING_SIGNATURE",
+      "severity": "error",
+      "field": null,
+      "message": "Unterschrift fehlt. Bitte unterschreiben Sie das Dokument im Original."
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Unterschreiben Sie das Originaldokument an der vorgesehenen Stelle mit Ihrem vollständigen Namen in blauer oder schwarzer Tinte. Tragen Sie das aktuelle Datum handschriftlich in das vorgesehene Datumsfeld ein, idealerweise im Format TT.MM.JJJJ. Senden Sie das unterschriebene und datierte Originaldokument per Post an die zuständige Approbationsbehörde, um die Bearbeitung Ihres Antrags sicherzustellen."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9018201875344732,
+  "processing_time_seconds": 27.02227759361267
+}

@@ -1,0 +1,1200 @@
+{
+  "version": "1.0",
+  "description": "Per-class JSON schemas for all 18 document types. When a user uploads to a UI slot, the slot determines doc_class -not the LLM.",
+  "reference_date": "2026-04-16",
+
+  "document_types": {
+    "ANTRAG_APPROBATION": {
+      "id": 1,
+      "name_de": "Antrag auf Erteilung der Approbation",
+      "description": "Main application form for medical license, addressed to responsible authority",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["SIGNATURE_ORIGINAL", "COMPLETE_FIELDS"],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "INCOMPLETE_FIELDS",
+        "DATE_INCONSISTENT",
+        "ORIGINAL_REQUIRED",
+        "APPLIED_TO_WRONG_AUTHORITY",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "check",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Full name of applicant"
+        },
+        "date_of_birth": {
+          "type": "date",
+          "required": true,
+          "description": "Applicant DOB in YYYY-MM-DD"
+        },
+        "nationality": {
+          "type": "string",
+          "required": true,
+          "description": "Nationality of applicant"
+        },
+        "address": {
+          "type": "string",
+          "required": true,
+          "description": "Current address in Germany"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": true,
+          "description": "Target authority (Bezirksregierung/LAGeSo)"
+        },
+        "bundesland": {
+          "type": "string",
+          "required": false,
+          "description": "Target Bundesland"
+        },
+        "date_signed": {
+          "type": "date",
+          "required": false,
+          "description": "Date of signature"
+        },
+        "has_signature_text": {
+          "type": "boolean",
+          "required": false,
+          "description": "Whether signature line is filled"
+        }
+      },
+      "ocr_signals": [
+        "Antrag",
+        "Erteilung der Approbation",
+        "Bundesärzteordnung",
+        "Bezirksregierung",
+        "LAGeSo"
+      ]
+    },
+
+    "NACHWEIS_ZUSTAENDIGKEIT": {
+      "id": 2,
+      "name_de": "Nachweis der Zuständigkeit",
+      "description": "Proof of connection to a Bundesland -job offer, interview invitation, Hospitation",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["COMPLETE_FIELDS"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": false,
+          "description": "Name of applicant"
+        },
+        "employer": {
+          "type": "string",
+          "required": true,
+          "description": "Hospital/clinic name"
+        },
+        "position": {
+          "type": "string",
+          "required": true,
+          "description": "Position offered"
+        },
+        "start_date": {
+          "type": "date",
+          "required": false,
+          "description": "Employment start date"
+        },
+        "document_date": {
+          "type": "date",
+          "required": false,
+          "description": "Date of letter/invitation"
+        },
+        "city": {
+          "type": "string",
+          "required": false,
+          "description": "City of employment"
+        }
+      },
+      "ocr_signals": [
+        "Stellenzusage",
+        "Vorstellungsgespräch",
+        "Einstellungszusage",
+        "Hospitation"
+      ]
+    },
+
+    "CV_SIGNED": {
+      "id": 3,
+      "name_de": "Tabellarischer Lebenslauf",
+      "description": "Signed tabular CV with complete chronological education and employment history",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["SIGNATURE_ORIGINAL", "COMPLETE_FIELDS"],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "INCOMPLETE_FIELDS",
+        "DATE_INCONSISTENT",
+        "ORIGINAL_REQUIRED",
+        "CHRONOLOGICAL_GAP",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "check",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Full name"
+        },
+        "date_of_birth": {
+          "type": "date",
+          "required": true,
+          "description": "DOB in YYYY-MM-DD"
+        },
+        "education_entries": {
+          "type": "array",
+          "required": true,
+          "description": "List of education periods with dates and institutions"
+        },
+        "employment_entries": {
+          "type": "array",
+          "required": true,
+          "description": "List of employment periods with dates, employers, positions"
+        },
+        "date_signed": {
+          "type": "date",
+          "required": false,
+          "description": "Date of signature"
+        },
+        "has_signature_text": {
+          "type": "boolean",
+          "required": false,
+          "description": "Whether signature is present"
+        }
+      },
+      "ocr_signals": ["Lebenslauf", "Curriculum Vitae", "Persönliche Daten"]
+    },
+
+    "DIPLOMA": {
+      "id": 4,
+      "name_de": "Ausbildungsnachweis / Medical Degree",
+      "description": "University degree certificate with certified copy and apostille",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": [
+        "REQUIRES_CERTIFIED_COPY",
+        "REQUIRES_APOSTILLE",
+        "COMPLETE_FIELDS"
+      ],
+      "applicable_defects": [
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_STAMP",
+        "DATE_INCONSISTENT",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "n/a",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Graduate name"
+        },
+        "institution": {
+          "type": "string",
+          "required": true,
+          "description": "University name"
+        },
+        "degree": {
+          "type": "string",
+          "required": true,
+          "description": "Degree title (e.g., M.D., MBBCh)"
+        },
+        "graduation_date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of graduation"
+        },
+        "country": {
+          "type": "string",
+          "required": false,
+          "description": "Country of institution (ISO 3166)"
+        },
+        "subjects": {
+          "type": "array",
+          "required": false,
+          "description": "List of subjects/modules"
+        }
+      },
+      "ocr_signals": ["Diplom", "Medical Degree", "Doctor of Medicine"]
+    },
+
+    "CURRICULUM": {
+      "id": 5,
+      "name_de": "Studienplan / Curriculum",
+      "description": "Detailed study plan or syllabus from the medical school",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "REQUIRES_APOSTILLE"],
+      "applicable_defects": [
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_STAMP",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "n/a",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "institution": {
+          "type": "string",
+          "required": true,
+          "description": "University name"
+        },
+        "program": {
+          "type": "string",
+          "required": false,
+          "description": "Program name (e.g., Medicine)"
+        },
+        "subjects": {
+          "type": "array",
+          "required": true,
+          "description": "List of subjects/modules with hours"
+        },
+        "total_hours": {
+          "type": "integer",
+          "required": false,
+          "description": "Total study hours"
+        },
+        "duration_years": {
+          "type": "integer",
+          "required": false,
+          "description": "Duration in years"
+        }
+      },
+      "ocr_signals": ["Curriculum", "Study Plan", "Syllabus"]
+    },
+
+    "ARBEITSZEUGNIS": {
+      "id": 6,
+      "name_de": "Arbeitszeugnis",
+      "description": "Employment certificate with duties, performance, dates, employer stamp",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": [
+        "REQUIRES_CERTIFIED_COPY",
+        "REQUIRES_APOSTILLE",
+        "COMPLETE_FIELDS"
+      ],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_STAMP",
+        "INCOMPLETE_FIELDS",
+        "DATE_INCONSISTENT",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Employee name"
+        },
+        "employer": {
+          "type": "string",
+          "required": true,
+          "description": "Employer / hospital name"
+        },
+        "position": {
+          "type": "string",
+          "required": true,
+          "description": "Position held"
+        },
+        "start_date": {
+          "type": "date",
+          "required": true,
+          "description": "Employment start date"
+        },
+        "end_date": {
+          "type": "date",
+          "required": true,
+          "description": "Employment end date"
+        },
+        "duties": {
+          "type": "array",
+          "required": true,
+          "description": "List of duties/responsibilities"
+        },
+        "country": {
+          "type": "string",
+          "required": false,
+          "description": "Country (ISO 3166)"
+        }
+      },
+      "ocr_signals": ["Arbeitszeugnis", "Employment Certificate", "Tätigkeiten"]
+    },
+
+    "LICENSE": {
+      "id": 7,
+      "name_de": "Berufslizenz Heimatland",
+      "description": "Professional license or medical council registration from home country",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": [
+        "REQUIRES_CERTIFIED_COPY",
+        "REQUIRES_APOSTILLE",
+        "MUST_BE_VALID"
+      ],
+      "applicable_defects": [
+        "DOC_EXPIRED",
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_STAMP",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "n/a",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "required"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "License holder name"
+        },
+        "license_number": {
+          "type": "string",
+          "required": true,
+          "description": "License/registration number"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": true,
+          "description": "Issuing medical council/authority"
+        },
+        "issue_date": {
+          "type": "date",
+          "required": false,
+          "description": "Issue date"
+        },
+        "expiry_date": {
+          "type": "date",
+          "required": false,
+          "description": "Expiry date if applicable"
+        },
+        "country": {
+          "type": "string",
+          "required": true,
+          "description": "Country (ISO 3166)"
+        }
+      },
+      "ocr_signals": ["License", "Registration", "Medical Council"]
+    },
+
+    "PASSPORT": {
+      "id": 8,
+      "name_de": "Reisepass",
+      "description": "Identity document with MRZ lines, must be currently valid",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "MUST_BE_VALID"],
+      "applicable_defects": [
+        "DOC_EXPIRED",
+        "NOT_CERTIFIED",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "n/a",
+        "has_apostille": "n/a",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "required"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Full name as on passport"
+        },
+        "nationality": {
+          "type": "string",
+          "required": true,
+          "description": "Nationality"
+        },
+        "date_of_birth": {
+          "type": "date",
+          "required": true,
+          "description": "DOB in YYYY-MM-DD"
+        },
+        "expiry_date": {
+          "type": "date",
+          "required": true,
+          "description": "Passport expiry date"
+        },
+        "passport_number": {
+          "type": "string",
+          "required": true,
+          "description": "Passport number"
+        },
+        "issuing_country": {
+          "type": "string",
+          "required": false,
+          "description": "Issuing country (ISO 3166)"
+        }
+      },
+      "ocr_signals": ["PASSPORT", "REISEPASS", "P<"]
+    },
+
+    "MELDEBESCHEINIGUNG": {
+      "id": 9,
+      "name_de": "Meldebescheinigung / Aufenthaltsbescheinigung",
+      "description": "Residence registration certificate from Bürgeramt",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "INCOMPLETE_FIELDS",
+        "NOT_CERTIFIED",
+        "MISSING_STAMP",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "n/a",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Registered person name"
+        },
+        "address": {
+          "type": "string",
+          "required": true,
+          "description": "Registered address"
+        },
+        "registration_date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of registration"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": false,
+          "description": "Bürgeramt/Meldebehörde"
+        }
+      },
+      "ocr_signals": [
+        "Meldebescheinigung",
+        "Bundesmeldegesetz",
+        "Bürgeramt",
+        "§ 18 BMG"
+      ]
+    },
+
+    "BIRTH_CERT": {
+      "id": 10,
+      "name_de": "Geburtsurkunde",
+      "description": "Birth certificate from Standesamt",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "REQUIRES_APOSTILLE"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Name on certificate"
+        },
+        "date_of_birth": {
+          "type": "date",
+          "required": true,
+          "description": "Date of birth"
+        },
+        "place_of_birth": {
+          "type": "string",
+          "required": true,
+          "description": "Place of birth"
+        },
+        "parents": {
+          "type": "array",
+          "required": false,
+          "description": "Parent names"
+        }
+      },
+      "ocr_signals": ["Geburtsurkunde", "Birth Certificate", "Standesamt"]
+    },
+
+    "NAME_CHANGE": {
+      "id": 11,
+      "name_de": "Heiratsurkunde / Namensänderung",
+      "description": "Marriage certificate or name change proof document",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "REQUIRES_APOSTILLE"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "previous_name": {
+          "type": "string",
+          "required": true,
+          "description": "Name before change"
+        },
+        "new_name": {
+          "type": "string",
+          "required": true,
+          "description": "Name after change"
+        },
+        "change_date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of name change/marriage"
+        },
+        "reason": {
+          "type": "string",
+          "required": false,
+          "description": "Reason for change (marriage, etc.)"
+        }
+      },
+      "ocr_signals": [
+        "Heiratsurkunde",
+        "Marriage Certificate",
+        "Namensänderung"
+      ]
+    },
+
+    "EU_FUEHRUNGSZEUGNIS": {
+      "id": 12,
+      "name_de": "Europäisches Führungszeugnis",
+      "description": "German police clearance Belegart O from Bundesamt für Justiz",
+      "formal_requirements": {
+        "requires_original": true,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": 90,
+        "nachreichbar": "conditional"
+      },
+      "applicable_rules": [
+        "REQUIRES_ORIGINAL",
+        "MAX_AGE_90_DAYS",
+        "SIGNATURE_ORIGINAL",
+        "COMPLETE_FIELDS"
+      ],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "EXPIRED_MAX_AGE",
+        "ORIGINAL_REQUIRED",
+        "WRONG_BELEGART_FZ",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "required",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Name on certificate"
+        },
+        "belegart": {
+          "type": "string",
+          "required": true,
+          "description": "Belegart (must be 'O' for behördlich)"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": true,
+          "description": "Bundesamt für Justiz"
+        },
+        "issue_date": {
+          "type": "date",
+          "required": true,
+          "description": "Issue date"
+        },
+        "recipient_authority": {
+          "type": "string",
+          "required": false,
+          "description": "Authority receiving the document"
+        }
+      },
+      "ocr_signals": [
+        "Führungszeugnis",
+        "Belegart 0",
+        "Bundesamt für Justiz",
+        "53094 Bonn"
+      ],
+      "special_checks": {
+        "belegart_o": "Must contain 'zur Vorlage bei einer Behörde' (Belegart O), not 'für private Zwecke' (Belegart N)"
+      }
+    },
+
+    "HEIMAT_FUEHRUNGSZEUGNIS": {
+      "id": 13,
+      "name_de": "Führungszeugnis Heimatland",
+      "description": "Police clearance certificate from home country",
+      "formal_requirements": {
+        "requires_original": true,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": "conditional",
+        "max_age_days": 90,
+        "nachreichbar": "conditional"
+      },
+      "applicable_rules": [
+        "REQUIRES_ORIGINAL",
+        "MAX_AGE_90_DAYS",
+        "REQUIRES_APOSTILLE",
+        "SIGNATURE_ORIGINAL"
+      ],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "EXPIRED_MAX_AGE",
+        "MISSING_APOSTILLE",
+        "MISSING_STAMP",
+        "ORIGINAL_REQUIRED",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "n/a",
+        "is_original": "required",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Name on certificate"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": true,
+          "description": "Issuing police/government authority"
+        },
+        "issue_date": {
+          "type": "date",
+          "required": true,
+          "description": "Issue date"
+        },
+        "country": {
+          "type": "string",
+          "required": true,
+          "description": "Issuing country (ISO 3166)"
+        }
+      },
+      "ocr_signals": [
+        "Police Clearance",
+        "Criminal Record",
+        "Certificate of No Criminal Record"
+      ]
+    },
+
+    "GOOD_STANDING": {
+      "id": 14,
+      "name_de": "Certificate of Good Standing",
+      "description": "Professional good-standing certificate from home medical council",
+      "formal_requirements": {
+        "requires_original": true,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": "conditional",
+        "max_age_days": 90,
+        "nachreichbar": false
+      },
+      "applicable_rules": [
+        "REQUIRES_ORIGINAL",
+        "MAX_AGE_90_DAYS",
+        "SIGNATURE_ORIGINAL"
+      ],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "EXPIRED_MAX_AGE",
+        "MISSING_STAMP",
+        "ORIGINAL_REQUIRED",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "conditional",
+        "is_certified_copy": "n/a",
+        "is_original": "required",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Physician name"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "required": true,
+          "description": "Medical council name"
+        },
+        "issue_date": {
+          "type": "date",
+          "required": true,
+          "description": "Issue date"
+        },
+        "status": {
+          "type": "string",
+          "required": false,
+          "description": "Standing status (e.g., 'good standing')"
+        },
+        "document_number": {
+          "type": "string",
+          "required": false,
+          "description": "Document reference number"
+        }
+      },
+      "ocr_signals": [
+        "Certificate of Good Standing",
+        "Unbedenklichkeitsbescheinigung"
+      ]
+    },
+
+    "AERZTLICHE_BESCHEINIGUNG": {
+      "id": 15,
+      "name_de": "Ärztliche Bescheinigung",
+      "description": "Health certificate issued by a German-licensed physician",
+      "formal_requirements": {
+        "requires_original": true,
+        "requires_original_signature": true,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": 90,
+        "nachreichbar": "conditional"
+      },
+      "applicable_rules": [
+        "REQUIRES_ORIGINAL",
+        "MAX_AGE_90_DAYS",
+        "SIGNATURE_ORIGINAL"
+      ],
+      "applicable_defects": [
+        "MISSING_SIGNATURE",
+        "MISSING_DATE",
+        "EXPIRED_MAX_AGE",
+        "MISSING_STAMP",
+        "ORIGINAL_REQUIRED",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "required",
+        "has_date": "required",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "required",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Patient/applicant name"
+        },
+        "physician_name": {
+          "type": "string",
+          "required": true,
+          "description": "Examining physician name"
+        },
+        "issue_date": {
+          "type": "date",
+          "required": true,
+          "description": "Examination date"
+        },
+        "fitness_status": {
+          "type": "string",
+          "required": false,
+          "description": "Health fitness determination"
+        }
+      },
+      "ocr_signals": [
+        "Ärztliche Bescheinigung",
+        "Praxisstempel",
+        "in Deutschland zugelassener Arzt"
+      ]
+    },
+
+    "B2_CERT": {
+      "id": 16,
+      "name_de": "Sprachzertifikat B2",
+      "description": "German language certificate at B2 or higher level",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": false,
+        "max_age_days": 1095,
+        "nachreichbar": true
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "MAX_AGE_3_YEARS"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "EXPIRED_MAX_AGE",
+        "NOT_CERTIFIED",
+        "WRONG_LEVEL",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "n/a",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "check",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Certificate holder name"
+        },
+        "language_level": {
+          "type": "string",
+          "required": true,
+          "description": "CEFR level (must be B2 or higher)"
+        },
+        "provider": {
+          "type": "string",
+          "required": true,
+          "description": "Test provider (telc, TestDaF, ÖSD, Goethe)"
+        },
+        "test_date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of test"
+        },
+        "document_number": {
+          "type": "string",
+          "required": false,
+          "description": "Certificate number"
+        }
+      },
+      "ocr_signals": ["telc", "TestDaF", "ÖSD", "Goethe-Institut", "B2"],
+      "special_checks": {
+        "minimum_level": "Language level must be B2, C1, or C2. Levels A1, A2, B1 are insufficient."
+      }
+    },
+
+    "FSP_CERT": {
+      "id": 17,
+      "name_de": "Fachsprachprüfung (FSP)",
+      "description": "Medical German exam certificate from Ärztekammer",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": false,
+        "requires_apostille": false,
+        "max_age_days": null,
+        "nachreichbar": true
+      },
+      "applicable_rules": ["COMPLETE_FIELDS"],
+      "applicable_defects": [
+        "MISSING_DATE",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "check",
+        "has_apostille": "n/a",
+        "is_certified_copy": "n/a",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Candidate name"
+        },
+        "result": {
+          "type": "string",
+          "required": true,
+          "description": "Result (bestanden/nicht bestanden)"
+        },
+        "examining_body": {
+          "type": "string",
+          "required": true,
+          "description": "Ärztekammer name"
+        },
+        "test_date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of exam"
+        }
+      },
+      "ocr_signals": ["Fachsprachprüfung", "FSP", "Ärztekammer", "bestanden"]
+    },
+
+    "PROMOTIONSURKUNDE": {
+      "id": 18,
+      "name_de": "Promotionsurkunde",
+      "description": "Doctoral degree certificate (Dr. med.)",
+      "formal_requirements": {
+        "requires_original": false,
+        "requires_original_signature": false,
+        "requires_certified_copy": true,
+        "requires_apostille": "conditional",
+        "max_age_days": null,
+        "nachreichbar": false
+      },
+      "applicable_rules": ["REQUIRES_CERTIFIED_COPY", "REQUIRES_APOSTILLE"],
+      "applicable_defects": [
+        "MISSING_APOSTILLE",
+        "NOT_CERTIFIED",
+        "MISSING_TRANSLATION",
+        "TRANSLATION_NOT_SWORN",
+        "WRONG_DOC_CLASS",
+        "UNREADABLE_SCAN"
+      ],
+      "applicable_flags": {
+        "has_signature": "n/a",
+        "has_date": "n/a",
+        "has_apostille": "required_conditional",
+        "is_certified_copy": "required",
+        "is_original": "n/a",
+        "has_official_stamp": "n/a",
+        "is_valid_not_expired": "n/a"
+      },
+      "extraction_fields": {
+        "full_name": {
+          "type": "string",
+          "required": true,
+          "description": "Doctorate holder name"
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "Academic title (Dr. med.)"
+        },
+        "institution": {
+          "type": "string",
+          "required": true,
+          "description": "University name"
+        },
+        "date": {
+          "type": "date",
+          "required": true,
+          "description": "Date of conferral"
+        },
+        "dissertation_title": {
+          "type": "string",
+          "required": false,
+          "description": "Dissertation title"
+        }
+      },
+      "ocr_signals": [
+        "Promotionsurkunde",
+        "Dr. med.",
+        "Dissertation",
+        "Universitätssiegel"
+      ]
+    }
+  }
+}

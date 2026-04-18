@@ -1,0 +1,28 @@
+{
+  "doc_class": "NAME_CHANGE",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "unverified foreign civil status office",
+    "country_of_issue": null,
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional"
+    }
+  ],
+  "notes": "AI-generated marriage/name-change certificate image (alternative to the Ahmed→El-Sayed doc). Tests NAME_CHANGE recognition independently from the persona-coupled Heiratsurkunde.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "11_Namensaenderung_ChatGPT"
+  ]
+}

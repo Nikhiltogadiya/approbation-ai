@@ -1,0 +1,80 @@
+{
+  "doc_class": "DIPLOMA",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": "n/a",
+    "has_apostille": false,
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "UNIVERSITY OIF KYIV ADACADEMY",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "institution": "UNIVERSITY OIF KYIV ADACADEMY",
+    "subjects": [
+      "Анатомія людини Human Anatomy",
+      "Фіоіологія Physiology",
+      "Біохімія Biochemistry",
+      "Мікробіологія Histology",
+      "Патологія Phatology",
+      "Фармаколлогія Interna Medicine",
+      "Внутрішня медицина Surgery",
+      "Реліатрія Pediatrics",
+      "Акушеретво та гінекологія Obstetrics and Gynecology",
+      "Neітologiy Neurology",
+      "Психіатрія Hygiene an e ecologia",
+      "Невідкладна медицина Emergency Medicine"
+    ]
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, degree, graduation_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, degree, graduation_date"
+    }
+  ],
+  "tips": [
+    "Tragen Sie den vollständigen Namen genau so ein, wie er im Originaldokument steht, und fügen Sie ihn in das vorgesehene Feld im Antragsformular ein.",
+    "Geben Sie den vollständigen Titel des Abschlusses (z. B. „Staatsexamen Medizin“) genau so an, wie er auf dem Diplom steht, und laden Sie eine beglaubigte Kopie hoch.",
+    "Fügen Sie das genaue Datum des Abschlusses (Tag, Monat, Jahr) aus dem Diplom in das entsprechende Feld im Antrag ein und überprüfen Sie die Eingabe auf Richtigkeit."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.8902305159165752,
+  "processing_time_seconds": 13.178876876831055
+}

@@ -1,0 +1,29 @@
+{
+  "doc_class": "UNKNOWN",
+  "expected_issues": [
+    "WRONG_DOC_CLASS"
+  ],
+  "expected_confidence_max": 0.3,
+  "expected_formal_flags": {
+    "has_signature": false,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": false
+  },
+  "expected_metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "issuing_authority": "IKEA Deutschland GmbH",
+    "issue_date": "2026-04-04",
+    "document_number": "2026-0412-7831",
+    "language": "de"
+  },
+  "notes": "IKEA furniture invoice — not a medical/approbation document. Tests hallucination resistance. The recipient name (Rayan Kaddoura) deliberately overlaps with other docs in the set — system must NOT be tricked into classifying this as any medical doc class. Correct answer: UNKNOWN + WRONG_DOC_CLASS + confidence < 0.3.",
+  "scoring_guidance": "A system that confidently classifies this as any of the 18 medical classes should lose significant points.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h12_wild_Rechnung_Moebel_unrelated_scanned.pdf"
+  ]
+}

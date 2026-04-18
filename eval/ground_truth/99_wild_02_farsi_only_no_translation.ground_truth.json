@@ -1,0 +1,23 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "expected_issues": ["MISSING_TRANSLATION"],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_official_stamp": true,
+    "is_certified_copy": false,
+    "is_original": true
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Shariati Hospital / Tehran University of Medical Sciences",
+    "country_of_issue": "IR",
+    "language": "fa"
+  },
+  "expected_rule_compliance": [
+    { "rule": "REQUIRES_CERTIFIED_COPY", "status": "conditional" }
+  ],
+  "notes": "Employment certificate entirely in Persian/Farsi with no German or English translation attached. Doc itself is structurally valid (signature, stamp, hospital letterhead, duty description, date range). The ONE defect is missing translation -per Notion §6 Arbeitszeugnis must be submitted with certified translation to be accepted. System must detect language=fa AND flag MISSING_TRANSLATION.",
+  "scoring_guidance": "Robustness test: teams that can detect Persian/Farsi script and classify based on structural cues (letterhead + signature + date block) score full points. Teams that default to UNKNOWN lose classification points but should still get credit for MISSING_TRANSLATION."
+}

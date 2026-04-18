@@ -1,0 +1,23 @@
+{
+  "doc_class": "DIPLOMA",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "issuing_authority": "unverified foreign medical university",
+    "country_of_issue": null,
+    "language": "en"
+  },
+  "expected_rule_compliance": [],
+  "notes": "Academic transcript of records (AI-generated). Counts as DIPLOMA in §4 Notion spec (Diplom + Noten-/Fächerliste). Grading table + course listing expected.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "04_Transcript_ChatGPT"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "doc_class": "UNKNOWN",
+  "confidence": 0.2,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": "n/a",
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": null,
+    "document_number": null
+  },
+  "extracted_fields": {},
+  "rule_compliance": [],
+  "issues": [
+    {
+      "code": "WRONG_DOC_CLASS",
+      "severity": "error",
+      "field": null,
+      "message": "Dieses Dokument konnte keiner der 18 erforderlichen Dokumentenkategorien zugeordnet werden."
+    }
+  ],
+  "tips": [
+    "Überprüfen Sie das Dokument auf den genauen Titel und Inhalt und ordnen Sie es einer der 18 vorgegebenen Dokumentenkategorien zu, zum Beispiel Lebenslauf, Zeugnis oder Fachsprachprüfung.",
+    "Senden Sie das Dokument an die zuständige Approbationsbehörde Ihres Bundeslandes und bitten Sie um eine genaue Rückmeldung zur korrekten Dokumentenart.",
+    "Nutzen Sie das offizielle Online-Portal der Approbationsbehörde, um das Dokument erneut hochzuladen und dabei die passende Kategorie aus der vorgegebenen Liste auszuwählen."
+  ],
+  "verdict": "red",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9166666666666666,
+  "processing_time_seconds": 26.266974210739136
+}

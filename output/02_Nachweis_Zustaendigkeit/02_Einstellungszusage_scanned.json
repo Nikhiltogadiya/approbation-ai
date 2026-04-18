@@ -1,0 +1,57 @@
+{
+  "doc_class": "NACHWEIS_ZUSTAENDIGKEIT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 35,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Klinikum Musterstadt gGmbH, Klinik für Innere Medizin",
+    "issue_date": "2026-03-12",
+    "expiry_date": null,
+    "country_of_issue": "DE",
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Amir Hosseini",
+    "issuing_authority": "Klinikum Musterstadt gGmbH, Klinik für Innere Medizin",
+    "issue_date": "2026-03-12",
+    "document_type": "NACHWEIS_ZUSTAENDIGKEIT",
+    "country": "DE",
+    "key_content": "Einstellungszusage als Assistenzarzt in Weiterbildung zum Facharzt für Innere Medizin. Geplanter Beschäftigungsbeginn: 2026-07-01 oder nach individueller Absprache. Befristung: zunächst befristet auf 24 Monate im Rahmen der Weiterbildung. Wöchentliche Arbeitszeit: 40 Stunden (Vollzeit). Vergütung: nach TV-Ärzte/VKA, Entgeltgruppe Ä1, Stufe 1. Einsatzort: Klinikum Musterstadt, Standort Münster-Mitte. Weiterbildungsermächtigung: volle Weiterbildungsermächtigung für Innere Medizin (60 Monate) durch Chefarzt Prof. Dr. med. Thomas Reinhardt. Voraussetzung: Approbation als Arzt bzw. vorläufige Berufserlaubnis nach § 10 BÄO durch zuständige Behörde zum Zeitpunkt des Beschäftigungsbeginns."
+  },
+  "rule_compliance": [
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: employer, position, start_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: employer, position, start_date"
+    }
+  ],
+  "tips": [
+    "Fügen Sie im Nachweis der Zuständigkeit die vollständigen Angaben zum Arbeitgeber ein, inklusive Name und Adresse, und senden Sie das Dokument erneut an die zuständige Approbationsbehörde. Ergänzen Sie die genaue Berufsbezeichnung oder Position, die Sie innehaben, direkt im Formular und reichen Sie die korrigierte Version per E-Mail an das zuständige Landesprüfungsamt ein. Tragen Sie das genaue Anfangsdatum Ihrer Tätigkeit ein und schicken Sie den vervollständigten Nachweis per Post an die im Antragsformular angegebene Adresse der Approbationsstelle."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9548417132216015,
+  "processing_time_seconds": 28.444406986236572
+}

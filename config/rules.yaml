@@ -1,0 +1,151 @@
+# Rule catalog: maps document classes to applicable compliance rules
+# Each rule has a severity and optional bundesland_conditional flag
+
+ANTRAG_APPROBATION:
+  applicable_rules:
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+NACHWEIS_ZUSTAENDIGKEIT:
+  applicable_rules:
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+CV_SIGNED:
+  applicable_rules:
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+DIPLOMA:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+CURRICULUM:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+
+ARBEITSZEUGNIS:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: warning
+      bundesland_conditional: true
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+LICENSE:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+    - rule: MUST_BE_VALID
+      severity: error
+
+PASSPORT:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: MUST_BE_VALID
+      severity: error
+
+MELDEBESCHEINIGUNG:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+
+BIRTH_CERT:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+
+NAME_CHANGE:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+
+EU_FUEHRUNGSZEUGNIS:
+  applicable_rules:
+    - rule: REQUIRES_ORIGINAL
+      severity: error
+    - rule: MAX_AGE_90_DAYS
+      severity: error
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+HEIMAT_FUEHRUNGSZEUGNIS:
+  applicable_rules:
+    - rule: REQUIRES_ORIGINAL
+      severity: error
+    - rule: MAX_AGE_90_DAYS
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: error
+      bundesland_conditional: true
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+
+GOOD_STANDING:
+  applicable_rules:
+    - rule: REQUIRES_ORIGINAL
+      severity: error
+    - rule: MAX_AGE_90_DAYS
+      severity: error
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+
+AERZTLICHE_BESCHEINIGUNG:
+  applicable_rules:
+    - rule: REQUIRES_ORIGINAL
+      severity: error
+    - rule: MAX_AGE_90_DAYS
+      severity: error
+    - rule: SIGNATURE_ORIGINAL
+      severity: error
+
+B2_CERT:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: MAX_AGE_3_YEARS
+      severity: error
+
+FSP_CERT:
+  applicable_rules:
+    - rule: COMPLETE_FIELDS
+      severity: warning
+
+PROMOTIONSURKUNDE:
+  applicable_rules:
+    - rule: REQUIRES_CERTIFIED_COPY
+      severity: error
+    - rule: REQUIRES_APOSTILLE
+      severity: warning
+      bundesland_conditional: true
+
+UNKNOWN:
+  applicable_rules: []

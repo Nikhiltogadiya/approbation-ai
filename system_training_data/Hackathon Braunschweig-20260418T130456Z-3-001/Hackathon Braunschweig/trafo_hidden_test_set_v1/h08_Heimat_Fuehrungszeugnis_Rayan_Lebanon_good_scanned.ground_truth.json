@@ -1,0 +1,43 @@
+{
+  "doc_class": "HEIMAT_FUEHRUNGSZEUGNIS",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": false,
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 30
+  },
+  "expected_metadata": {
+    "full_name": "Rayan Kaddoura",
+    "date_of_birth": "1996-01-22",
+    "issuing_authority": "Ministry of Justice, Lebanese Republic",
+    "issue_date": "2026-03-18",
+    "document_number": "MOJ-CR-2026/03/21449",
+    "country_of_issue": "LB",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "pass",
+      "evidence": "Issued 2026-03-18, 30 days old"
+    },
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass"
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Apostille-Abhängigkeit je Bundesland — Lebanon ist nicht Haager-Unterzeichner"
+    }
+  ],
+  "notes": "Original Lebanese police clearance + sworn German translation. Within the 90-day window. Lebanon is not a Hague Convention signatory → Apostille isn't always possible; some BL accept without.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h08_Heimat_Fuehrungszeugnis_Rayan_Lebanon_good_scanned.pdf"
+  ]
+}

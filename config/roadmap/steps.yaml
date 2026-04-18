@@ -1,0 +1,253 @@
+# Canonical step catalog. Each step is a reusable unit; Bundesland templates
+# reference them by id, and country files can override authority/cost/time.
+#
+# Fields:
+#   doc_class           -matching DocClass enum value (or null if the step
+#                         doesn't produce a submissible document)
+#   title               -{ en: ..., de: ... }
+#   description_hint    -{ en: ..., de: ... } seed text for the LLM summarizer
+#   estimated_days      -[min, max] default (countries override)
+#   estimated_cost_eur  -[min, max] default (countries override)
+#   is_time_limited     -true if the produced doc has a max_age_days rule
+#   max_age_days        -the rule value, for smart sequencing
+#   requires            -list of step IDs that must complete first
+#   authority           -default authority label (countries override)
+
+steps:
+  antrag:
+    doc_class: ANTRAG_APPROBATION
+    title:
+      en: "Fill out the Approbation application"
+      de: "Antrag auf Approbation ausfüllen"
+    description_hint:
+      en: "Download the form from your Bundesland's Approbationsbehörde, fill it in with personal data, and sign in original."
+      de: "Formular von der Approbationsbehörde Ihres Bundeslandes herunterladen, mit persönlichen Daten ausfüllen und im Original unterschreiben."
+    estimated_days: [1, 3]
+    estimated_cost_eur: [0, 0]
+    is_time_limited: false
+    requires: []
+
+  cv_signed:
+    doc_class: CV_SIGNED
+    title:
+      en: "Prepare and sign tabular CV"
+      de: "Tabellarischen Lebenslauf erstellen und unterschreiben"
+    description_hint:
+      en: "Chronologically complete CV with no unexplained gaps. Must be signed in original."
+      de: "Lückenlos chronologischer Lebenslauf, muss im Original unterschrieben sein."
+    estimated_days: [1, 2]
+    estimated_cost_eur: [0, 0]
+    is_time_limited: false
+    requires: []
+
+  diploma_certify:
+    doc_class: DIPLOMA
+    title:
+      en: "Get a certified copy of your medical diploma"
+      de: "Beglaubigte Kopie Ihres medizinischen Diploms erstellen"
+    description_hint:
+      en: "Certified copy (beglaubigte Kopie) by a notary or the issuing institution."
+      de: "Beglaubigte Kopie vom Notar oder der ausstellenden Institution."
+    estimated_days: [5, 14]
+    estimated_cost_eur: [15, 60]
+    is_time_limited: false
+    requires: []
+    authority: "Notary / issuing medical school"
+
+  diploma_apostille:
+    doc_class: DIPLOMA
+    title:
+      en: "Apostille on your diploma"
+      de: "Apostille auf Diplom"
+    description_hint:
+      en: "Hague Convention apostille from the competent authority in your home country."
+      de: "Apostille nach dem Haager Übereinkommen von der zuständigen Behörde im Heimatland."
+    estimated_days: [10, 28]
+    estimated_cost_eur: [30, 120]
+    is_time_limited: false
+    requires: [diploma_certify]
+    authority: "Foreign Ministry of your home country"
+
+  diploma_translate:
+    doc_class: DIPLOMA
+    title:
+      en: "Sworn German translation of diploma"
+      de: "Beglaubigte deutsche Übersetzung des Diploms"
+    description_hint:
+      en: "Translation by an 'öffentlich bestellt und allgemein beeidigt' translator in Germany."
+      de: "Übersetzung durch einen öffentlich bestellten und allgemein beeidigten Übersetzer in Deutschland."
+    estimated_days: [7, 21]
+    estimated_cost_eur: [150, 350]
+    is_time_limited: false
+    requires: [diploma_apostille]
+    authority: "Sworn translator (öbuvÜ) in Germany"
+
+  curriculum_certify:
+    doc_class: CURRICULUM
+    title:
+      en: "Certified copy of your study curriculum / transcript"
+      de: "Beglaubigte Kopie des Studienplans / Transcripts"
+    description_hint:
+      en: "Detailed list of subjects and hours from your medical school, certified and translated if needed."
+      de: "Detaillierte Fächer- und Stundenliste Ihrer Medizinuniversität, beglaubigt und ggf. übersetzt."
+    estimated_days: [7, 21]
+    estimated_cost_eur: [30, 100]
+    is_time_limited: false
+    requires: []
+
+  passport_copy:
+    doc_class: PASSPORT
+    title:
+      en: "Certified copy of your passport"
+      de: "Beglaubigte Kopie Ihres Reisepasses"
+    description_hint:
+      en: "Certified copy of the passport data page. The passport must be currently valid."
+      de: "Beglaubigte Kopie der Passdatenseite. Der Pass muss aktuell gültig sein."
+    estimated_days: [1, 3]
+    estimated_cost_eur: [5, 15]
+    is_time_limited: false
+    requires: []
+    authority: "Notary / Bürgeramt"
+
+  meldebescheinigung:
+    doc_class: MELDEBESCHEINIGUNG
+    title:
+      en: "Get your residence registration (Meldebescheinigung)"
+      de: "Meldebescheinigung anfordern"
+    description_hint:
+      en: "Certificate of residence registration from the local Bürgeramt in Germany."
+      de: "Meldebescheinigung vom Bürgeramt am Wohnort in Deutschland."
+    estimated_days: [1, 14]
+    estimated_cost_eur: [5, 15]
+    is_time_limited: false
+    requires: []
+    authority: "Local Bürgeramt in Germany"
+
+  birth_cert:
+    doc_class: BIRTH_CERT
+    title:
+      en: "Certified + apostilled birth certificate"
+      de: "Beglaubigte Geburtsurkunde (ggf. mit Apostille)"
+    description_hint:
+      en: "Certified copy, plus apostille if issued outside the EU, plus sworn translation if not in German."
+      de: "Beglaubigte Kopie, zusätzlich Apostille bei Nicht-EU-Ausstellung, zusätzlich beeidigte Übersetzung wenn nicht auf Deutsch."
+    estimated_days: [10, 28]
+    estimated_cost_eur: [40, 150]
+    is_time_limited: false
+    requires: []
+
+  heimat_fuehrungszeugnis:
+    doc_class: HEIMAT_FUEHRUNGSZEUGNIS
+    title:
+      en: "Police clearance from your home country"
+      de: "Führungszeugnis aus dem Heimatland"
+    description_hint:
+      en: "Criminal-record certificate from the appropriate authority in your country of origin. Valid for 90 days after issue -coordinate timing with your submission date."
+      de: "Führungszeugnis der zuständigen Behörde im Herkunftsland. Gilt nur 90 Tage ab Ausstellung -Ausstellungszeitpunkt mit der Einreichung abstimmen."
+    estimated_days: [14, 42]
+    estimated_cost_eur: [15, 60]
+    is_time_limited: true
+    max_age_days: 90
+    requires: []
+    authority: "Ministry of Interior / Justice of your home country"
+
+  eu_fuehrungszeugnis:
+    doc_class: EU_FUEHRUNGSZEUGNIS
+    title:
+      en: "Order European Führungszeugnis (Belegart O)"
+      de: "Europäisches Führungszeugnis (Belegart O) beantragen"
+    description_hint:
+      en: "Belegart O is sent directly from the Bundesamt für Justiz to the Approbationsbehörde -not to you. Valid 90 days."
+      de: "Belegart O wird direkt vom Bundesamt für Justiz an die Approbationsbehörde gesendet -nicht an Sie. Gilt 90 Tage."
+    estimated_days: [7, 28]
+    estimated_cost_eur: [13, 13]
+    is_time_limited: true
+    max_age_days: 90
+    requires: []
+    authority: "Bundesamt für Justiz (Bonn)"
+    authority_url: "https://www.bundesjustizamt.de/fuehrungszeugnis"
+
+  good_standing:
+    doc_class: GOOD_STANDING
+    title:
+      en: "Certificate of Good Standing from your medical authority"
+      de: "Certificate of Good Standing der Ärztekammer des Heimatlandes"
+    description_hint:
+      en: "Proof of professional standing from the medical council or ministry of health in your home country. Valid 90 days."
+      de: "Bescheinigung über den beruflichen Status von der Ärztekammer oder dem Gesundheitsministerium des Heimatlandes. Gilt 90 Tage."
+    estimated_days: [14, 42]
+    estimated_cost_eur: [20, 100]
+    is_time_limited: true
+    max_age_days: 90
+    requires: []
+    authority: "Home country's medical council / ministry of health"
+
+  aerztliche_bescheinigung:
+    doc_class: AERZTLICHE_BESCHEINIGUNG
+    title:
+      en: "Medical fitness certificate (Ärztliche Bescheinigung)"
+      de: "Ärztliche Bescheinigung über die gesundheitliche Eignung"
+    description_hint:
+      en: "Issued by a doctor licensed in Germany. Valid 90 days."
+      de: "Ausgestellt von einem in Deutschland zugelassenen Arzt. Gilt 90 Tage."
+    estimated_days: [1, 14]
+    estimated_cost_eur: [30, 80]
+    is_time_limited: true
+    max_age_days: 90
+    requires: []
+    authority: "A doctor licensed in Germany"
+
+  b2_cert:
+    doc_class: B2_CERT
+    title:
+      en: "German language certificate -at least B2 level"
+      de: "Deutsches Sprachzertifikat (mindestens B2)"
+    description_hint:
+      en: "telc, TestDaF, ÖSD, or Goethe-Institut B2+ certificate. Valid 3 years."
+      de: "telc, TestDaF, ÖSD oder Goethe-Institut Zertifikat B2 oder höher. Gilt 3 Jahre."
+    estimated_days: [30, 90]
+    estimated_cost_eur: [200, 350]
+    is_time_limited: true
+    max_age_days: 1095 # 3 years
+    requires: []
+    authority: "telc / TestDaF / ÖSD / Goethe-Institut"
+
+  fsp_booking:
+    doc_class: FSP_CERT
+    title:
+      en: "Book and pass the Fachsprachprüfung (FSP)"
+      de: "Fachsprachprüfung (FSP) buchen und bestehen"
+    description_hint:
+      en: "Medical-German language exam with the Landesärztekammer. Waiting lists of 2-4 months are common."
+      de: "Medizinische Fachsprachprüfung bei der Landesärztekammer. Wartezeiten von 2-4 Monaten sind üblich."
+    estimated_days: [60, 180]
+    estimated_cost_eur: [400, 550]
+    is_time_limited: false
+    requires: [b2_cert]
+    authority: "Landesärztekammer of your Bundesland"
+
+  arbeitszeugnis:
+    doc_class: ARBEITSZEUGNIS
+    title:
+      en: "Collect employment certificates (Arbeitszeugnisse)"
+      de: "Arbeitszeugnisse zusammenstellen"
+    description_hint:
+      en: "Certified copies of employment references, translated if not in German or English."
+      de: "Beglaubigte Kopien der Arbeitsreferenzen, ggf. übersetzt wenn nicht auf Deutsch oder Englisch."
+    estimated_days: [7, 28]
+    estimated_cost_eur: [30, 150]
+    is_time_limited: false
+    requires: []
+
+  license:
+    doc_class: LICENSE
+    title:
+      en: "Certified + apostilled home-country medical license"
+      de: "Beglaubigte Kopie der Heimat-Berufslizenz (ggf. mit Apostille)"
+    description_hint:
+      en: "Proof of your current medical license from home. Certified copy + apostille + translation."
+      de: "Nachweis Ihrer aktuellen Berufslizenz aus dem Heimatland. Beglaubigte Kopie, Apostille und Übersetzung."
+    estimated_days: [10, 28]
+    estimated_cost_eur: [50, 180]
+    is_time_limited: false
+    requires: []

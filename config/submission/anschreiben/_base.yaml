@@ -1,0 +1,148 @@
+# Shared base template - every Bundesland template inherits and overrides what it needs.
+#
+# Placeholder syntax: {{placeholder_name}}. Only substrings in double curly braces are
+# replaced. Anything else is copied verbatim - no LLM involvement.
+#
+# Available placeholders (populated by anschreiben.py from user input + roadmap slots):
+#   applicant_full_name, applicant_address_block, applicant_phone, applicant_email,
+#   authority_name, authority_address_block, country_of_training_de,
+#   gender_title_de, current_date_de, current_city, enclosures_list
+
+subject_de: "Antrag auf Erteilung der Approbation als {{gender_title_de}} gemäß §3 BÄO"
+subject_en: "Application for the grant of Approbation under §3 of the Bundesärzteordnung"
+
+greeting_de: "Sehr geehrte Damen und Herren,"
+greeting_en: "Dear Sir or Madam,"
+
+# Default body paragraphs - used when a Bundesland template doesn't override them.
+body_de:
+  - "hiermit beantrage ich die Erteilung der Approbation als {{gender_title_de}} gemäß §3 der Bundesärzteordnung (BÄO) in Verbindung mit §3 der Approbationsordnung für Ärzte (ÄApprO)."
+  - "Mein Medizinstudium habe ich in {{country_of_training_de}} erfolgreich abgeschlossen. Die erforderlichen Nachweise über Ausbildung, Identität und persönliche Zuverlässigkeit sind dem Antrag beigefügt."
+  - "Eine Aufstellung aller eingereichten Unterlagen finden Sie auf dem Deckblatt (Anlagenverzeichnis)."
+  - "Für Rückfragen erreichen Sie mich telefonisch unter {{applicant_phone}} oder per E-Mail an {{applicant_email}}."
+
+body_en:
+  - "I hereby apply for the grant of Approbation under §3 of the German Medical Practitioners Act (Bundesärzteordnung, BÄO) in conjunction with §3 of the Licensing Regulation for Physicians (ÄApprO)."
+  - "I completed my medical training in {{country_of_training_de}}. The required evidence of training, identity, and personal reliability is enclosed."
+  - "A list of all enclosed documents is provided on the cover sheet."
+  - "For any queries, I can be reached by phone at {{applicant_phone}} or by email at {{applicant_email}}."
+
+closing_de: "Mit freundlichen Grüßen"
+closing_en: "Yours faithfully"
+
+# User-facing verification checklist. Shown as an interactive list above the download
+# button. Every item must be individually acknowledged before the Anschreiben can be
+# downloaded.
+review_checklist:
+  - key: authority_correct
+    de: "Die auf dem Anschreiben genannte Behörde entspricht der für mich zuständigen Approbationsbehörde."
+    en: "The authority named on the cover letter matches the Approbationsbehörde responsible for my case."
+  - key: name_matches_passport
+    de: "Mein Name ist exakt so geschrieben wie im Reisepass."
+    en: "My name is spelled exactly as it appears in my passport."
+  - key: legal_citation_reviewed
+    de: "Ich habe die zitierten Rechtsgrundlagen (§3 BÄO, §3 ÄApprO) geprüft - oder jemand mit juristischer Expertise hat sie für mich geprüft."
+    en: "I have reviewed the cited legal basis (§3 BÄO, §3 ÄApprO), or had someone with legal expertise review it on my behalf."
+  - key: enclosures_match
+    de: "Die auf dem Deckblatt aufgeführten Anlagen entsprechen exakt den Dokumenten, die ich tatsächlich mit einreiche."
+    en: "The enclosures listed on the cover sheet exactly match the documents I am actually submitting."
+  - key: signature_line
+    de: "Ich werde den Antrag vor dem Versand im Original unterschreiben."
+    en: "I will sign the application in original before mailing it."
+
+# Top-of-page disclaimer shown in the UI and echoed (smaller) as a footnote on the
+# printed Anschreiben itself so reviewers can see the letter was drafted with a tool.
+disclaimer_de: |
+  Wichtiger Hinweis: Dieser Entwurf wurde automatisch aus einer Vorlage erzeugt. Er ist
+  KEINE Rechtsberatung und kein fertiger Antrag. Bitte prüfen Sie jeden Satz sorgfältig
+  und passen Sie den Text an Ihre persönliche Situation an, bevor Sie ihn unterschreiben
+  und versenden. Für rechtliche Fragen wenden Sie sich bitte an eine qualifizierte
+  Beratungsstelle oder Rechtsanwaltskanzlei.
+
+disclaimer_en: |
+  Important notice: this draft was generated automatically from a template. It is NOT
+  legal advice and not a ready-to-submit application. Please review every sentence
+  carefully and adapt the text to your personal circumstances before signing and
+  mailing it. For legal questions, contact a qualified advisory service or law firm.
+
+footer_note_de: "Entwurf erstellt mit KI-Check - bitte vor dem Versand prüfen."
+footer_note_en: "Draft created with KI-Check - please review before mailing."
+
+# EU/non-EU status phrasing, inserted into the body when relevant.
+eu_statement_de:
+  eu: "Da mein Abschluss aus einem EU-/EWR-Mitgliedstaat stammt, beantrage ich die automatische Anerkennung nach §3 Abs. 1 BÄO in Verbindung mit der Richtlinie 2005/36/EG."
+  non_eu: "Da mein Abschluss außerhalb der EU/des EWR erworben wurde, beantrage ich die Gleichwertigkeitsprüfung nach §3 Abs. 2 BÄO."
+
+eu_statement_en:
+  eu: "As my qualification is from an EU/EEA member state, I am applying for automatic recognition under §3(1) BÄO in conjunction with Directive 2005/36/EC."
+  non_eu: "As my qualification was obtained outside the EU/EEA, I am applying for the equivalence assessment under §3(2) BÄO."
+
+# Gender title defaults. User can override in the UI.
+gender_titles_de:
+  male: "Arzt"
+  female: "Ärztin"
+  diverse: "Arzt / Ärztin"
+  unspecified: "Arzt / Ärztin"
+
+gender_titles_en:
+  male: "physician"
+  female: "physician"
+  diverse: "physician"
+  unspecified: "physician"
+
+# Mapping from ISO-3166 country codes to German country names used in the letter.
+# Falls back to the country code if not present.
+country_names_de:
+  IR: "Iran"
+  EG: "Ägypten"
+  SY: "Syrien"
+  IN: "Indien"
+  RS: "Serbien"
+  TR: "der Türkei"
+  RU: "Russland"
+  UA: "der Ukraine"
+  PK: "Pakistan"
+  BD: "Bangladesch"
+  DE: "Deutschland"
+  FR: "Frankreich"
+  IT: "Italien"
+  ES: "Spanien"
+  PL: "Polen"
+  RO: "Rumänien"
+  HU: "Ungarn"
+  GR: "Griechenland"
+  CZ: "Tschechien"
+  SK: "der Slowakei"
+  AT: "Österreich"
+  CH: "der Schweiz"
+  NL: "den Niederlanden"
+  BE: "Belgien"
+  DK: "Dänemark"
+  FI: "Finnland"
+  SE: "Schweden"
+  NO: "Norwegen"
+  IE: "Irland"
+  PT: "Portugal"
+  EG: "Ägypten"
+  MA: "Marokko"
+  TN: "Tunesien"
+  JO: "Jordanien"
+  LB: "Libanon"
+  SA: "Saudi-Arabien"
+  AE: "den Vereinigten Arabischen Emiraten"
+  IQ: "dem Irak"
+  AF: "Afghanistan"
+  US: "den USA"
+  GB: "dem Vereinigten Königreich"
+  CA: "Kanada"
+  AU: "Australien"
+  CN: "China"
+  JP: "Japan"
+  KR: "Südkorea"
+  BR: "Brasilien"
+  MX: "Mexiko"
+  AR: "Argentinien"
+  ZA: "Südafrika"
+  NG: "Nigeria"
+  KE: "Kenia"
+  ET: "Äthiopien"

@@ -1,0 +1,12 @@
+# Fallback for non-EU countries that ARE Hague Convention members.
+# Apostille path is available.
+country_code: null
+country_name:
+  en: "non-EU country (Hague member)"
+  de: "Nicht-EU-Land (Haager-Mitglied)"
+eu_status: non_eu
+is_hague_member: true
+legalization_path: apostille
+note:
+  en: "Your country is a Hague Apostille Convention member. Documents can be authenticated via apostille from your country's designated authority."
+  de: "Ihr Land ist Mitglied des Haager Apostille-Übereinkommens. Dokumente können mit einer Apostille der zuständigen Behörde Ihres Landes authentifiziert werden."

@@ -1,0 +1,48 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "confidence": 0.94,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Bezirksregierung Muenster",
+    "issue_date": "2026-04-01",
+    "document_number": "APP-2026-001",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 15,
+    "is_valid_not_expired": true
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass",
+      "evidence": "Original signed application document provided."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "Name, date, and signature fields are all filled."
+    }
+  ],
+  "issues": [
+    {
+      "code": "NAME_MISMATCH",
+      "severity": "info",
+      "message": "Name sollte mit allen Begleitdokumenten abgeglichen werden.",
+      "field": "metadata.full_name"
+    }
+  ],
+  "tips": [
+    "Bitte alle Angaben vor dem Versand final pruefen.",
+    "Originaldokumente nur einreichen, wenn dies ausdruecklich verlangt wird."
+  ],
+  "bundesland_note": "Anforderungen koennen je nach Bundesland abweichen."
+}

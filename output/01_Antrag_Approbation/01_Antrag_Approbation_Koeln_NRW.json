@@ -1,0 +1,68 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Bezirksregierung Köln",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "address": "Zeughausstraße 2-10, 50667 Köln",
+    "issuing_authority": "Bezirksregierung Köln",
+    "has_signature_text": true
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, date_of_birth, nationality",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, date_of_birth, nationality"
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Tragen Sie im Antragsformular Ihren vollständigen Namen, Ihr Geburtsdatum und Ihre Staatsangehörigkeit in die vorgesehenen Felder ein.",
+    "Fügen Sie auf der letzten Seite des Antrags das aktuelle Datum in das dafür vorgesehene Feld ein.",
+    "Senden Sie den vollständig ausgefüllten und datierten Antrag per Post an die zuständige Approbationsbehörde Ihres Bundeslandes."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 5.018707275390625
+}

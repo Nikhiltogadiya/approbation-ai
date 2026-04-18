@@ -1,0 +1,13 @@
+{
+  "name": "healthhack-json-viewer",
+  "version": "1.0.0",
+  "description": "Minimal Node frontend for viewing healthhack JSON files",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "busboy": "^1.6.0"
+  }
+}

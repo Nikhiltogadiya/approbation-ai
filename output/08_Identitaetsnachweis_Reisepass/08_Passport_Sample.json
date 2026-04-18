@@ -1,0 +1,54 @@
+{
+  "doc_class": "PASSPORT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "n/a",
+    "has_date": "n/a",
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": "n/a",
+    "is_valid_not_expired": true
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "UNKNOWN",
+    "date_of_birth": "0000-01-00",
+    "nationality": "NOV",
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": "0000-01-00",
+    "country_of_issue": "NOV",
+    "language": "en",
+    "document_number": "000000000"
+  },
+  "extracted_fields": {
+    "full_name": "UNKNOWN",
+    "nationality": "NOV",
+    "date_of_birth": "0000-01-00",
+    "expiry_date": "0000-01-00",
+    "passport_number": "000000000",
+    "issuing_country": "NOV"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MUST_BE_VALID",
+      "status": "pass",
+      "evidence": "Document must be currently valid (not expired) -present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.9170506912442397,
+  "processing_time_seconds": 17.967714548110962
+}

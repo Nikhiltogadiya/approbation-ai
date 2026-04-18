@@ -1,0 +1,16 @@
+# Generic EU template. Used when the user's country is an EU member and we
+# don't have a dedicated country file. EU medical qualifications benefit from
+# the Automatic Recognition directive (2005/36/EC) and usually skip apostille.
+country_code: null
+country_name:
+  en: "EU country"
+  de: "EU-Land"
+eu_status: eu
+is_hague_member: true
+legalization_path: none   # EU documents typically need no apostille
+skip_steps:
+  - diploma_apostille   # not needed under automatic recognition
+  - heimat_fuehrungszeugnis   # replaced by the European Führungszeugnis
+note:
+  en: "EU medical qualifications benefit from automatic recognition under Directive 2005/36/EC. You typically do not need an apostille on your diploma."
+  de: "EU-Medizinqualifikationen unterliegen der automatischen Anerkennung nach Richtlinie 2005/36/EG. In der Regel wird keine Apostille auf dem Diplom benötigt."

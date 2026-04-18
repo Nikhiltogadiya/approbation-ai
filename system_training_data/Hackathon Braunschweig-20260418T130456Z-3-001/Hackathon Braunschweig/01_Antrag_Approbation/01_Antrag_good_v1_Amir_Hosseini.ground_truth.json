@@ -1,0 +1,36 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": false
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Bezirksregierung Münster",
+    "issue_date": "2026-03-04",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass"
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass"
+    }
+  ],
+  "notes": "Fully filled Antrag for persona Amir (Iran → Münster). 16 Anlagen listed, B2+FSP both attached, signed + dated. Matches §3 Notion OCR signals.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "01_Antrag_good_v1_Amir_Hosseini",
+    "01_Antrag_good_v1_Amir_scanned"
+  ]
+}

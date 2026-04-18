@@ -1,0 +1,38 @@
+{
+  "doc_class": "B2_CERT",
+  "expected_issues": [
+    "WRONG_LEVEL"
+  ],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 53
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "telc gGmbH",
+    "issue_date": "2026-02-22",
+    "document_number": "TELC-12-0522-2026-0022841",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_3_YEARS",
+      "status": "pass",
+      "evidence": "Issued 2026-02-22, age 53 days"
+    }
+  ],
+  "notes": "Certificate level is B1 (not B2) — fails the B2 requirement for Approbation. Provider is valid (telc is one of the four accepted: telc/TestDaF/ÖSD/Goethe). Doc is within the 3-year age window, signed, stamped — ONLY defect is the wrong CEFR level.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "16_B2_bad_v1_wrong_level",
+    "16_B2_bad_wrong_level_scanned"
+  ],
+  "_mirrored_from": "16_B2_bad_v1_wrong_level.ground_truth.json"
+}

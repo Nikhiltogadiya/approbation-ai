@@ -1,0 +1,69 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": true,
+    "is_original": "n/a",
+    "has_official_stamp": false,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "Herr Dr. med. Amir Hosseini",
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Rajaei Cardiovascular Medical and Research Center, Teheran",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": "IR",
+    "language": "en",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Herr Dr. med. Amir Hosseini",
+    "employer": "Rajaei Cardiovascular Medical and Research Center, Teheran",
+    "position": "Assistenzarzt (Resident in Cardiology)",
+    "start_date": "2020-03-01",
+    "end_date": "2023-10-31",
+    "duties": [
+      "Stationäre und notfallmedizinische Versorgung von Patientinnen und Patienten mit akutem Koronarsyndrom, Herzinsuffizienz und Herzrhythmusstörungen auf der Kardiologie-Station und auf der Coronary Care Unit (CCU)",
+      "Durchführung und Befundung von Ruhe- und Belastungs-EKG, Langzeit-EKG (Holter-Monitoring) sowie transthorakaler Echokardiographie",
+      "Teilnahme an invasiven Untersuchungen und Interventionen unter Supervision (Rechtsherzkatheter, temporäre Schrittmacher-Anlage, Perikardpunktion)",
+      "Anamneseerhebung, klinische Untersuchung, Anordnung und Befundung der Labordiagnostik, tägliche Visite und Verfassen der Arztbriefe",
+      "Teilnahme am Bereitschaftsdienst (Nacht- und Wochenenddienste, im Durchschnitt 6 Dienste pro Monat)",
+      "Anleitung und Ausbildung von Medizinstudierenden während ihrer klinischen Famulaturen",
+      "Fallvorstellungen in interdisziplinären Konferenzen und Teilnahme an wöchentlichen Journal Clubs"
+    ],
+    "country": "IR"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "REQUIRES_APOSTILLE",
+      "status": "conditional",
+      "evidence": "Rule depends on Bundesland (no hint provided)",
+      "bundesland_note": "This requirement varies by Bundesland. Provide bundesland_hint for definitive result."
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 6 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "en",
+  "ocr_confidence": 0.939943342776204,
+  "processing_time_seconds": 40.24779725074768
+}

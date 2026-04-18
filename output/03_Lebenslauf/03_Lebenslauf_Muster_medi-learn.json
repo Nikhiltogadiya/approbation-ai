@@ -1,0 +1,98 @@
+{
+  "doc_class": "CV_SIGNED",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": "Dr. med. Franz Mustemann",
+    "date_of_birth": "XXXX-XX-XX",
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Dr. med. Franz Mustemann",
+    "date_of_birth": "XXXX-XX-XX",
+    "education_entries": [
+      {
+        "period": "1981-1987",
+        "description": "Grundschule Musterstadt"
+      },
+      {
+        "period": "1989-1995",
+        "description": "Gymnasium Musterstadt"
+      },
+      {
+        "period": "1995",
+        "description": "Abitur"
+      },
+      {
+        "period": "1996-2002",
+        "description": "Studium der Humanmedizin (Universität PP-Stadt)"
+      },
+      {
+        "period": "2000-2003",
+        "description": "Promotion, Thema Xy, Klinik XX, Betreuer Prof. Dr. med. XZ, Verteidigung am XX.XX.XXXX, Note XXXXX"
+      }
+    ],
+    "employment_entries": [
+      {
+        "period": "1995-1996",
+        "description": "Zivildienst, Krankenhaus Musterstadt, Klinik für Chirugie"
+      },
+      {
+        "period": "1997-1998",
+        "description": "Regelmäßige Tätigkeit als Pflegehelfer im Krankenhaus Musterstadt"
+      },
+      {
+        "period": "1999-2001",
+        "description": "Tätigkeit als studentische Hilfskraft in der Ambulanz der Klinik für Neurochirurgie der Universitätsklinik PP-Stadt"
+      }
+    ],
+    "has_signature_text": false
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Tragen Sie das aktuelle Datum gut lesbar oben oder unten auf dem unterschriebenen Lebenslauf ein.",
+    "Unterschreiben Sie das Dokument nach dem Eintragen des Datums erneut, um die Aktualität zu bestätigen.",
+    "Senden Sie den vollständig datierten und unterschriebenen Lebenslauf per E-Mail an die zuständige Approbationsbehörde oder laden Sie ihn im Bewerbungsportal hoch."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 6.82424783706665
+}

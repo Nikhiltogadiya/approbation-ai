@@ -1,0 +1,33 @@
+{
+  "doc_class": "CV_SIGNED",
+  "expected_issues": [
+    "CHRONOLOGICAL_GAP"
+  ],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": "n/a"
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass"
+    }
+  ],
+  "notes": "Gap 03/2020 through 10/2023 (~44 months) between Shariati Hospital tenure and start of approbation prep — explicitly marked 'keine Angabe' in the doc. Every other chronological segment is documented month/year.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "03_Lebenslauf_bad_v1_chrono_gap",
+    "03_Lebenslauf_bad_chrono_gap_scanned"
+  ],
+  "_mirrored_from": "03_Lebenslauf_bad_v1_chrono_gap.ground_truth.json"
+}

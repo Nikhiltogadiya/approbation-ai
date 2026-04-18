@@ -1,0 +1,78 @@
+{
+  "doc_class": "EU_FUEHRUNGSZEUGNIS",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": "Bundesamt für Justiz",
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "issuing_authority": "Bundesamt für Justiz"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must be original -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "pass",
+      "evidence": "Issue date not available, cannot verify age",
+      "bundesland_note": null
+    },
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Missing required fields: full_name, belegart, issue_date",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "INCOMPLETE_FIELDS",
+      "severity": "warning",
+      "field": null,
+      "message": "Missing required fields: full_name, belegart, issue_date"
+    },
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Tragen Sie im EU-Führungszeugnis unbedingt den vollständigen Namen der betroffenen Person ein, damit die Identifikation klar ist.",
+    "Fügen Sie die Belegart (z. B. „EU-Führungszeugnis zur Vorlage bei einer Behörde“) im Dokument ein, um den Verwendungszweck eindeutig zu machen.",
+    "Ergänzen Sie das Ausstellungsdatum des Führungszeugnisses und senden Sie das vollständige Dokument an die zuständige Approbationsbehörde."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 1.0,
+  "processing_time_seconds": 8.164064168930054
+}

@@ -1,0 +1,783 @@
+/* ============================================================
+   landing.css - page-specific styles for landing.html
+   Utilities that Tailwind can't express tersely enough, or that
+   would repeat across sections. Everything else is Tailwind.
+   ============================================================ */
+
+/* ---------- Top-level shell ----------------------------------- */
+.landing-body {
+  background: var(--background);
+  color: var(--on-background);
+  /* Smooth section scrolling for the anchor nav */
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+:root {
+  --landing-nav-height: 76px;
+}
+
+/* Section padding rhythm: 8px grid. 96/48 desktop/mobile. */
+.landing-section {
+  padding-top: clamp(48px, 8vw, 96px);
+  padding-bottom: clamp(48px, 8vw, 96px);
+  scroll-snap-align: start;
+  scroll-margin-top: var(--landing-nav-height);
+}
+
+.landing-section-narrow {
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(32px, 5vw, 64px);
+  scroll-snap-align: start;
+  scroll-margin-top: var(--landing-nav-height);
+}
+
+/* Container width cap - matches existing app-shell max-width */
+.landing-container {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ---------- Navigation ---------------------------------------- */
+.landing-nav {
+  background: color-mix(in srgb, var(--surface-container-lowest) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
+  min-height: var(--landing-nav-height);
+}
+
+.landing-nav a.nav-link {
+  color: var(--theme-text-secondary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.landing-nav a.nav-link:hover {
+  color: var(--theme-accent);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.landing-nav a.nav-link.is-active {
+  color: var(--theme-accent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  font-weight: 700;
+}
+
+/* ---------- Hero viewport fitting ----------------------------- */
+#hero {
+  min-height: calc(100svh - var(--landing-nav-height));
+  min-height: calc(100dvh - var(--landing-nav-height));
+  display: flex;
+  align-items: center;
+  padding-top: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+
+#hero .landing-container {
+  width: 100%;
+}
+
+/* ---------- Hero typography overrides (larger than global scale) */
+#hero .ty-display {
+  font-size: clamp(3.9rem, 6.75vw + 1.5rem, 6.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+#hero .ty-body {
+  font-size: clamp(1rem, 1vw + 0.4rem, 1.2rem);
+  line-height: 1.6;
+}
+
+#hero .ty-eyebrow {
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Hero visual (SVG container) ----------------------- */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 870px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Ambient glow behind the SVG */
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse at 30% 30%, color-mix(in srgb, var(--primary) 14%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, color-mix(in srgb, var(--secondary-container) 12%, transparent) 0%, transparent 55%);
+  filter: blur(28px);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+/* ---------- Pain strip pills ---------------------------------- */
+.pain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);
+}
+
+.pain-chip .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--secondary-container);
+}
+
+/* ---------- Mindset shift cards ------------------------------- */
+.shift-card {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--theme-card-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.shift-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--theme-card-shadow-hover);
+}
+
+.shift-card .shift-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.shift-arrow {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Journey timeline ---------------------------------- */
+.journey-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(64px, 1fr));
+  gap: 0;
+  padding: 32px 0 48px;
+  overflow-x: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.journey-track::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-track::before {
+  content: "";
+  position: absolute;
+  top: 58px;
+  left: 32px;
+  right: 32px;
+  height: 2px;
+  background: linear-gradient(to right,
+      transparent,
+      var(--outline-variant) 5%,
+      var(--outline-variant) 95%,
+      transparent);
+  z-index: 0;
+}
+
+.journey-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  scroll-snap-align: center;
+  text-align: center;
+  z-index: 1;
+  min-width: 96px;
+  padding: 8px 6px;
+}
+
+.journey-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-container-lowest);
+  border: 2px solid var(--outline-variant);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  transition: all 0.22s ease;
+}
+
+.journey-step.is-covered .journey-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.journey-step.is-covered .journey-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.journey-label {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.journey-legend {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.journey-legend .legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ---------- Capability cards --------------------------------- */
+.capability-card {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.capability-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--theme-card-shadow-hover);
+  border-color: color-mix(in srgb, var(--theme-accent) 40%, transparent);
+}
+
+.capability-card:hover::after {
+  opacity: 1;
+}
+
+.capability-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  display: grid;
+  place-items: center;
+}
+
+.capability-icon .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.capability-pain {
+  font-size: 0.75rem;
+  color: var(--theme-text-muted);
+  font-weight: 500;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--outline-variant) 50%, transparent);
+  font-style: italic;
+}
+
+.capability-pain::before {
+  content: "✦ ";
+  color: var(--primary);
+  font-style: normal;
+}
+
+/* ---------- Real exchange (Arabic/German/English) ------------- */
+.exchange-card {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  border-radius: 24px;
+  padding: 40px;
+  display: grid;
+  gap: 20px;
+  box-shadow: var(--theme-card-shadow);
+}
+
+.exchange-bubble {
+  padding: 16px 20px;
+  border-radius: 16px;
+  max-width: 92%;
+  line-height: 1.55;
+}
+
+.exchange-bubble-user {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  max-width: 78%;
+}
+
+.exchange-bubble-assistant {
+  background: var(--theme-bg-secondary);
+  color: var(--theme-text-primary);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
+}
+
+.exchange-bubble[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", "Manrope", serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.exchange-gloss {
+  font-size: 0.8125rem;
+  color: var(--theme-text-secondary);
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--primary) 4%, transparent);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.exchange-typing-cursor {
+  display: inline-block;
+  margin-inline-start: 2px;
+  color: var(--primary);
+  animation: exchange-cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes exchange-cursor-blink {
+
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.exchange-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* ---------- Doc-class cloud ----------------------------------- */
+.doc-class-group {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.doc-class-group h3 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--primary);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-class-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+  color: var(--theme-text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: "Inter", "Manrope", monospace;
+  margin: 3px;
+  border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
+  transition: background 0.18s ease;
+}
+
+.doc-class-chip:hover {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+/* ---------- Privacy + trust row ------------------------------- */
+.privacy-row {
+  background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--surface-container) 100%);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
+}
+
+.privacy-shield {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  display: grid;
+  place-items: center;
+}
+
+.privacy-shield .material-symbols-outlined {
+  font-size: 28px;
+}
+
+/* ---------- CTA banner ---------------------------------------- */
+.cta-banner {
+  background:
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--secondary-container) 22%, transparent) 0%, transparent 55%),
+    linear-gradient(135deg, #003747 0%, #084C61 70%);
+  color: #ffffff;
+  padding: 64px 48px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 52, 68, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner h2 {
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.cta-banner p {
+  color: rgba(255, 255, 255, 0.80);
+  margin: 0 0 32px;
+}
+
+.cta-primary-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  color: var(--primary);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cta-primary-large:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+/* ---------- Footer ------------------------------------------- */
+.landing-footer {
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
+  background: var(--surface-container-low);
+  padding: 48px 0 32px;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.landing-footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+.landing-footer h4 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--on-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+}
+
+.landing-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landing-footer a {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.landing-footer a:hover {
+  color: var(--primary);
+}
+
+.landing-footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.8rem;
+}
+
+/* ---------- Primary / Secondary button utilities -------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--theme-btn-primary-bg);
+  color: var(--theme-accent-contrast);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 22%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--theme-btn-secondary-bg);
+  color: var(--theme-btn-secondary-text);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid var(--theme-btn-secondary-border);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border-color: var(--primary);
+}
+
+/* ---------- Responsive ---------------------------------------- */
+@media (max-width: 960px) {
+  .landing-footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .privacy-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .journey-track {
+    grid-template-columns: repeat(9, 120px);
+    overflow-x: auto;
+  }
+
+  #hero {
+    min-height: auto;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exchange-card {
+    padding: 24px;
+  }
+
+  .cta-banner {
+    padding: 40px 24px;
+  }
+
+  .landing-body {
+    scroll-snap-type: none;
+  }
+}
+
+@media (max-height: 860px) and (min-width: 961px) {
+  .landing-nav .landing-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #hero {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  #hero .landing-container {
+    gap: 30px;
+  }
+
+  #hero .ty-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  #hero .ty-display {
+    font-size: clamp(3.6rem, 4.2vw + 0.9rem, 5.1rem);
+    line-height: 1.05;
+    max-width: 17ch;
+  }
+
+  #hero .ty-body {
+    font-size: clamp(1.4rem, 1.4vw + 0.5rem, 1.7rem);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+
+  #hero .btn-primary,
+  #hero .btn-secondary {
+    padding: 13px 22px;
+    font-size: 1rem;
+  }
+
+  #hero .hero-visual {
+    max-width: min(750px, 48vh);
+  }
+
+  #hero .text-xs {
+    font-size: 0.74rem;
+    margin-top: 4px;
+  }
+}
+
+@media (max-height: 740px) and (min-width: 961px) {
+  .landing-nav .landing-container {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  #hero .landing-container {
+    gap: 22px;
+  }
+
+  #hero .ty-display {
+    font-size: clamp(2rem, 2.2vw + 0.5rem, 2.7rem);
+    line-height: 1.06;
+    max-width: 16ch;
+  }
+
+  #hero .ty-body {
+    font-size: 0.98rem;
+    line-height: 1.38;
+  }
+
+  #hero .btn-primary,
+  #hero .btn-secondary {
+    padding: 9px 16px;
+    font-size: 0.84rem;
+  }
+
+  #hero .hero-visual {
+    max-width: min(340px, 38vh);
+  }
+
+  #hero .text-xs {
+    font-size: 0.7rem;
+    margin-top: 2px;
+  }
+}
+
+/* ---------- Dark-theme overrides ------------------------------ */
+[data-theme="dark"] .hero-visual::before {
+  background:
+    radial-gradient(ellipse at 35% 35%, rgba(106, 171, 184, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse at 65% 65%, rgba(201, 168, 118, 0.08) 0%, transparent 55%);
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .shift-card,
+[data-theme="dark"] .capability-card,
+[data-theme="dark"] .exchange-card,
+[data-theme="dark"] .doc-class-group {
+  background: var(--theme-card-bg);
+  border-color: var(--theme-card-border);
+}
+
+[data-theme="dark"] .landing-footer {
+  background: var(--surface-container);
+}
+
+[data-theme="dark"] .pain-chip {
+  background: var(--surface-container);
+  border-color: color-mix(in srgb, var(--outline-variant) 50%, transparent);
+}

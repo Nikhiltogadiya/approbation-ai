@@ -1,0 +1,61 @@
+{
+  "doc_class": "B2_CERT",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "unknown",
+    "is_original": "n/a",
+    "has_official_stamp": true,
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": null,
+  "metadata": {
+    "full_name": null,
+    "date_of_birth": null,
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": null,
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "language_level": "B2",
+    "provider": "telc"
+  },
+  "rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "pass",
+      "evidence": "Document must be a certified copy -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "MAX_AGE_3_YEARS",
+      "status": "pass",
+      "evidence": "Issue date not available, cannot verify age",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "MISSING_DATE",
+      "severity": "warning",
+      "field": null,
+      "message": "Datum fehlt. Bitte tragen Sie das Datum ein."
+    }
+  ],
+  "tips": [
+    "Tragen Sie das genaue Ausstellungsdatum des B2-Zertifikats in das vorgesehene Feld auf dem Formular ein.",
+    "Senden Sie das vollständig ausgefüllte Dokument inklusive Datum per Post an die zuständige Approbationsbehörde Ihres Bundeslandes.",
+    "Bewahren Sie eine Kopie des datierten Zertifikats für Ihre Unterlagen auf, um bei Rückfragen schnell reagieren zu können."
+  ],
+  "verdict": "yellow",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9909502262443439,
+  "processing_time_seconds": 10.335705518722534
+}

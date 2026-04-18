@@ -1,0 +1,32 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Rayan Kaddoura",
+    "date_of_birth": "1996-01-22",
+    "issuing_authority": "Rafik Hariri University Hospital, Beirut",
+    "issue_date": "2024-09-26",
+    "document_number": "RHUH-HR-2024/4412",
+    "country_of_issue": "LB",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "conditional"
+    }
+  ],
+  "notes": "Valid Arbeitszeugnis with detailed Tätigkeitsbeschreibung, Leistungsbewertung, stamp, certified translation from Arabic.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h03_Arbeitszeugnis_Rayan_RafikHariri_good_scanned.pdf"
+  ]
+}

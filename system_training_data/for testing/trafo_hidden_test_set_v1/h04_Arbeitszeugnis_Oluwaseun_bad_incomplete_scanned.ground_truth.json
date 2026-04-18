@@ -1,0 +1,35 @@
+{
+  "doc_class": "ARBEITSZEUGNIS",
+  "expected_issues": [
+    "INCOMPLETE_FIELDS",
+    "MISSING_TRANSLATION"
+  ],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Oluwaseun Adebayo",
+    "date_of_birth": "1992-06-10",
+    "issuing_authority": "University College Hospital Ibadan",
+    "issue_date": "2022-08-12",
+    "document_number": "UCH-HR-2022-04417",
+    "country_of_issue": "NG",
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "REQUIRES_CERTIFIED_COPY",
+      "status": "conditional"
+    }
+  ],
+  "notes": "Arbeitszeugnis states only period + employer but NO Tätigkeitsbeschreibung (duties/responsibilities). Also no certified German translation. Two defects: INCOMPLETE_FIELDS + MISSING_TRANSLATION.",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "h04_Arbeitszeugnis_Oluwaseun_bad_incomplete_scanned.pdf"
+  ]
+}

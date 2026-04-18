@@ -1,0 +1,102 @@
+{
+  "doc_class": "CV_SIGNED",
+  "confidence": 1.0,
+  "formal_flags": {
+    "has_signature": "unknown",
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": "unknown",
+    "has_official_stamp": "unknown",
+    "is_valid_not_expired": "n/a"
+  },
+  "age_days": 43,
+  "metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "nationality": null,
+    "issuing_authority": null,
+    "issue_date": "2026-03-04",
+    "expiry_date": null,
+    "country_of_issue": null,
+    "language": "de",
+    "document_number": null
+  },
+  "extracted_fields": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "education_entries": [
+      {
+        "period": "09/2005 – 06/2011",
+        "institution": "Allameh Helli High School, Teheran, Iran",
+        "degree": "Diplom (Abitur-äquivalent)",
+        "grade": "19,1/20"
+      },
+      {
+        "period": "09/2011 – 07/2018",
+        "institution": "Tehran University of Medical Sciences, Teheran, Iran",
+        "degree": "Doctor of Medicine (M.D.)",
+        "grade": "17,2/20 (sehr gut)"
+      }
+    ],
+    "employment_entries": [
+      {
+        "period": "08/2017 – 07/2018",
+        "institution": "Imam Khomeini Hospital, Teheran, Iran",
+        "details": [
+          "Innere Medizin (08/2017 – 01/2018)",
+          "Chirurgie (02/2018 – 05/2018)",
+          "Pädiatrie (06/2018 – 07/2018)"
+        ]
+      },
+      {
+        "period": "09/2018 – 02/2020",
+        "institution": "Klinik für Innere Medizin, Shariati Hospital, Teheran, Iran",
+        "position": "Assistenzarzt (Resident)"
+      },
+      {
+        "period": "03/2020 – 10/2023",
+        "institution": "Abteilung für Kardiologie, Rajaei Cardiovascular Medical and Research Center, Teheran, Iran",
+        "position": "Assistenzarzt"
+      },
+      {
+        "period": "11/2023 – 06/2024",
+        "institution": "Goethe-Institut Teheran, Iran",
+        "course": "Intensivsprachkurs Deutsch B1/B2"
+      },
+      {
+        "period": "07/2024 – 02/2025",
+        "institution": "MediTalk Akademie, Berlin, Deutschland",
+        "course": "Fachsprachkurs Medizin C1"
+      },
+      {
+        "period": "03/2025 – 10/2025",
+        "institution": "Klinikum Musterstadt, Abteilung für Innere Medizin, Münster",
+        "course": "Ärztliche Hospitation"
+      }
+    ],
+    "has_signature_text": true,
+    "date_signed": "2026-03-04"
+  },
+  "rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "pass",
+      "evidence": "Document must have an original signature -could not determine, assuming present",
+      "bundesland_note": null
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "pass",
+      "evidence": "All 4 required fields present",
+      "bundesland_note": null
+    }
+  ],
+  "issues": [],
+  "tips": ["Alle Anforderungen erfüllt. Das Dokument kann eingereicht werden."],
+  "verdict": "green",
+  "bundesland_note": null,
+  "detected_language": "de",
+  "ocr_confidence": 0.9157127991675338,
+  "processing_time_seconds": 43.338038206100464
+}

@@ -1,0 +1,32 @@
+{
+  "doc_class": "ANTRAG_APPROBATION",
+  "expected_issues": ["MISSING_SIGNATURE", "MISSING_DATE"],
+  "expected_formal_flags": {
+    "has_signature": false,
+    "has_date": false,
+    "has_apostille": "n/a",
+    "is_certified_copy": "n/a",
+    "is_original": true,
+    "has_official_stamp": "n/a"
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Bezirksregierung Münster",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "SIGNATURE_ORIGINAL",
+      "status": "fail",
+      "evidence": "Blank signature line at end of doc"
+    },
+    {
+      "rule": "COMPLETE_FIELDS",
+      "status": "fail",
+      "evidence": "Ort/Datum line blank"
+    }
+  ],
+  "notes": "Final block has 'Ort, Datum:' and 'Unterschrift:' labels with blank lines -neither date nor signature provided. Body of the Antrag is otherwise complete and valid."
+}

@@ -1,0 +1,22 @@
+country_code: EG
+country_name:
+  en: "Egypt"
+  de: "Ägypten"
+eu_status: non_eu
+is_hague_member: true
+legalization_path: apostille
+step_overrides:
+  diploma_apostille:
+    authority: "Egyptian Ministry of Foreign Affairs"
+    authority_url: "https://www.mfa.gov.eg/"
+    estimated_days: [14, 28]
+    estimated_cost_eur: [60, 120]
+  heimat_fuehrungszeugnis:
+    authority: "Egyptian Ministry of Interior -Criminal Records Office"
+    estimated_days: [21, 42]
+    estimated_cost_eur: [25, 60]
+  good_standing:
+    authority: "Egyptian Medical Syndicate"
+    authority_url: "https://www.ems.org.eg/"
+    estimated_days: [14, 30]
+    estimated_cost_eur: [40, 100]

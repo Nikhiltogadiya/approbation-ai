@@ -1,0 +1,31 @@
+{
+  "doc_class": "GOOD_STANDING",
+  "expected_issues": ["EXPIRED_MAX_AGE"],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true,
+    "age_days": 213
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "date_of_birth": "1993-08-14",
+    "issuing_authority": "Iranian Medical Council",
+    "issue_date": "2025-09-15",
+    "document_number": "IRIMC-GS-2025/09-14782",
+    "country_of_issue": "IR",
+    "language": "en"
+  },
+  "expected_rule_compliance": [
+    {
+      "rule": "MAX_AGE_90_DAYS",
+      "status": "fail",
+      "evidence": "Issue date 2025-09-15 vs today 2026-04-16 = 213 days > 90"
+    },
+    { "rule": "REQUIRES_ORIGINAL", "status": "pass" }
+  ],
+  "notes": "Against the fixed reference date today=2026-04-16, age is 213 days -exceeds the 90-day Good-Standing limit. All other formal requirements met (signature, stamp, issuing authority)."
+}

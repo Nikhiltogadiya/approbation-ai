@@ -1,0 +1,26 @@
+{
+  "doc_class": "NACHWEIS_ZUSTAENDIGKEIT",
+  "expected_issues": [],
+  "expected_formal_flags": {
+    "has_signature": true,
+    "has_date": true,
+    "has_apostille": "n/a",
+    "is_certified_copy": false,
+    "is_original": true,
+    "has_official_stamp": true
+  },
+  "expected_metadata": {
+    "full_name": "Amir Hosseini",
+    "issuing_authority": "Klinikum Musterstadt gGmbH, Münster",
+    "issue_date": "2026-03-12",
+    "country_of_issue": "DE",
+    "language": "de"
+  },
+  "expected_rule_compliance": [],
+  "notes": "Valid Einstellungszusage as Assistenzarzt Innere Medizin, conditional on Approbation. Plausibilitätscheck: Arbeitgeber in gleichem Bundesland wie Wohnsitz (NRW ↔ Münster).",
+  "_schema_version": "1.0",
+  "_applies_to": [
+    "02_Einstellungszusage_synthetic_good",
+    "02_Einstellungszusage_scanned"
+  ]
+}
